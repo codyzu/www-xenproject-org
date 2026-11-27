@@ -816,3 +816,14 @@
       - link "here":
         - /url: http://xenbits.xenproject.org/governance/code-of-conduct.html
       - text: .
+  - region "Was this page helpful?":
+    - paragraph: Was this page helpful?
+    - group "Was this page helpful?":
+      - link "Yes, this page was helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fabout%2Fgovernance%2F&entry.323267374=Yes
+        - text: "Yes"
+      - link "No, this page was not helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fabout%2Fgovernance%2F&entry.323267374=No
+        - text: "No"
+      - link "Have a suggestion?":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fabout%2Fgovernance%2F

@@ -43,24 +43,26 @@
           - listitem: We will determine which systems/configurations/versions are vulnerable, and what the impact of the vulnerability is. Depending on the nature of the vulnerability this may involve sharing information about the vulnerability (in confidence, if the issue is embargoed) with hardware vendors and/or other software projects.
           - listitem: We will write a Xen advisory including information from (b)-(f)
       - listitem:
-        - paragraph: "**Advisory pre-release:**This occurs only if the advisory is embargoed (ie, the problem is not already public):As soon as our advisory is available, we will send it, including patches, to members of the Xen security pre-disclosure list. For more information about this list, see below.In the event that we do not have a patch available two working weeks before the disclosure date, we aim to send an advisory that reflects the current state of knowledge to the Xen security pre-disclosure list. An updated advisory will be published as soon as available."
+        - paragraph:
+          - strong: "Advisory pre-release:"
+          - text: "This occurs only if the advisory is embargoed (ie, the problem is not already public): As soon as our advisory is available, we will send it, including patches, to members of the Xen security pre-disclosure list. For more information about this list, see below. In the event that we do not have a patch available two working weeks before the disclosure date, we aim to send an advisory that reflects the current state of knowledge to the Xen security pre-disclosure list. An updated advisory will be published as soon as available."
         - paragraph: At this stage the advisory will be clearly marked with the embargo date.
         - paragraph: Unless requested otherwise, the discoverer will be credited already with the pre-release.
       - listitem:
         - paragraph:
-          - text: "**Advisory public release:**At the embargo date we will publish the advisory, and push bugfix changesets to public revision control trees.Public advisories will be posted to xen-devel, xen-users and xen-annnounce and will be added to the"
+          - strong: "Advisory public release:"
+          - text: At the embargo date we will publish the advisory, and push bugfix changesets to public revision control trees. Public advisories will be posted to xen-devel, xen-users and xen-annnounce and will be added to the
           - link "Security Announcements Page":
             - /url: http://xenbits.xen.org/xsa/
-          - text: (note that Advisories before XSA-26 were published
-          - link "here":
-            - /url: http://wiki.xenproject.org/wiki/Security_Announcements_%28Historical%29
-          - text: ) . Copies will also be sent to the pre-disclosure list.
+          - text: . Copies will also be sent to the pre-disclosure list.
       - listitem:
         - paragraph:
-          - strong: Updates
+          - strong: "Updates:"
           - text: If new information or better patches become available, or we discover mistakes, we may issue an amended (revision 2 or later) public advisory. This will also be sent to the pre-disclosure list.
       - listitem:
-        - paragraph: "**Post embargo transparency:**During an embargo period the Security Response Team may be required to make potentially controverial decisions in private, since they cannot confer with the community without breaking the embargo. The Security Response Team will attempt to make such decisions following the guidance of this document and where necessary their own best judgement. Following the embargo period any such decisions will be disclosed to the community in the interests of transparency and to help provide guidance should a similar decision be required in the future."
+        - paragraph:
+          - strong: "Post embargo transparency:"
+          - text: During an embargo period the Security Response Team may be required to make potentially controversial decisions in private, since they cannot confer with the community without breaking the embargo. The Security Response Team will attempt to make such decisions following the guidance of this document and where necessary their own best judgement. Following the embargo period any such decisions will be disclosed to the community in the interests of transparency and to help provide guidance should a similar decision be required in the future.
     - heading "Embargo and disclosure schedule" [level=2]
     - paragraph: If a vulnerability is not already public, we would like to notify significant distributors and operators of Xen so that they can prepare patched software in advance. This will help minimise the degree to which there are Xen users who are vulnerable but can’t get patches.
     - paragraph: "As discussed, we will negotiate with discoverers about disclosure schedule. Our usual starting point for that negotiation, unless there are reasons to diverge from this, would be:"
@@ -79,8 +81,8 @@
       - listitem: Vendors of Xen-based systems;
       - listitem: Distributors of operating systems with Xen support.
     - paragraph: This includes both corporations and community institutions.
-    - paragraph: Here “provider”, “vendor”, and “distributor” is meant to include anyone who is making a genuine service, available to the public, whether for a fee or gratis. For projects providing a service for a fee, the rule of thumb of “genuine” is that you are offering services which people are purchasing. For gratis projects, the rule of thumb for “genuine” is measured in terms of the amount of time committed to providing the service. For instance, a software project which has 2-3 active developers, each of whom spend 3-4 hours per week doing development, is very likely to be accepted; whereas a project with a single developer who spends a few hours a month will most likey be rejected.
-    - paragraph: For organizational users, a rule of thumb is that “large scale” means an installed base of 300,000 or more Xen guests.
+    - paragraph: Here “provider”, “vendor”, and “distributor” is meant to include anyone who is making a genuine product or service, available to the public, whether for a fee or gratis. For projects providing a product or service for a fee, the rule of thumb of “genuine” is that you are offering products or services which people are purchasing. For gratis projects, the rule of thumb for “genuine” is measured in terms of the amount of time committed to providing the service. For instance, a software project which has 2-3 active developers, each of whom spend 3-4 hours per week doing development, is very likely to be accepted; whereas a project with a single developer who spends a few hours a month will most likely be rejected.
+    - paragraph: For organizational users, a rule of thumb is that “large scale” means an installed base of 300,000 or more Xen guests, or 1,000 or more hosts running Xen.
     - paragraph: The list of entities on the pre-disclosure list is public. (Just the list of projects and organisations, not the actual email addresses.)
     - paragraph: If there is an embargo, the pre-disclosure list will receive copies of the advisory and patches, with a clearly marked embargo date, as soon as they are available. The pre-disclosure list will also receive copies of public advisories when they are first issued or updated
     - heading "Handling of embargoed information" [level=3]
@@ -95,7 +97,7 @@
     - paragraph: without prior consultation with security@xenproject.
     - paragraph: "List members are allowed to make available to their users only the following:"
     - list:
-      - listitem: The existance of an issue
+      - listitem: The existence of an issue
       - listitem: The assigned XSA number
       - listitem: The planned disclosure date
     - paragraph: List members may, if (and only if) the Security Team grants permission, deploy fixed versions during the embargo. Permission for deployment, and any restrictions, will be stated in the embargoed advisory text.
@@ -168,7 +170,6 @@
     - heading "Organizations on the pre-disclosure list:" [level=3]
     - paragraph: This is a list of organisations on the pre-disclosure list (not email addresses or internal business groups).
     - list:
-      - listitem: 1 & 1 Internet AG
       - listitem: AIS, Inc
       - listitem: Alibaba Inc.
       - listitem: All Simple Internet Services
@@ -186,6 +187,7 @@
       - listitem: DornerWorks Ltd
       - listitem: drServer.net
       - listitem: eApps Hosting
+      - listitem: EPIC Hosting LLC
       - listitem: File Sanctuary
       - listitem: FXVM.net
       - listitem: Gandi.net
@@ -193,7 +195,6 @@
       - listitem: Gentoo Linux
       - listitem: GoGrid.com
       - listitem: Gossamer Threads Inc
-      - listitem: HostPapa
       - listitem: Host Europe Group (HEG.com)
       - listitem: Host Virtual Inc.
       - listitem: Huawei Technologies Co. Ltd
@@ -245,6 +246,15 @@
       - listitem: ZZ Servers
     - heading "Change History" [level=2]
     - list:
+      - listitem:
+        - strong: "v3.30 Nov 12th 2026:"
+        - text: Removed HostPapa.
+      - listitem:
+        - strong: "v3.29 Sep 25th 2026:"
+        - text: Update pre-disclosure list requirements - extend ‘service’ to ‘product or service’, add extra rule of thumb for large organisations.
+      - listitem:
+        - strong: "v3.28 Sep 24th 2026:"
+        - text: Added EPIC Host, Removed 1&1. XSAs 1-26 have been added to the announcements page, so drop the wiki reference
       - listitem:
         - strong: "v3.27 Jan 9th 2026:"
         - text: Move three people to Emeritus Team Members
@@ -391,4 +401,4 @@
         - text: Added link to Security Announcements wiki page
       - listitem:
         - strong: "v1.0 Dec 2011:"
-        - text: Intial document published after review
+        - text: Initial document published after review
