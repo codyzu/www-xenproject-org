@@ -1,19 +1,52 @@
 ---
-import CTA from '../../components/blocks/CTA.astro';
+import ArchitectureExplorer from '../../components/pages/architecture/ArchitectureExplorer.astro';
+import Container from '../../components/primitives/Container.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import Section from '../../components/primitives/Section.astro';
+import Stack from '../../components/primitives/Stack.astro';
+import Text from '../../components/primitives/Text.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'Architecture';
-const description = 'A starting point for Xen architecture resources.';
+const description = 'Explore how Xen runs directly on hardware, isolates guest domains, and separates virtualization from management and device services.';
 ---
-
-<BaseLayout title={title} description={description} publicShell>
-  <CTA
-    eyebrow="Technology"
-    title="Xen architecture resources are being organized."
-    description="This page will become the architecture entry point for the redesigned site. For now, the hypervisor project page is the best place to start."
-    actions={[
-      {label: 'Explore the hypervisor', href: '/projects/hypervisor/'},
-      {label: 'View all projects', href: '/projects/all-projects/', variant: 'secondary'},
-    ]}
-  />
+<BaseLayout {title} {description} publicShell>
+  <Section class="architecture-intro">
+    <Container>
+      <Stack gap="5" class="uno-max-w-[54rem]">
+        <Text size="eyebrow" tone="accent-primary">Technology / Architecture</Text>
+        <Heading as="h1" size="display-l">A small core.<br />Clear boundaries.</Heading>
+        <Text size="lead">Xen runs directly on hardware. Operating systems run in separate domains above it, keeping virtualization distinct from guest workloads, management, and device services.</Text>
+      </Stack>
+    </Container>
+  </Section>
+  <Section class="architecture-diagram">
+    <Container><ArchitectureExplorer /></Container>
+  </Section>
+  <Section spacing="technical">
+    <Container>
+      <div class="architecture-next">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">Beyond this example</Text>
+          <Heading size="heading-m">The boundaries stay explicit.<br />The deployment can change.</Heading>
+        </Stack>
+        <Stack gap="4">
+          <Text>Dom0 and driver domains are one way to compose a Xen system. Dom0less boot and static partitioning support other deployment designs, with platform-specific capabilities and constraints.</Text>
+          <div class="resource-links">
+            <a href="https://xenbits.xenproject.org/docs/latest/admin-guide/introduction.html">Xen architecture documentation ↗</a>
+            <a href="/technology/safety/">Safety-conscious systems →</a>
+            <a href="/projects/embedded-and-automotive/">Embedded &amp; automotive →</a>
+          </div>
+        </Stack>
+      </div>
+    </Container>
+  </Section>
 </BaseLayout>
+<style>
+  :global(.architecture-intro) { padding-bottom: 2.5rem; border-top: 0; }
+  :global(.architecture-diagram) { padding-top: 0; border-top: 0; }
+  .architecture-next { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .resource-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+  .resource-links a { color: var(--xp-accent-primary); font-size: .875rem; text-underline-offset: .25em; }
+  @media (max-width: 767px) { .architecture-next { grid-template-columns: 1fr; gap: 1.5rem; } }
+</style>

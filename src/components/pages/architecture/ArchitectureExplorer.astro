@@ -1,0 +1,112 @@
+---
+import Heading from '../../primitives/Heading.astro';
+import Text from '../../primitives/Text.astro';
+import Scene from './Scene.astro';
+import {architectureComponents, architectureViews} from './content';
+---
+<section data-architecture aria-labelledby="explorer-title" class="explorer">
+  <header class="explorer-header">
+    <div>
+      <Text size="eyebrow" tone="accent-primary">Inside a Xen system</Text>
+      <Heading as="h2" size="heading-m" class="uno-mt-2" >One hypervisor. Distinct responsibilities.</Heading>
+    </div>
+    <div class="view-controls" role="group" aria-label="Deployment view" hidden>
+      {architectureViews.map((view, i) => <button type="button" data-select-view={view.id} aria-pressed={i === 0} aria-controls={`view-${view.id}`}>{view.title}</button>)}
+    </div>
+  </header>
+  <div class="explorer-body">
+    <div class="visual">
+      {architectureViews.map(view => (
+        <section data-view={view.id} id={`view-${view.id}`} aria-label={`${view.title} deployment`}>
+          <div class="view-caption"><span>{view.id === 'conventional' ? '01' : '02'} /</span><p>{view.summary}</p></div>
+          <Scene mode={view.id} />
+          <Scene mode={view.id} compact />
+          {view.id === 'disaggregated' && <p class="configuration-note">¹ This example separates a network driver and backend. Other device services may remain in Dom0.</p>}
+        </section>
+      ))}
+      <div class="legend"><span><i class="solid"></i>Privileged control domain</span><span><i class="dashed"></i>Separate domain</span></div>
+      <p class="configuration-note">Representative configurations. Boxes show responsibility boundaries; connector lines show layering, not I/O routes. Device passthrough can bypass Dom0’s I/O backends.</p>
+    </div>
+    <aside class="explanations" aria-labelledby="explorer-title">
+      <Text size="eyebrow" tone="muted"><span id="explorer-title">Explore the components</span></Text>
+      <p class="instructions">Select a diagram component or expand a topic below.</p>
+      {architectureComponents.map((component, i) => (
+        <details data-explanation={component.id} id={`architecture-${component.id}`} open={i === 3}>
+          <summary>{component.title}<span aria-hidden="true">+</span></summary>
+          <div class="explanation-body">
+            <h3>{component.label}</h3>
+            <p>{component.description}</p>
+            <a href={component.href}>{component.link}<span aria-hidden="true"> ↗</span></a>
+          </div>
+        </details>
+      ))}
+    </aside>
+  </div>
+</section>
+<script>
+  const explorer = document.querySelector<HTMLElement>('[data-architecture]');
+  if (explorer) {
+    const views = explorer.querySelectorAll<HTMLElement>('[data-view]');
+    const controls = explorer.querySelectorAll<HTMLButtonElement>('[data-select-view]');
+    const explanations = explorer.querySelectorAll<HTMLDetailsElement>('[data-explanation]');
+    const links = explorer.querySelectorAll<SVGAElement>('[data-component]');
+    const selectView = (id: string) => {
+      for (const view of views) view.hidden = view.dataset.view !== id;
+      for (const control of controls) control.setAttribute('aria-pressed', String(control.dataset.selectView === id));
+    };
+    for (const control of controls) control.addEventListener('click', () => selectView(control.dataset.selectView!));
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const id = link.dataset.component;
+        const selected = [...explanations].find(item => item.dataset.explanation === id);
+        if (!selected) return;
+        for (const explanation of explanations) explanation.open = explanation === selected;
+        for (const item of links) {
+          if (item.dataset.component === id) item.setAttribute('aria-current', 'true');
+          else item.removeAttribute('aria-current');
+        }
+        selected.querySelector('summary')?.focus({preventScroll: true});
+        // On narrow screens the explanation follows the diagram.
+        if (matchMedia('(max-width: 1023px)').matches) selected.scrollIntoView({block: 'nearest'});
+      });
+    }
+    selectView('conventional');
+    explorer.querySelector<HTMLElement>('.view-controls')!.hidden = false;
+  }
+</script>
+<style>
+  .explorer { border: 1px solid var(--xp-border-strong); border-radius: var(--xp-radius-lg); background: var(--xp-surface-1); overflow: hidden; }
+  .explorer-header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.75rem 2rem; border-bottom: 1px solid var(--xp-border-muted); }
+  .view-controls { display: flex; flex-wrap: wrap; padding: .3rem; gap: .3rem; background: var(--xp-surface-0); border: 1px solid var(--xp-border-muted); border-radius: .5rem; }
+  [hidden] { display: none !important; }
+  button { font: inherit; font-size: .875rem; font-weight: 600; color: var(--xp-text-secondary); background: transparent; padding: .7rem .9rem; border: 1px solid transparent; border-radius: .3rem; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--xp-surface-3); color: var(--xp-text-primary); border-color: var(--xp-border-strong); }
+  button:is(:hover, :focus-visible) { border-color: var(--xp-accent-primary); }
+  button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--xp-accent-primary); outline-offset: 3px; }
+  .explorer-body { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; }
+  .visual { min-width: 0; padding: 1.5rem; }
+  .view-caption { display: flex; align-items: baseline; gap: .75rem; margin: 0 .5rem 1.5rem; color: var(--xp-text-secondary); font-size: .875rem; }
+  .view-caption span { color: var(--xp-accent-primary); font-family: var(--xp-font-mono); white-space: nowrap; }
+  .view-caption p { margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem .5rem; color: var(--xp-text-secondary); font-size: .75rem; }
+  .legend span { display: inline-flex; align-items: center; gap: .5rem; }
+  .legend i { width: 1.2rem; height: .8rem; border: 1px solid var(--xp-text-muted); border-radius: 2px; }
+  .legend .solid { background: var(--xp-surface-3); }
+  .legend .dashed { border-style: dashed; }
+  .configuration-note { color: var(--xp-text-muted); font-size: .75rem; line-height: 1.6; margin: 1rem .5rem 0; }
+  .explanations { border-left: 1px solid var(--xp-border-muted); padding: 1.75rem 1.5rem; background: var(--xp-surface-0); }
+  .instructions { font-size: .8125rem; color: var(--xp-text-muted); margin: .6rem 0 1.5rem; }
+  details { border-top: 1px solid var(--xp-border-muted); scroll-margin-top: 7rem; }
+  summary { display: flex; justify-content: space-between; gap: .5rem; padding: 1.1rem 0; font-size: .875rem; font-weight: 600; color: var(--xp-text-primary); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: var(--xp-accent-primary); }
+  details[open] summary span { transform: rotate(45deg); }
+  .explanation-body { padding-bottom: 1.5rem; font-size: .875rem; line-height: 1.7; color: var(--xp-text-secondary); }
+  h3 { font-size: 1.05rem; line-height: 1.4; color: var(--xp-text-primary); margin: 0 0 .75rem; }
+  .explanation-body p { margin: 0 0 1rem; }
+  a { color: var(--xp-accent-primary); text-underline-offset: .2em; }
+  @media (max-width: 1199px) { .explorer-body { grid-template-columns: minmax(0, 1fr) 18rem; } .visual { padding: 1rem; } }
+  @media (max-width: 1023px) { .explorer-body { grid-template-columns: 1fr; } .explanations { border-left: 0; border-top: 1px solid var(--xp-border-muted); } .explorer-header { flex-wrap: wrap; } }
+  @media (max-width: 639px) { .explorer-header { padding: 1.25rem; } .visual { padding: .75rem; } .view-caption { margin: .5rem .25rem 1.5rem; } .explanations { padding: 1.25rem; } }
+</style>

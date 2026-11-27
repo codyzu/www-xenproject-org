@@ -1,0 +1,93 @@
+---
+import {architectureComponents} from './content';
+type Props = {mode: 'conventional' | 'disaggregated'; compact?: boolean};
+const {mode, compact = false} = Astro.props;
+const split = mode === 'disaggregated';
+const width = compact ? 360 : 960;
+const domainBottom = compact && split ? 396 : 260;
+const hypervisorY = domainBottom + 48;
+const hardwareY = hypervisorY + 130;
+const height = hardwareY + 96;
+const unique = `${mode}-${compact ? 'mobile' : 'desktop'}`;
+const domains = compact
+  ? [
+    {id: 'dom0', x: 16, y: 48, w: 156, title: 'Dom0', role: 'CONTROL DOMAIN', lines: ['Management tools', 'Toolstack · xl', split ? 'OS · services¹' : 'OS · drivers / I/O']},
+    {id: split ? 'driver' : 'guest', x: 188, y: 48, w: 156, title: split ? 'Driver domain' : 'Guest VM', role: split ? 'OPTIONAL DOMAIN' : 'DomU', lines: split ? ['Network backend', 'Network driver', 'Service OS'] : ['Application', 'Guest OS', 'Virtual I/O frontend']},
+    ...(split ? [{id: 'guest', x: 16, y: 242, w: 328, title: 'Guest VM · DomU', role: 'GUEST DOMAIN', lines: ['Application · guest operating system', 'Virtual I/O frontend']}] : []),
+  ]
+  : [
+    {id: 'dom0', x: 24, y: 48, w: 288, title: 'Dom0', role: 'CONTROL DOMAIN', lines: ['Management tools · xl / libxl', 'Privileged operating system', split ? 'Other device services¹' : 'Device drivers + I/O backends']},
+    {id: split ? 'driver' : 'guest', x: 336, y: 48, w: 288, title: split ? 'Driver domain' : 'Guest VM · DomU', role: split ? 'OPTIONAL DOMAIN' : 'GUEST DOMAIN', lines: split ? ['Network I/O backend', 'Network device driver', 'Service operating system'] : ['Applications / workloads', 'Guest operating system', 'Virtual I/O frontend']},
+    {id: 'guest', x: 648, y: 48, w: 288, title: 'Guest VM · DomU', role: 'GUEST DOMAIN', lines: ['Applications / workloads', 'Guest operating system', 'Virtual I/O frontend']},
+  ];
+const name = (id: string) => architectureComponents.find(item => item.id === id)!.title;
+---
+<svg class:list={['scene', compact ? 'scene-mobile' : 'scene-desktop']} viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby={`title-${unique}`} aria-describedby={`desc-${unique}`}>
+  <title id={`title-${unique}`}>Xen architecture · {split ? 'with a driver domain' : 'conventional deployment'}</title>
+  <desc id={`desc-${unique}`}>Separate domain boxes run above Xen. Xen runs directly on physical hardware. Dom0 is a privileged management VM, not part of Xen. {split ? 'A separate driver domain hosts an example network backend.' : 'Dom0 usually hosts drivers and backends.'} Select a component to read its explanation.</desc>
+  <text x={compact ? 16 : 24} y="22" class="layer-label">DOMAINS · SEPARATE VIRTUAL MACHINES</text>
+  {domains.map(domain => (
+    <a href={`#architecture-${domain.id}`} data-component={domain.id} aria-label={name(domain.id)}>
+      <rect class:list={['domain', `domain-${domain.id}`]} x={domain.x} y={domain.y} width={domain.w} height={compact && split && domain.y === 48 ? 178 : domainBottom - domain.y} rx="10" />
+      <text x={domain.x + 16} y={domain.y + 28} class="role-label">{domain.role}</text>
+      <text x={domain.x + 16} y={domain.y + 57} class="domain-title">{domain.title}</text>
+      {domain.lines.map((line, i) => (
+        <>
+          <rect class="inner" x={domain.x + 12} y={domain.y + 74 + i * 36} width={domain.w - 24} height="29" rx="4" />
+          <text class="body-label" x={domain.x + 22} y={domain.y + 93 + i * 36}>{line}</text>
+        </>
+      ))}
+    </a>
+  ))}
+  <g aria-hidden="true">
+    {domains.filter(domain => compact && split ? domain.id === 'guest' : domain.y === 48).map(domain => <path class="connector" d={`M ${domain.x + domain.w / 2} ${domainBottom + 2} v 16`} />)}
+    <text class="boundary-label" x={width / 2} y={domainBottom + 34} text-anchor="middle">HYPERVISOR BOUNDARY</text>
+  </g>
+  <a href="#architecture-xen" data-component="xen" aria-label={name('xen')}>
+    <rect class="hypervisor" x={compact ? 16 : 24} y={hypervisorY} width={width - (compact ? 32 : 48)} height="104" rx="10" />
+    <text class="xen-title" x={compact ? 32 : 48} y={hypervisorY + 32}>Xen hypervisor</text>
+    <text class="xen-subtitle" x={compact ? 32 : 48} y={hypervisorY + 55}>CPU scheduling · memory management</text>
+    <text class="xen-subtitle" x={compact ? 32 : 48} y={hypervisorY + 77}>Interrupt handling · domain isolation</text>
+    {!compact && <text class="bare-metal" x="908" y={hypervisorY + 35} text-anchor="end">BARE METAL</text>}
+  </a>
+  <path class="connector" d={`M ${width / 2} ${hypervisorY + 105} v 24`} aria-hidden="true" />
+  <a href="#architecture-hardware" data-component="hardware" aria-label={name('hardware')}>
+    <rect class="hardware" x={compact ? 16 : 24} y={hardwareY} width={width - (compact ? 32 : 48)} height="78" rx="10" />
+    <text class="hardware-title" x={compact ? 32 : 48} y={hardwareY + 29}>Physical hardware</text>
+    <text class="hardware-subtitle" x={compact ? 32 : 48} y={hardwareY + 54}>{compact ? 'CPUs · memory · interrupts · devices' : 'Physical CPUs  /  Memory  /  Interrupt controllers  /  Network & storage devices'}</text>
+  </a>
+</svg>
+<style>
+  .scene { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--xp-font-sans); }
+  .scene-mobile { display: none; }
+  a { cursor: pointer; outline: none; }
+  rect { stroke-width: 1; }
+  .domain { fill: var(--xp-surface-2); stroke: var(--xp-border-strong); stroke-dasharray: 5 4; }
+  .domain-dom0 { fill: var(--xp-surface-3); stroke-dasharray: none; }
+  .domain-driver { stroke: var(--xp-accent-secondary); }
+  .inner { fill: var(--xp-surface-1); stroke: var(--xp-border-muted); }
+  .layer-label, .role-label, .boundary-label, .bare-metal { font-family: var(--xp-font-mono); font-size: 11px; letter-spacing: 1px; fill: var(--xp-text-muted); }
+  .role-label { fill: var(--xp-text-secondary); }
+  .domain-title { font-size: 23px; font-weight: 650; fill: var(--xp-text-primary); }
+  .body-label { font-size: 14px; fill: var(--xp-text-secondary); }
+  .connector { stroke: var(--xp-border-strong); stroke-width: 1.5; fill: none; }
+  .hypervisor { fill: var(--xp-accent-primary-soft); stroke: var(--xp-accent-primary); }
+  .xen-title { fill: var(--xp-accent-primary); font-size: 26px; font-weight: 700; }
+  .xen-subtitle { fill: var(--xp-text-primary); font-size: 15px; }
+  .bare-metal { fill: var(--xp-accent-primary); }
+  .hardware { fill: var(--xp-surface-2); stroke: var(--xp-border-strong); }
+  .hardware-title { fill: var(--xp-text-primary); font-size: 19px; font-weight: 600; }
+  .hardware-subtitle { fill: var(--xp-text-secondary); font-size: 14px; }
+  a:is(:hover, :focus-visible, [aria-current="true"]) > rect:first-child { stroke: var(--xp-accent-primary); stroke-width: 3; stroke-dasharray: none; }
+  a:focus-visible > rect:first-child { stroke-width: 4; }
+  @media (max-width: 639px) {
+    .scene-desktop { display: none; }
+    .scene-mobile { display: block; }
+    .domain-title { font-size: 19px; }
+    .role-label { font-size: 9px; letter-spacing: .3px; }
+    .body-label { font-size: 11px; }
+    .layer-label, .boundary-label { font-size: 10px; letter-spacing: .6px; }
+    .xen-title { font-size: 24px; }
+    .xen-subtitle, .hardware-subtitle { font-size: 13px; }
+  }
+</style>
