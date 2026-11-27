@@ -1,6 +1,9 @@
 ---
 import ArchitectureExplorer from '../../components/pages/architecture/ArchitectureExplorer.astro';
+import {deploymentModels} from '../../components/pages/architecture/content';
+import Card from '../../components/primitives/Card.astro';
 import Container from '../../components/primitives/Container.astro';
+import Grid from '../../components/primitives/Grid.astro';
 import Heading from '../../components/primitives/Heading.astro';
 import Section from '../../components/primitives/Section.astro';
 import Stack from '../../components/primitives/Stack.astro';
@@ -8,36 +11,103 @@ import Text from '../../components/primitives/Text.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'Architecture';
-const description = 'Explore how Xen runs directly on hardware, isolates guest domains, and separates virtualization from management and device services.';
+const description = 'How Xen, an open-source type-1 hypervisor, runs directly on hardware and separates guests, management, and device services into isolated domains.';
+
+const references = [
+  {label: 'Xen architecture introduction', href: 'https://xenbits.xenproject.org/docs/latest/admin-guide/introduction.html'},
+  {label: 'Feature support matrix', href: 'https://xenbits.xenproject.org/docs/unstable/support-matrix.html'},
+  {label: 'User Handbook', href: 'https://handbook.xenproject.org/users/introduction.html'},
+];
+
+const related = [
+  {label: 'Isolation and security', href: '/technology/isolation-and-security/'},
+  {label: 'Safety-critical systems', href: '/technology/safety/'},
+  {label: 'Embedded and automotive', href: '/projects/embedded-and-automotive/'},
+  {label: 'Xen hypervisor project', href: '/projects/hypervisor/'},
+];
 ---
 <BaseLayout {title} {description} publicShell>
   <Section class="architecture-intro">
     <Container>
       <Stack gap="5" class="uno-max-w-[54rem]">
         <Text size="eyebrow" tone="accent-primary">Technology / Architecture</Text>
-        <Heading as="h1" size="display-l">A small core.<br />Clear boundaries.</Heading>
-        <Text size="lead">Xen runs directly on hardware. Operating systems run in separate domains above it, keeping virtualization distinct from guest workloads, management, and device services.</Text>
+        <Heading as="h1" size="display-l">Xen architecture. <br />A small core with clear boundaries.</Heading>
+        <Text size="lead">Xen is an open-source type-1 hypervisor: it runs directly on hardware, with no host operating system underneath. Operating systems run above it in separate domains, keeping virtualization distinct from guest workloads, management, and device services.</Text>
+        <Text>Xen runs on x86 and Arm platforms, and ports to RISC-V and PowerPC are in development. It is developed in the open by the Xen Project, a Linux Foundation project, and is licensed under the GPLv2.</Text>
       </Stack>
     </Container>
   </Section>
   <Section class="architecture-diagram">
     <Container><ArchitectureExplorer /></Container>
   </Section>
-  <Section spacing="technical">
+  <Section id="deployment-models" surface="1" spacing="technical">
     <Container>
-      <div class="architecture-next">
+      <Stack gap="8">
+        <Stack gap="3" class="uno-max-w-[54rem]">
+          <Text size="eyebrow" tone="muted">Deployment models</Text>
+          <Heading size="heading-xl">The boundaries stay explicit. The deployment can change.</Heading>
+          <Text>Dom0 with built-in drivers is one way to compose a Xen system. Which domains exist, and what each one is trusted to do, is a deployment choice. These building blocks move responsibilities out of the control domain or remove it entirely. Availability depends on the architecture, release, and configuration, so check the <a href={references[1].href}>feature support matrix</a> for a specific platform.</Text>
+        </Stack>
+        <Grid columns="2" gap="5">
+          {deploymentModels.map(model => (
+            <Card>
+              <Stack gap="3">
+                <Heading as="h3" size="heading-m">{model.title}</Heading>
+                <Text size="caption">{model.description}</Text>
+                <a class="text-link" href={model.href}>{model.link}<span aria-hidden="true"> ↗</span></a>
+              </Stack>
+            </Card>
+          ))}
+        </Grid>
+      </Stack>
+    </Container>
+  </Section>
+  <Section id="design-comparison" spacing="technical">
+    <Container>
+      <div class="two-column">
         <Stack gap="3">
-          <Text size="eyebrow" tone="muted">Beyond this example</Text>
-          <Heading size="heading-m">The boundaries stay explicit.<br />The deployment can change.</Heading>
+          <Text size="eyebrow" tone="muted">Design comparison</Text>
+          <Heading size="heading-l">A separate hypervisor layer, not part of a host kernel.</Heading>
         </Stack>
         <Stack gap="4">
-          <Text>Dom0 and driver domains are one way to compose a Xen system. Dom0less boot and static partitioning support other deployment designs, with platform-specific capabilities and constraints.</Text>
-          <div class="resource-links">
-            <a href="https://xenbits.xenproject.org/docs/latest/admin-guide/introduction.html">Xen architecture documentation ↗</a>
-            <a href="/technology/safety/">Safety-conscious systems →</a>
-            <a href="/projects/embedded-and-automotive/">Embedded &amp; automotive →</a>
-          </div>
+          <Text>In Xen, the hypervisor is a small layer below every operating system, including the one that runs the management tools. In designs such as KVM, the hypervisor is part of the Linux kernel, and that host kernel also runs device drivers and management directly.</Text>
+          <Text>Both approaches use hardware virtualization support to run guests. The difference is what runs with the most privilege. Xen keeps that layer small, and lets drivers, device emulation, and management move into separate domains with narrower privileges. The trade-off is more components to configure and operate.</Text>
         </Stack>
+      </div>
+    </Container>
+  </Section>
+  <Section id="in-practice" surface="1" spacing="technical">
+    <Container>
+      <div class="two-column">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">In practice</Text>
+          <Heading size="heading-l">Where these boundaries are used.</Heading>
+        </Stack>
+        <Stack gap="4">
+          <Text><a href="https://www.qubes-os.org/intro/">Qubes OS</a>, a security-focused desktop operating system, builds on Xen to run networking, USB devices, and groups of applications in separate domains to isolate them from each other.</Text>
+          <Text>Embedded and automotive systems use dom0less and static partitioning to run real-time and general-purpose workloads side by side on one processor. See <a href="/projects/embedded-and-automotive/">embedded and automotive</a> and <a href="/technology/safety/">safety-critical systems</a> for how Xen is applied there.</Text>
+          <Text>Server virtualization platforms such as <a href="/projects/xcp-ng/">XCP-ng</a>, which uses the <a href="/projects/xapi/">XAPI</a> toolstack, build management on top of the same domain model.</Text>
+        </Stack>
+      </div>
+    </Container>
+  </Section>
+  <Section id="references" spacing="related">
+    <Container>
+      <div class="two-column">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">Go deeper</Text>
+          <Heading size="heading-m">Technical references and related pages.</Heading>
+        </Stack>
+        <div class="link-columns">
+          <nav aria-label="Technical references">
+            <Text size="caption" tone="muted" class="uno-mb-3">Documentation</Text>
+            <ul>{references.map(link => <li><a href={link.href}>{link.label}<span aria-hidden="true"> ↗</span></a></li>)}</ul>
+          </nav>
+          <nav aria-label="Related pages">
+            <Text size="caption" tone="muted" class="uno-mb-3">On this site</Text>
+            <ul>{related.map(link => <li><a href={link.href}>{link.label}<span aria-hidden="true"> →</span></a></li>)}</ul>
+          </nav>
+        </div>
       </div>
     </Container>
   </Section>
@@ -45,8 +115,13 @@ const description = 'Explore how Xen runs directly on hardware, isolates guest d
 <style>
   :global(.architecture-intro) { padding-bottom: 2.5rem; border-top: 0; }
   :global(.architecture-diagram) { padding-top: 0; border-top: 0; }
-  .architecture-next { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .resource-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
-  .resource-links a { color: var(--xp-accent-primary); font-size: .875rem; text-underline-offset: .25em; }
-  @media (max-width: 767px) { .architecture-next { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .two-column { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; }
+  .two-column a, .text-link, .link-columns a { color: var(--xp-accent-primary); text-underline-offset: .25em; }
+  .text-link { font-size: .875rem; }
+  .link-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .link-columns ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; font-size: .9375rem; }
+  @media (max-width: 767px) {
+    .two-column { grid-template-columns: 1fr; gap: 1.5rem; }
+    .link-columns { grid-template-columns: 1fr; }
+  }
 </style>

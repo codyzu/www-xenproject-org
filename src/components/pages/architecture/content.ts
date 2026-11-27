@@ -49,6 +49,39 @@ export const architectureComponents = [
   },
 ] as const;
 
+// Building blocks beyond the two diagrammed configurations. Availability varies by
+// architecture, release, and configuration, so the page points to the support matrix.
+export const deploymentModels = [
+  {
+    title: 'Driver domains',
+    description:
+      'A physical device driver and its I/O backend run in a separate, unprivileged domain instead of Dom0. Less device code runs with Dom0’s privileges, and a failed driver domain can be restarted without restarting the host.',
+    href: 'https://wiki.xenproject.org/wiki/Driver_Domain',
+    link: 'Driver domains on the Xen Wiki',
+  },
+  {
+    title: 'Stub domains',
+    description:
+      'On x86, the device model that emulates hardware for a fully virtualized guest can run in its own small domain rather than in Dom0. A flaw in emulation then reaches that stub domain first, not the control domain.',
+    href: 'https://wiki.xenproject.org/wiki/Device_Model_Stub_Domains',
+    link: 'Device model stub domains on the Xen Wiki',
+  },
+  {
+    title: 'Dom0less',
+    description:
+      'Xen creates a fixed set of domains at boot, without waiting for Dom0 to start them, and a system can run with no Dom0 at all. Dom0less is mainly used on Arm for static partitioning in embedded and safety-conscious systems.',
+    href: 'https://xenbits.xenproject.org/docs/unstable/features/dom0less.html',
+    link: 'Dom0less feature documentation',
+  },
+  {
+    title: 'XSM and FLASK',
+    description:
+      'Xen Security Modules with the FLASK policy restrict which hypercalls and resources each domain may use, including Dom0. Management privileges can then be divided between domains instead of granted all at once.',
+    href: 'https://xenbits.xenproject.org/docs/unstable/misc/xsm-flask.txt',
+    link: 'XSM/FLASK documentation',
+  },
+] as const;
+
 export const architectureViews = [
   {
     id: 'conventional',

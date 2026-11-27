@@ -86,6 +86,13 @@ test.describe('Interactive Xen architecture', () => {
     const page = await context.newPage();
     try {
       await page.goto(route);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h1')).toContainText('Xen architecture');
+      await expect(page.locator('main')).toContainText('open-source type-1 hypervisor');
+      for (const model of ['Driver domains', 'Stub domains', 'Dom0less', 'XSM and FLASK']) {
+        await expect(page.locator('#deployment-models').getByRole('heading', {name: model, exact: true})).toBeVisible();
+      }
+
       const diagram = page.locator('[data-architecture]');
       await expect(diagram.locator('[data-view="conventional"]')).toBeVisible();
       await expect(diagram.locator('[data-view="disaggregated"]')).toBeVisible();
