@@ -44,8 +44,8 @@ export const architectureComponents = [
     label: 'One machine, explicitly managed resources.',
     description:
       'Processors, memory, interrupt controllers, and devices underpin the deployment. Device passthrough can give a domain direct access to assigned hardware; safe DMA isolation depends on suitable hardware support, such as an IOMMU, and correct configuration. The diagram shows layers and responsibilities, not every I/O path.',
-    href: 'https://wiki.xenproject.org/wiki/Xen_PCI_Passthrough',
-    link: 'Explore device passthrough',
+    href: 'https://xenbits.xenproject.org/docs/unstable/man/xl.cfg.5.html#pci-PCI_SPEC_STRING-PCI_SPEC_STRING',
+    link: 'Read the PCI passthrough options',
   },
 ] as const;
 
@@ -56,15 +56,15 @@ export const deploymentModels = [
     title: 'Driver domains',
     description:
       'A physical device driver and its I/O backend run in a separate, unprivileged domain instead of Dom0. Less device code runs with Dom0’s privileges, and a failed driver domain can be restarted without restarting the host.',
-    href: 'https://wiki.xenproject.org/wiki/Driver_Domain',
-    link: 'Driver domains on the Xen Wiki',
+    href: 'https://xenbits.xenproject.org/docs/unstable/man/xl.cfg.5.html#driver_domain-BOOLEAN',
+    link: 'The driver_domain option in xl.cfg',
   },
   {
     title: 'Stub domains',
     description:
       'The device model that emulates hardware for a guest can run in its own small domain rather than in Dom0. A flaw in emulation then reaches that stub domain first, not the control domain.',
-    href: 'https://wiki.xenproject.org/wiki/Device_Model_Stub_Domains',
-    link: 'Device model stub domains on the Xen Wiki',
+    href: 'https://xenbits.xenproject.org/docs/unstable/misc/stubdom.txt',
+    link: 'Stub domain documentation',
   },
   {
     title: 'Dom0less',
