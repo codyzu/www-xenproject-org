@@ -62,14 +62,14 @@ export const deploymentModels = [
   {
     title: 'Stub domains',
     description:
-      'On x86, the device model that emulates hardware for a fully virtualized guest can run in its own small domain rather than in Dom0. A flaw in emulation then reaches that stub domain first, not the control domain.',
+      'The device model that emulates hardware for a guest can run in its own small domain rather than in Dom0. A flaw in emulation then reaches that stub domain first, not the control domain.',
     href: 'https://wiki.xenproject.org/wiki/Device_Model_Stub_Domains',
     link: 'Device model stub domains on the Xen Wiki',
   },
   {
     title: 'Dom0less',
     description:
-      'Xen creates a fixed set of domains at boot, without waiting for Dom0 to start them, and a system can run with no Dom0 at all. Dom0less is mainly used on Arm for static partitioning in embedded and safety-conscious systems.',
+      'Xen creates a fixed set of domains at boot, without waiting for Dom0 to start them. Dom0 can then be kept minimal or left out entirely, which suits static partitioning in embedded and safety-conscious systems.',
     href: 'https://xenbits.xenproject.org/docs/unstable/features/dom0less.html',
     link: 'Dom0less feature documentation',
   },
