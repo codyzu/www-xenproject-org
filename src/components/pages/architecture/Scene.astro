@@ -1,60 +1,177 @@
 ---
-import {architectureComponents} from './content';
-type Props = {mode: 'conventional' | 'disaggregated'; compact?: boolean};
+import {architectureComponents, type ArchitectureViewId} from './content';
+type Props = {mode: ArchitectureViewId; compact?: boolean};
 const {mode, compact = false} = Astro.props;
-const split = mode === 'disaggregated';
+
+type Domain = {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  title: string;
+  role: string;
+  lines: string[];
+  // Row indexes that sit on the highlighted I/O path.
+  io?: number[];
+  ghost?: boolean;
+};
+
+// Shared geometry. Every domain row is 29px tall on a 36px pitch.
 const width = compact ? 360 : 960;
-const domainBottom = compact && split ? 396 : 260;
+const inset = compact ? 16 : 24;
+const column = compact ? [16, 188] : [24, 336, 648];
+const columnWidth = compact ? 156 : 288;
+const row = (domain: Domain, i: number) => ({x: domain.x + 12, y: domain.y + 74 + i * 36, w: domain.w - 24, h: 29});
+const middleY = (domain: Domain, i: number) => row(domain, i).y + 14.5;
+const bottomOf = (domain: Domain, i: number) => row(domain, i).y + 29;
+const centreX = (domain: Domain) => domain.x + domain.w / 2;
+
+const apps = 'Applications / workloads';
+const dom0 = (lines: string[], io?: number[], at = {x: column[0], y: 48, w: columnWidth, h: 212}): Domain =>
+  ({id: 'dom0', ...at, title: 'Dom0', role: 'CONTROL DOMAIN', lines, io});
+
+let domains: Domain[];
+if (!compact) {
+  const [left, middle, right] = column;
+  const box = (x: number) => ({x, y: 48, w: columnWidth, h: 212});
+  domains = {
+    conventional: [
+      dom0(['Toolstack · xl / libxl', 'Network backend', 'Network device driver'], [1, 2]),
+      {id: 'guest', ...box(middle), title: 'Guest VM · DomU', role: 'GUEST DOMAIN', lines: [apps, 'Network frontend', 'Guest operating system'], io: [1]},
+      {id: 'guest', ...box(right), title: 'Guest VM · DomU', role: 'GUEST DOMAIN', lines: [apps, 'Guest operating system', 'Virtual CPUs + memory']},
+    ],
+    disaggregated: [
+      dom0(['Toolstack · xl / libxl', 'Other backends¹', 'Other device drivers¹']),
+      {id: 'driver', ...box(middle), title: 'Driver domain', role: 'OPTIONAL DOMAIN', lines: ['Service operating system', 'Network backend', 'Network device driver'], io: [1, 2]},
+      {id: 'guest', ...box(right), title: 'Guest VM · DomU', role: 'GUEST DOMAIN', lines: [apps, 'Network frontend', 'Guest operating system'], io: [1]},
+    ],
+    dom0less: [
+      {id: 'boot', ...box(left), title: 'Linux domain', role: 'BOOT-TIME DOMAIN', lines: [apps, 'Linux kernel', 'Network device driver'], io: [2]},
+      {id: 'boot', ...box(middle), title: 'Real-time domain', role: 'BOOT-TIME DOMAIN', lines: ['Real-time tasks', 'Real-time OS', 'Assigned device driver'], io: [2]},
+      {...dom0(['Not needed to start domains', 'Can be added for management']), ...box(right), title: 'Dom0 · optional', ghost: true},
+    ],
+  }[mode];
+} else {
+  const [left, right] = column;
+  const box = (x: number, y = 48) => ({x, y, w: columnWidth, h: 178});
+  const wide = {x: inset, y: 48, w: width - inset * 2, h: 152};
+  domains = {
+    conventional: [
+      dom0(['Toolstack · xl', 'Net backend', 'Net driver'], [1, 2], box(left)),
+      {id: 'guest', ...box(right), title: 'Guest VM', role: 'DomU', lines: ['Applications', 'Net frontend', 'Guest OS'], io: [1]},
+    ],
+    disaggregated: [
+      dom0(['Toolstack · xl / libxl', 'Other backends and drivers¹'], undefined, wide),
+      {id: 'driver', ...box(left, 216), title: 'Driver dom.', role: 'OPTIONAL DOMAIN', lines: ['Service OS', 'Net backend', 'Net driver'], io: [1, 2]},
+      {id: 'guest', ...box(right, 216), title: 'Guest VM', role: 'DomU', lines: ['Applications', 'Net frontend', 'Guest OS'], io: [1]},
+    ],
+    dom0less: [
+      {...dom0(['Not needed to start domains', 'Can be added for management'], undefined, wide), title: 'Dom0 · optional', ghost: true},
+      {id: 'boot', ...box(left, 216), title: 'Linux', role: 'BOOT-TIME', lines: ['Applications', 'Linux kernel', 'Net driver'], io: [2]},
+      {id: 'boot', ...box(right, 216), title: 'Real-time', role: 'BOOT-TIME', lines: ['RT tasks', 'RTOS', 'Device driver']},
+    ],
+  }[mode];
+}
+
+const domainBottom = Math.max(...domains.map(domain => domain.y + domain.h));
 const hypervisorY = domainBottom + 48;
-const hardwareY = hypervisorY + 130;
-const height = hardwareY + 96;
+const xenHeight = compact ? 104 : 112;
+const hardwareY = hypervisorY + xenHeight + 32;
+const height = hardwareY + 104;
+const chipY = hardwareY + 48;
+const chipHeight = 40;
+// Hardware chips sit under the domain columns so device paths can drop straight down.
+const chips = compact
+  ? [{x: column[0] + 12, label: 'Network device'}, {x: column[1] + 12, label: 'CPUs · memory'}]
+  : [{x: column[0] + 12, label: 'Network device'}, {x: column[1] + 12, label: 'Storage + other devices'}, {x: column[2] + 12, label: 'CPUs · memory · interrupts'}];
+const chipWidth = columnWidth - 24;
+
+// I/O path: a guest frontend shares memory with a backend (grant tables) and
+// signals it (event channels); the device driver beside the backend reaches the device.
+const ring = (backend: Domain, frontend: Domain) => ({
+  d: `M ${row(backend, 1).x + row(backend, 1).w} ${middleY(backend, 1)} H ${row(frontend, 1).x}`,
+  callout: {x: (backend.x + backend.w + frontend.x) / 2, top: backend.y - (compact && backend.y > 48 ? 6 : 10), y: middleY(backend, 1)},
+});
+const toDevice = (domain: Domain, chip: number) => {
+  const x = centreX(domain);
+  const target = chips[chip].x + chipWidth / 2;
+  return x === target
+    ? `M ${x} ${bottomOf(domain, 2)} V ${chipY}`
+    : `M ${x} ${bottomOf(domain, 2)} V ${domainBottom + 24} H ${target} V ${chipY}`;
+};
+const [first, second, third] = domains;
+const io = {
+  conventional: () => ({rings: [ring(first, second)], devices: [toDevice(first, 0)]}),
+  disaggregated: () => ({rings: [ring(second, third)], devices: [toDevice(second, 0)]}),
+  dom0less: () => compact
+    ? {rings: [], devices: [toDevice(second, 0)]}
+    : {rings: [], devices: [toDevice(first, 0), toDevice(second, 1)]},
+}[mode]();
+
+const xenX = compact ? 120 : column[2] + 16;
 const unique = `${mode}-${compact ? 'mobile' : 'desktop'}`;
-const domains = compact
-  ? [
-    {id: 'dom0', x: 16, y: 48, w: 156, title: 'Dom0', role: 'CONTROL DOMAIN', lines: ['Management tools', 'Toolstack · xl', split ? 'OS · services¹' : 'OS · drivers / I/O']},
-    {id: split ? 'driver' : 'guest', x: 188, y: 48, w: 156, title: split ? 'Driver domain' : 'Guest VM', role: split ? 'OPTIONAL DOMAIN' : 'DomU', lines: split ? ['Network backend', 'Network driver', 'Service OS'] : ['Application', 'Guest OS', 'Virtual I/O frontend']},
-    ...(split ? [{id: 'guest', x: 16, y: 242, w: 328, title: 'Guest VM · DomU', role: 'GUEST DOMAIN', lines: ['Application · guest operating system', 'Virtual I/O frontend']}] : []),
-  ]
-  : [
-    {id: 'dom0', x: 24, y: 48, w: 288, title: 'Dom0', role: 'CONTROL DOMAIN', lines: ['Management tools · xl / libxl', 'Privileged operating system', split ? 'Other device services¹' : 'Device drivers + I/O backends']},
-    {id: split ? 'driver' : 'guest', x: 336, y: 48, w: 288, title: split ? 'Driver domain' : 'Guest VM · DomU', role: split ? 'OPTIONAL DOMAIN' : 'GUEST DOMAIN', lines: split ? ['Network I/O backend', 'Network device driver', 'Service operating system'] : ['Applications / workloads', 'Guest operating system', 'Virtual I/O frontend']},
-    {id: 'guest', x: 648, y: 48, w: 288, title: 'Guest VM · DomU', role: 'GUEST DOMAIN', lines: ['Applications / workloads', 'Guest operating system', 'Virtual I/O frontend']},
-  ];
 const name = (id: string) => architectureComponents.find(item => item.id === id)!.title;
+const caption = {
+  conventional: 'Dom0 hosts the toolstack, the network backend, and the device driver. The guest reaches the network through Dom0.',
+  disaggregated: 'A driver domain hosts the network backend and driver. The guest reaches the network without going through Dom0.',
+  dom0less: 'Xen starts both domains at boot. Each drives its assigned device directly. Dom0 is optional.',
+}[mode];
 ---
 <svg class:list={['scene', compact ? 'scene-mobile' : 'scene-desktop']} viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby={`title-${unique}`} aria-describedby={`desc-${unique}`}>
-  <title id={`title-${unique}`}>Xen architecture · {split ? 'with a driver domain' : 'conventional deployment'}</title>
-  <desc id={`desc-${unique}`}>Separate domain boxes run above Xen. Xen runs directly on physical hardware. Dom0 is a privileged management VM, not part of Xen. {split ? 'A separate driver domain hosts an example network backend.' : 'Dom0 usually hosts drivers and backends.'} Select a component to read its explanation.</desc>
-  <text x={compact ? 16 : 24} y="22" class="layer-label">DOMAINS · SEPARATE VIRTUAL MACHINES</text>
+  <title id={`title-${unique}`}>Xen architecture · {mode === 'conventional' ? 'conventional deployment' : mode === 'disaggregated' ? 'with a driver domain' : 'dom0less'}</title>
+  <desc id={`desc-${unique}`}>Separate domain boxes run above Xen. Xen runs directly on physical hardware. {caption} Select a component to read its explanation.</desc>
+  <text x={inset} y="22" class="layer-label">DOMAINS · SEPARATE VIRTUAL MACHINES</text>
   {domains.map(domain => (
-    <a href={`#architecture-${domain.id}`} data-component={domain.id} aria-label={name(domain.id)}>
-      <rect class:list={['domain', `domain-${domain.id}`]} x={domain.x} y={domain.y} width={domain.w} height={compact && split && domain.y === 48 ? 178 : domainBottom - domain.y} rx="10" />
+    <a href={`#architecture-${domain.id}`} data-component={domain.id} aria-label={domain.ghost ? `${name(domain.id)} (optional)` : name(domain.id)}>
+      <rect class:list={['domain', `domain-${domain.id}`, {'domain-ghost': domain.ghost}]} x={domain.x} y={domain.y} width={domain.w} height={domain.h} rx="10" />
       <text x={domain.x + 16} y={domain.y + 28} class="role-label">{domain.role}</text>
       <text x={domain.x + 16} y={domain.y + 57} class="domain-title">{domain.title}</text>
-      {domain.lines.map((line, i) => (
-        <>
-          <rect class="inner" x={domain.x + 12} y={domain.y + 74 + i * 36} width={domain.w - 24} height="29" rx="4" />
-          <text class="body-label" x={domain.x + 22} y={domain.y + 93 + i * 36}>{line}</text>
-        </>
-      ))}
+      {domain.lines.map((line, i) => {
+        const r = row(domain, i);
+        return (
+          <>
+            <rect class:list={['inner', {'inner-io': domain.io?.includes(i)}]} x={r.x} y={r.y} width={r.w} height={r.h} rx="4" />
+            <text class="body-label" x={r.x + 10} y={r.y + 19}>{line}</text>
+          </>
+        );
+      })}
     </a>
   ))}
-  <g aria-hidden="true">
-    {domains.filter(domain => compact && split ? domain.id === 'guest' : domain.y === 48).map(domain => <path class="connector" d={`M ${domain.x + domain.w / 2} ${domainBottom + 2} v 16`} />)}
-    <text class="boundary-label" x={width / 2} y={domainBottom + 34} text-anchor="middle">HYPERVISOR BOUNDARY</text>
+  <g class="io" aria-hidden="true">
+    {io.rings.map(link => (
+      <>
+        <path class="io-callout" d={`M ${link.callout.x} ${link.callout.top + 4} V ${link.callout.y}`} />
+        <text class="io-label" x={link.callout.x} y={link.callout.top} text-anchor="middle">{compact ? 'SHARED RING' : 'SHARED RING · GRANTS + EVENTS'}</text>
+        <path class="io-path" d={link.d} marker-start={`url(#arrow-${unique})`} marker-end={`url(#arrow-${unique})`} />
+      </>
+    ))}
+    {io.devices.map(d => <path class="io-path" d={d} marker-end={`url(#arrow-${unique})`} />)}
+    <defs>
+      <marker id={`arrow-${unique}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="io-arrow" d="M 0 0 L 8 4 L 0 8 z" />
+      </marker>
+    </defs>
   </g>
+  <text class="boundary-label" x={width - inset} y={domainBottom + 30} text-anchor="end" aria-hidden="true">HYPERVISOR BOUNDARY</text>
   <a href="#architecture-xen" data-component="xen" aria-label={name('xen')}>
-    <rect class="hypervisor" x={compact ? 16 : 24} y={hypervisorY} width={width - (compact ? 32 : 48)} height="104" rx="10" />
-    <text class="xen-title" x={compact ? 32 : 48} y={hypervisorY + 32}>Xen hypervisor</text>
-    <text class="xen-subtitle" x={compact ? 32 : 48} y={hypervisorY + 55}>CPU scheduling · memory management</text>
-    <text class="xen-subtitle" x={compact ? 32 : 48} y={hypervisorY + 77}>Interrupt handling · domain isolation</text>
-    {!compact && <text class="bare-metal" x="908" y={hypervisorY + 35} text-anchor="end">BARE METAL</text>}
+    <rect class="hypervisor" x={inset} y={hypervisorY} width={width - inset * 2} height={xenHeight} rx="10" />
+    {!compact && <text class="bare-metal" x={inset + 24} y={hypervisorY + 30}>BARE METAL</text>}
+    {!compact && io.devices.length > 0 && <text class="io-note" x={centreX(domains[0]) + 12} y={hypervisorY + 64}>DIRECT DEVICE ACCESS</text>}
+    <text class="xen-title" x={xenX} y={hypervisorY + 32}>Xen hypervisor</text>
+    <text class="xen-subtitle" x={xenX} y={hypervisorY + 56}>Scheduling · memory · interrupts</text>
+    <text class="xen-subtitle" x={xenX} y={hypervisorY + 76}>Domain isolation · IOMMU</text>
+    <text class="xen-subtitle" x={xenX} y={hypervisorY + 96}>Grant tables · event channels</text>
   </a>
-  <path class="connector" d={`M ${width / 2} ${hypervisorY + 105} v 24`} aria-hidden="true" />
   <a href="#architecture-hardware" data-component="hardware" aria-label={name('hardware')}>
-    <rect class="hardware" x={compact ? 16 : 24} y={hardwareY} width={width - (compact ? 32 : 48)} height="78" rx="10" />
-    <text class="hardware-title" x={compact ? 32 : 48} y={hardwareY + 29}>Physical hardware</text>
-    <text class="hardware-subtitle" x={compact ? 32 : 48} y={hardwareY + 54}>{compact ? 'CPUs · memory · interrupts · devices' : 'Physical CPUs  /  Memory  /  Interrupt controllers  /  Network & storage devices'}</text>
+    <rect class="hardware" x={inset} y={hardwareY} width={width - inset * 2} height="96" rx="10" />
+    <text class="hardware-title" x={inset + 16} y={hardwareY + 30}>Physical hardware</text>
+    {chips.map((chip, i) => (
+      <>
+        <rect class:list={['chip', {'chip-io': i === 0 || (mode === 'dom0less' && !compact && i === 1)}]} x={chip.x} y={chipY} width={chipWidth} height={chipHeight} rx="4" />
+        <text class="hardware-subtitle" x={chip.x + 10} y={chipY + 25}>{chip.label}</text>
+      </>
+    ))}
   </a>
 </svg>
 <style>
@@ -65,18 +182,28 @@ const name = (id: string) => architectureComponents.find(item => item.id === id)
   .domain { fill: var(--xp-surface-2); stroke: var(--xp-border-strong); stroke-dasharray: 5 4; }
   .domain-dom0 { fill: var(--xp-surface-3); stroke-dasharray: none; }
   .domain-driver { stroke: var(--xp-accent-secondary); }
+  .domain-ghost { fill: transparent; stroke: var(--xp-border-muted); stroke-dasharray: 2 5; }
+  .domain-ghost ~ text { fill: var(--xp-text-muted); }
+  .domain-ghost ~ .inner { fill: transparent; stroke-dasharray: 2 4; }
   .inner { fill: var(--xp-surface-1); stroke: var(--xp-border-muted); }
-  .layer-label, .role-label, .boundary-label, .bare-metal { font-family: var(--xp-font-mono); font-size: 11px; letter-spacing: 1px; fill: var(--xp-text-muted); }
+  .inner-io { stroke: var(--xp-accent-primary); stroke-width: 1.5; }
+  .layer-label, .role-label, .boundary-label, .bare-metal, .io-label, .io-note { font-family: var(--xp-font-mono); font-size: 11px; letter-spacing: 1px; fill: var(--xp-text-muted); }
   .role-label { fill: var(--xp-text-secondary); }
   .domain-title { font-size: 23px; font-weight: 650; fill: var(--xp-text-primary); }
   .body-label { font-size: 14px; fill: var(--xp-text-secondary); }
-  .connector { stroke: var(--xp-border-strong); stroke-width: 1.5; fill: none; }
+  .io { pointer-events: none; }
+  .io-path { stroke: var(--xp-accent-primary); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+  .io-arrow { fill: var(--xp-accent-primary); }
+  .io-callout { stroke: var(--xp-accent-primary); stroke-width: 1; stroke-dasharray: 2 3; }
+  .io-label, .io-note { fill: var(--xp-accent-primary); font-size: 10px; }
   .hypervisor { fill: var(--xp-accent-primary-soft); stroke: var(--xp-accent-primary); }
   .xen-title { fill: var(--xp-accent-primary); font-size: 26px; font-weight: 700; }
-  .xen-subtitle { fill: var(--xp-text-primary); font-size: 15px; }
+  .xen-subtitle { fill: var(--xp-text-primary); font-size: 14px; }
   .bare-metal { fill: var(--xp-accent-primary); }
   .hardware { fill: var(--xp-surface-2); stroke: var(--xp-border-strong); }
   .hardware-title { fill: var(--xp-text-primary); font-size: 19px; font-weight: 600; }
+  .chip { fill: var(--xp-surface-1); stroke: var(--xp-border-muted); }
+  .chip-io { stroke: var(--xp-accent-primary); stroke-width: 1.5; }
   .hardware-subtitle { fill: var(--xp-text-secondary); font-size: 14px; }
   a:is(:hover, :focus-visible, [aria-current="true"]) > rect:first-child { stroke: var(--xp-accent-primary); stroke-width: 3; stroke-dasharray: none; }
   a:focus-visible > rect:first-child { stroke-width: 4; }
@@ -85,9 +212,9 @@ const name = (id: string) => architectureComponents.find(item => item.id === id)
     .scene-mobile { display: block; }
     .domain-title { font-size: 19px; }
     .role-label { font-size: 9px; letter-spacing: .3px; }
-    .body-label { font-size: 11px; }
-    .layer-label, .boundary-label { font-size: 10px; letter-spacing: .6px; }
-    .xen-title { font-size: 24px; }
-    .xen-subtitle, .hardware-subtitle { font-size: 13px; }
+    .body-label { font-size: 12px; }
+    .layer-label, .boundary-label, .io-label { font-size: 10px; letter-spacing: .6px; }
+    .xen-title { font-size: 22px; }
+    .xen-subtitle, .hardware-subtitle { font-size: 12px; }
   }
 </style>

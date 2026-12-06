@@ -34,16 +34,32 @@ test.describe('Interactive Xen architecture', () => {
     await expect(page.locator('#architecture-driver')).toHaveAttribute('open', '');
     await expect(driver).toHaveAttribute('aria-current', 'true');
 
+    const dom0less = diagram.locator('[data-view="dom0less"]');
+    await diagram.getByRole('button', {name: 'Dom0less', exact: true}).click();
+    await expect(dom0less).toBeVisible();
+    await expect(page.locator('#architecture-driver')).toBeHidden();
+    await expect(page.locator('#architecture-boot')).toBeVisible();
+    await expect(diagram.locator('[aria-current="true"]')).toHaveCount(0);
+    const boot = dom0less.locator('[data-component="boot"]:visible').first();
+    await boot.click();
+    await expect(page.locator('#architecture-boot')).toHaveAttribute('open', '');
+    await expect(dom0less.locator('.scene-desktop .io-path')).toHaveCount(2);
+
+    await diagram.getByRole('link', {name: 'I/O path'}).click();
+    await expect(page.locator('#architecture-io')).toHaveAttribute('open', '');
+
     await diagram.getByRole('button', {name: 'Conventional', exact: true}).click();
     await expect(conventional).toBeVisible();
     await expect(disaggregated).toBeHidden();
+    await expect(page.locator('#architecture-driver')).toBeHidden();
+    await expect(page.locator('#architecture-boot')).toBeHidden();
 
     const accessibility = await new AxeBuilder({page}).include('[data-architecture]').analyze();
     expect(accessibility.violations.filter(violation => ['serious', 'critical'].includes(violation.impact ?? ''))).toEqual([]);
   });
 
   for (const width of [390, 834, 1440]) {
-    test(`keeps both configurations readable at ${width}px`, async ({browser}, testInfo) => {
+    test(`keeps every configuration readable at ${width}px`, async ({browser}, testInfo) => {
       const context = await browser.newContext({
         viewport: {width, height: 1000},
         hasTouch: true,
@@ -54,10 +70,9 @@ test.describe('Interactive Xen architecture', () => {
       try {
         await page.goto(route);
         const diagram = page.locator('[data-architecture]');
-        for (const view of ['conventional', 'disaggregated']) {
-          if (view === 'disaggregated') {
-            await diagram.getByRole('button', {name: 'Driver domains', exact: true}).tap();
-          }
+        const buttons = {conventional: 'Conventional', disaggregated: 'Driver domains', dom0less: 'Dom0less'};
+        for (const [view, button] of Object.entries(buttons)) {
+          await diagram.getByRole('button', {name: button, exact: true}).tap();
 
           await expect(diagram.locator(`[data-view="${view}"]`)).toBeVisible();
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -66,7 +81,7 @@ test.describe('Interactive Xen architecture', () => {
             return domains.some((a, i) => domains.slice(i + 1).some(b => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top));
           });
           expect(overlappingDomains, 'Separate domain boundaries must not overlap').toBe(false);
-          const id = view === 'conventional' ? 'dom0' : 'driver';
+          const id = {conventional: 'dom0', disaggregated: 'driver', dom0less: 'boot'}[view]!;
           const component = diagram.locator(`[data-view="${view}"] [data-component="${id}"]:visible`).first();
           const bounds = await component.boundingBox();
           expect(bounds).not.toBeNull();
@@ -81,7 +96,7 @@ test.describe('Interactive Xen architecture', () => {
     });
   }
 
-  test('preserves both diagrams and native explanations without JavaScript', async ({browser}, testInfo) => {
+  test('preserves every diagram and native explanations without JavaScript', async ({browser}, testInfo) => {
     const context = await browser.newContext({javaScriptEnabled: false, baseURL: String(testInfo.project.use.baseURL)});
     const page = await context.newPage();
     try {
@@ -96,9 +111,12 @@ test.describe('Interactive Xen architecture', () => {
       const diagram = page.locator('[data-architecture]');
       await expect(diagram.locator('[data-view="conventional"]')).toBeVisible();
       await expect(diagram.locator('[data-view="disaggregated"]')).toBeVisible();
-      for (const id of ['dom0', 'guest', 'driver', 'xen', 'hardware']) {
-        const view = id === 'driver' ? 'disaggregated' : 'conventional';
-        const component = diagram.locator(`[data-view="${view}"] [data-component="${id}"]:visible`).first();
+      await expect(diagram.locator('[data-view="dom0less"]')).toBeVisible();
+      for (const id of ['dom0', 'guest', 'io', 'driver', 'boot', 'xen', 'hardware']) {
+        const view = id === 'driver' ? 'disaggregated' : id === 'boot' ? 'dom0less' : 'conventional';
+        // The I/O path is reached from the legend, outside the per-view diagrams.
+        const scope = id === 'io' ? diagram : diagram.locator(`[data-view="${view}"]`);
+        const component = scope.locator(`[data-component="${id}"]:visible`).first();
         await component.click();
         await expect(page).toHaveURL(new RegExp(`#architecture-${id}$`));
         const explanation = page.locator(`#architecture-${id}`);

@@ -16,22 +16,22 @@ import {architectureComponents, architectureViews} from './content';
   </header>
   <div class="explorer-body">
     <div class="visual">
-      {architectureViews.map(view => (
+      {architectureViews.map((view, index) => (
         <section data-view={view.id} id={`view-${view.id}`} aria-label={`${view.title} deployment`}>
-          <div class="view-caption"><span>{view.id === 'conventional' ? '01' : '02'} /</span><p>{view.summary}</p></div>
+          <div class="view-caption"><span>{String(index + 1).padStart(2, '0')} /</span><p>{view.summary}</p></div>
           <Scene mode={view.id} />
           <Scene mode={view.id} compact />
           {view.id === 'disaggregated' && <p class="configuration-note">¹ This example separates a network driver and backend. Other device services may remain in Dom0.</p>}
         </section>
       ))}
-      <div class="legend"><span><i class="solid"></i>Privileged control domain</span><span><i class="dashed"></i>Separate domain</span></div>
-      <p class="configuration-note">Representative configurations. Boxes show responsibility boundaries; connector lines show layering, not I/O routes. Device passthrough can bypass Dom0’s I/O backends.</p>
+      <div class="legend"><span><i class="solid"></i>Privileged control domain</span><span><i class="dashed"></i>Separate domain</span><a href="#architecture-io" data-component="io"><i class="path"></i>I/O path</a></div>
+      <p class="configuration-note">Representative configurations. Boxes show responsibility boundaries. Highlighted lines follow device I/O for the example domains; other guests and devices are left out.</p>
     </div>
     <aside class="explanations" aria-labelledby="explorer-title">
       <Text size="eyebrow" tone="muted"><span id="explorer-title">Explore the components</span></Text>
       <p class="instructions">Select a diagram component or expand a topic below.</p>
-      {architectureComponents.map((component, i) => (
-        <details data-explanation={component.id} id={`architecture-${component.id}`} open={i === 3}>
+      {architectureComponents.map(component => (
+        <details data-explanation={component.id} id={`architecture-${component.id}`} open={component.id === 'xen'}>
           <summary>{component.title}<span aria-hidden="true">+</span></summary>
           <div class="explanation-body">
             <h3>{component.label}</h3>
@@ -44,16 +44,29 @@ import {architectureComponents, architectureViews} from './content';
   </div>
 </section>
 <script>
+  import {architectureViews} from './content';
   const explorer = document.querySelector<HTMLElement>('[data-architecture]');
   if (explorer) {
     const views = explorer.querySelectorAll<HTMLElement>('[data-view]');
     const controls = explorer.querySelectorAll<HTMLButtonElement>('[data-select-view]');
     const explanations = explorer.querySelectorAll<HTMLDetailsElement>('[data-explanation]');
-    const links = explorer.querySelectorAll<SVGAElement>('[data-component]');
+    const links = explorer.querySelectorAll<HTMLElement | SVGAElement>('[data-component]');
+    const viewComponents = new Map<string, readonly string[]>(architectureViews.map(view => [view.id, view.components]));
+    const clearSelection = () => { for (const item of links) item.removeAttribute('aria-current'); };
     const selectView = (id: string) => {
       for (const view of views) view.hidden = view.dataset.view !== id;
       for (const control of controls) control.setAttribute('aria-pressed', String(control.dataset.selectView === id));
+      // Only list explanations for components drawn in the current view.
+      const visible = viewComponents.get(id) ?? [];
+      for (const explanation of explanations) {
+        explanation.hidden = !visible.includes(explanation.dataset.explanation!);
+        if (explanation.hidden) explanation.open = false;
+      }
+      clearSelection();
     };
+    for (const explanation of explanations) {
+      explanation.querySelector('summary')?.addEventListener('click', clearSelection);
+    }
     for (const control of controls) control.addEventListener('click', () => selectView(control.dataset.selectView!));
     for (const link of links) {
       link.addEventListener('click', (event) => {
@@ -62,9 +75,9 @@ import {architectureComponents, architectureViews} from './content';
         const selected = [...explanations].find(item => item.dataset.explanation === id);
         if (!selected) return;
         for (const explanation of explanations) explanation.open = explanation === selected;
+        clearSelection();
         for (const item of links) {
-          if (item.dataset.component === id) item.setAttribute('aria-current', 'true');
-          else item.removeAttribute('aria-current');
+          if (item.dataset.component === id && item.closest('[hidden]') === null) item.setAttribute('aria-current', 'true');
         }
         selected.querySelector('summary')?.focus({preventScroll: true});
         // On narrow screens the explanation follows the diagram.
@@ -94,6 +107,9 @@ import {architectureComponents, architectureViews} from './content';
   .legend i { width: 1.2rem; height: .8rem; border: 1px solid var(--xp-text-muted); border-radius: 2px; }
   .legend .solid { background: var(--xp-surface-3); }
   .legend .dashed { border-style: dashed; }
+  .legend a { display: inline-flex; align-items: center; gap: .5rem; color: var(--xp-text-secondary); text-decoration: none; }
+  .legend a:hover { color: var(--xp-accent-primary); }
+  .legend .path { height: 0; border: 0; border-top: 2.5px solid var(--xp-accent-primary); border-radius: 0; }
   .configuration-note { color: var(--xp-text-muted); font-size: .75rem; line-height: 1.6; margin: 1rem .5rem 0; }
   .explanations { border-left: 1px solid var(--xp-border-muted); padding: 1.75rem 1.5rem; background: var(--xp-surface-0); }
   .instructions { font-size: .8125rem; color: var(--xp-text-muted); margin: .6rem 0 1.5rem; }

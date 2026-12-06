@@ -21,6 +21,15 @@ export const architectureComponents = [
     link: 'Explore guest types and I/O',
   },
   {
+    id: 'io',
+    title: 'I/O path · split drivers',
+    label: 'Guests reach devices through a backend, or directly.',
+    description:
+      'With paravirtualized I/O, a guest’s frontend driver shares memory with a backend through grant tables and signals it through event channels. The backend, in Dom0 or a driver domain, hands requests to the real device driver. A guest can instead be assigned a device directly, as in the dom0less view; safe DMA isolation then depends on an IOMMU. Xen provides these mechanisms but does not run network or storage drivers itself.',
+    href: introduction,
+    link: 'Read about event channels and grant tables',
+  },
+  {
     id: 'driver',
     title: 'Driver domain · optional',
     label: 'Move device services behind another boundary.',
@@ -28,6 +37,15 @@ export const architectureComponents = [
       'A separate domain can host a physical device driver and an I/O backend for guests. The example moves a network backend out of Dom0; other services may remain there. Driver domains need explicit device access and configuration. Separation can reduce what must run in Dom0, but does not eliminate trust in the backend or guarantee fault containment.',
     href: 'https://xenbits.xenproject.org/docs/unstable/man/xl-network-configuration.5.html',
     link: 'Read about network backend domains',
+  },
+  {
+    id: 'boot',
+    title: 'Boot-time domains · dom0less',
+    label: 'Domains start with Xen, not after Dom0.',
+    description:
+      'Xen can create a fixed set of domains at boot from its configuration, such as a device tree on Arm. Each domain can be assigned the devices it needs, so a Linux domain and a real-time domain can share one processor without a control domain brokering their I/O. A Dom0 can still be added for management, or left out. Availability varies by architecture and release.',
+    href: 'https://xenbits.xenproject.org/docs/unstable/features/dom0less.html',
+    link: 'Read the dom0less feature documentation',
   },
   {
     id: 'xen',
@@ -86,11 +104,21 @@ export const architectureViews = [
   {
     id: 'conventional',
     title: 'Conventional',
-    summary: 'Dom0 combines management with device services. Guest VMs run beside it, above Xen.',
+    summary: 'Dom0 combines management with device services. Guest I/O passes through a backend in Dom0.',
+    components: ['dom0', 'guest', 'io', 'xen', 'hardware'],
   },
   {
     id: 'disaggregated',
     title: 'Driver domains',
-    summary: 'Management stays in Dom0. A separate driver domain provides an example network service to a guest.',
+    summary: 'Management stays in Dom0. A separate driver domain serves the guest’s network I/O.',
+    components: ['dom0', 'guest', 'io', 'driver', 'xen', 'hardware'],
+  },
+  {
+    id: 'dom0less',
+    title: 'Dom0less',
+    summary: 'Xen starts each domain at boot and assigns devices directly. A control domain is optional.',
+    components: ['boot', 'io', 'dom0', 'xen', 'hardware'],
   },
 ] as const;
+
+export type ArchitectureViewId = (typeof architectureViews)[number]['id'];
