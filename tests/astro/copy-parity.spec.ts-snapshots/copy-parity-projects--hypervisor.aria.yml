@@ -1,35 +1,279 @@
 - main:
-  - complementary:
-    - heading "Resources" [level=3]
+  - paragraph: Projects / Hypervisor
+  - heading "The Xen hypervisor. One small core, from servers to vehicles." [level=1]
+  - paragraph: Xen is an open-source type-1 hypervisor. It runs directly on the hardware and gives each operating system its own domain, including the ones that run drivers and management tools. The same hypervisor runs server virtualization platforms, security-focused desktops, and mixed-criticality embedded and automotive systems.
+  - link "Download Xen":
+    - /url: /resources/downloads
+  - link "Explore the architecture":
+    - /url: /technology/architecture
+  - figure "A Xen system":
+    - paragraph: A Xen system
+    - paragraph: Workloads
+    - paragraph: Guest domains
+    - paragraph: Each operating system runs in its own domain with its own memory and virtual CPUs.
     - list:
-      - listitem:
-        - link "Features (unstable) ":
-          - /url: https://xenbits.xen.org/docs/unstable/SUPPORT.html
-      - listitem:
-        - link "Browse Xen.git ":
-          - /url: http://xenbits.xenproject.org/gitweb/?p=xen.git;a=summary
-      - listitem:
-        - link "Submitting Patches ":
-          - /url: http://wiki.xenproject.org/wiki/Submitting_Xen_Patches
+      - listitem: Linux
+      - listitem: Windows
+      - listitem: RTOS
+      - listitem: Unikernels
+    - paragraph: Management and devices
+    - paragraph: Service domains
+    - paragraph: Dom0, driver domains, and stub domains run the toolstack, device drivers, and device emulation outside the hypervisor.
+    - list:
+      - listitem: Dom0
+      - listitem: Drivers
+      - listitem: Device models
+    - paragraph: Most privileged layer
+    - paragraph: Xen hypervisor
+    - paragraph: A small core that schedules CPUs, manages memory, and handles interrupts for every domain.
+    - paragraph: x86 and Arm
+    - paragraph: Hardware
+    - paragraph: Servers, desktops, and embedded systems-on-chip. RISC-V and PowerPC ports are in development.
+    - paragraph: Xen runs directly on the hardware. Above it, service domains run management and device drivers, and guest domains run operating systems such as Linux, Windows, BSD, real-time operating systems, and unikernels.
+  - paragraph: Xen at a glance
+  - heading "Maintained for the long run." [level=2]
+  - paragraph: The latest release is Xen 4.21.1. Each release gets five years of support, so you can plan upgrades instead of chasing them.
   - article:
-    - heading "Hypervisor" [level=1]
-    - text: Discover Xen Hypervisor, the open-source virtualization platform.
-    - heading "Versatile Open-Source Virtualization" [level=2]
-    - paragraph: "The Xen Project hypervisor is an open-source type-1 or baremetal hypervisor, which makes it possible to run many instances of an operating system or indeed different operating systems in parallel on a single machine (or host). The Xen Project hypervisor is the only type-1 hypervisor that is available as open source. It is used as the basis for a number of different commercial and open source applications, such as: server virtualization, Infrastructure as a Service (IaaS), desktop virtualization, security applications, embedded and hardware appliances. The Xen Project hypervisor is powering the largest clouds in production today."
-    - img "Illustration of a person managing server racks, representing data management and server maintenance."
+    - text: 5 years
+    - heading "Support for every release" [level=3]
+    - paragraph: Three years of full support, then two years of security fixes, from Xen 4.20 onward.
+    - link "Support matrix":
+      - /url: https://xenbits.xenproject.org/docs/unstable/support-matrix.html
+  - article:
+    - text: x86 · Arm
+    - heading "Supported architectures" [level=3]
+    - paragraph: From servers to embedded systems-on-chip. RISC-V and PowerPC ports are in development.
+    - link "Supported features":
+      - /url: https://xenbits.xenproject.org/docs/unstable/SUPPORT.html
+  - article:
+    - text: GPLv2
+    - heading "Open source, no runtime royalties" [level=3]
+    - paragraph: Developed upstream by many companies as a Linux Foundation project.
+    - link "Project governance":
+      - /url: /about/governance
+  - article:
+    - text: "2003"
+    - heading "First published" [level=3]
+    - paragraph: Xen began as a research project at the University of Cambridge and has been developed in the open ever since.
+    - link "Xen and the Art of Virtualization":
+      - /url: /research/barham2003xen
+  - paragraph: Why Xen
+  - heading "Less code with full privilege. More control over the rest." [level=2]
+  - paragraph: Xen keeps the most privileged layer small and lets you decide what else runs with privilege, on which cores, and with which devices.
+  - article:
+    - heading "A small privileged core" [level=3]
+    - paragraph: The hypervisor only schedules CPUs, manages memory, and handles interrupts. Operating systems, including the one that manages the system, run above it.
+    - link "Explore the architecture":
+      - /url: /technology/architecture
+  - article:
+    - heading "Drivers and management in their own domains" [level=3]
+    - paragraph: Move device drivers into driver domains and device emulation into stub domains, which limits what a faulty or compromised driver can affect.
+    - link "Review isolation and security":
+      - /url: /technology/isolation-and-security
+  - article:
+    - heading "Static partitioning with dom0less" [level=3]
+    - paragraph: Boot a fixed set of domains straight from the hypervisor, with no control domain required, for embedded and mixed-criticality systems.
+    - link "See embedded and automotive":
+      - /url: /projects/embedded-and-automotive
+  - article:
+    - heading "Real-time controls" [level=3]
+    - paragraph: Pin CPUs with the null scheduler, isolate caches with coloring or CAT, and cap memory bandwidth to keep real-time guests predictable.
+    - link "See measured latency":
+      - /url: /#real-time
+  - article:
+    - heading "A vendor-neutral security team" [level=3]
+    - paragraph: "The project, not one vendor, handles vulnerabilities: coordinated disclosure with advance notice, and public advisories with patches."
+    - link "Read the security policy":
+      - /url: /about/security-policy
+  - article:
+    - heading "Open, upstream, and multi-vendor" [level=3]
+    - paragraph: Design, code review, and testing happen in public. Public CI checks changes as they land, and you can connect your own boards to it.
+    - link "Explore Xen CI":
+      - /url: /contribute/ci
+  - paragraph: Measured real-time
+  - heading "Under 7 µs interrupt latency, with the GPU under AI load." [level=2]
+  - paragraph: AMD measured worst-case interrupt latency over 12 hours on AMD Ryzen AI Embedded, with Dom0 running cache and memory-bandwidth stress. With Xen's real-time controls enabled, every guest stayed under 7 µs, including while an AI workload kept the GPU fully busy.
+  - list:
+    - listitem: Fixed partitions with dom0less or Hyperlaunch boot
+    - listitem: A dedicated core per real-time vCPU with the null scheduler
+    - listitem: Cache isolation with LLC coloring or cache allocation (CAT)
+    - listitem: Memory bandwidth caps on Dom0 with MBA
+  - paragraph: Measured by Luca Miccio (AMD). Latency depends on the hardware, configuration, and workload, so measure on your own target.
+  - table "Worst-case interrupt latency over 12 hours, with Dom0 under cache and memory-bandwidth stress":
+    - caption: Worst-case interrupt latency over 12 hours, with Dom0 under cache and memory-bandwidth stress
+    - rowgroup:
+      - row "Guest No isolation Xen isolation":
+        - columnheader "Guest"
+        - columnheader "No isolation"
+        - columnheader "Xen isolation"
+    - rowgroup:
+      - row "FreeRTOS 10.98 µs 4.37 µs":
+        - rowheader "FreeRTOS"
+        - cell "10.98 µs"
+        - cell "4.37 µs"
+      - row "Linux RT 15.4 µs 6.5 µs":
+        - rowheader "Linux RT"
+        - cell "15.4 µs"
+        - cell "6.5 µs"
+      - row "Xen Test Framework 21.24 µs 4.41 µs":
+        - rowheader "Xen Test Framework"
+        - cell "21.24 µs"
+        - cell "4.41 µs"
+  - paragraph: Where Xen runs
+  - heading "One hypervisor, very different systems." [level=2]
+  - paragraph: "Xen is the base layer of products and projects with different priorities: uptime and management at scale, strict isolation on a desktop, or timing guarantees on a shared chip."
+  - article:
+    - paragraph: Servers and cloud
+    - heading "Complete virtualization platforms" [level=3]
+    - paragraph: XCP-ng and XenServer build full server virtualization platforms on Xen, with the XAPI toolstack for pools, storage, networking, and live migration. Both are used as alternatives to VMware vSphere.
     - list:
       - listitem:
-        - heading " Small footprint and interface" [level=2]
-        - paragraph: Because it uses a microkernel design, with a small memory footprint and a restricted interface to guests, it is more robust and secure than other hypervisors.
+        - link "XCP-ng":
+          - /url: /projects/xcp-ng
       - listitem:
-        - heading " Operating system agnostic" [level=2]
-        - paragraph: Most installations run with Linux as the main control stack (aka "domain 0”). But a number of other operating systems can be used instead, including NetBSD and FreeBSD.
+        - link "XAPI":
+          - /url: /projects/xapi
       - listitem:
-        - heading " Driver Isolation" [level=2]
-        - paragraph: The Xen Project hypervisor has the capability to allow the main device driver for a system to run inside of a virtual machine. If the driver crashes, or is compromised, the VM containing the driver can be rebooted and the driver restarted without affecting the rest of the system.
+        - link "Cloud and infrastructure":
+          - /url: /resources/use-cases
+  - article:
+    - paragraph: Security-focused desktops
+    - heading "Isolation you can see" [level=3]
+    - paragraph: Qubes OS uses Xen to run networking, USB, and groups of applications in separate domains, to limit what a compromised browser or device driver can reach.
+    - list:
       - listitem:
-        - heading " Paravirtualization" [level=2]
-        - paragraph: Paravirtualization allows guests to avoid extra overhead, by making use of devices and interfaces that have been designed for a virtualized environment. Additionally Xen on x86 also supports fully paravirtualized guests, which can run on hardware that doesn’t support virtualization extensions.
-    - heading "History" [level=2]
-    - paragraph: The Xen Project hypervisor is developed by a worldwide community of individuals, researchers and employees of companies and that follow the Xen Project Governance process. The project is supported by the Xen Project Advisory Board made up of project member companies that fund the Xen Project. You can find a contribution breakdowns under Contribution Acknowledgments.
-    - img "Illustration of a timeline with milestones for the years 2012, 2018, 2020, and 2024, representing project progress and development."
+        - link "Qubes OS":
+          - /url: https://www.qubes-os.org/intro/
+  - article:
+    - paragraph: Embedded and automotive
+    - heading "Several operating systems on one chip" [level=3]
+    - paragraph: Honda demonstrated Android Automotive for infotainment, AGL Linux for the instrument cluster, and Zephyr for a real-time workload on one Renesas R-Car V4H, then carried the same infotainment code to R-Car X5H.
+    - list:
+      - listitem:
+        - link "Embedded and automotive":
+          - /url: /projects/embedded-and-automotive
+      - listitem:
+        - link "Safety-critical systems":
+          - /url: /technology/safety
+  - article:
+    - paragraph: Unikernels
+    - heading "Single-purpose guests" [level=3]
+    - paragraph: Unikraft and MirageOS build specialized, minimal guests that boot directly on Xen, with no general-purpose operating system inside.
+    - list:
+      - listitem:
+        - link "Unikraft":
+          - /url: /projects/unikraft
+      - listitem:
+        - link "MirageOS":
+          - /url: /projects/mirage-os
+  - paragraph: Security and support
+  - heading "When an advisory lands, you know who fixes it." [level=2]
+  - paragraph: "The Xen Project security team is run by the project, not by one vendor. Vulnerabilities are handled through coordinated disclosure: organizations on the pre-disclosure list get advance notice of embargoed issues, and issues are published as Xen Security Advisories, with patches when available."
+  - paragraph:
+    - text: Each release from Xen 4.20 onward gets three years of full support and two more years of security support. New releases arrive roughly every eight months, so there is always a supported upgrade path. Check the
+    - link "support matrix":
+      - /url: https://xenbits.xenproject.org/docs/unstable/support-matrix.html
+    - text: for the dates of each release.
+  - list:
+    - listitem:
+      - link "Read the security policy":
+        - /url: /about/security-policy
+    - listitem:
+      - link "Browse security advisories":
+        - /url: https://xenbits.xenproject.org/xsa/
+  - paragraph: Members
+  - heading "Backed by cloud, semiconductor, automotive, and aerospace organizations." [level=2]
+  - paragraph: Xen Project members fund shared infrastructure and help steer the project, alongside contributors from many other companies and universities.
+  - link "Visit AMD":
+    - /url: http://www.amd.com/
+    - img "AMD"
+  - link "Visit ARM":
+    - /url: https://www.arm.com/
+    - img "ARM"
+  - link "Visit AWS":
+    - /url: https://aws.amazon.com/
+    - img "AWS"
+  - link "Visit Boeing":
+    - /url: https://www.boeing.com/
+    - img "Boeing"
+  - link "Visit EPAM":
+    - /url: https://www.epam.com/
+    - img "EPAM"
+  - link "Visit Ford Motor Company":
+    - /url: https://ford.com/
+    - img "Ford Motor Company"
+  - link "Visit Honda":
+    - /url: https://www.honda.com/
+    - img "Honda"
+  - link "Visit Renesas":
+    - /url: https://www.renesas.com/
+    - img "Renesas"
+  - link "Visit Vates":
+    - /url: https://vates.fr/
+    - img "Vates"
+  - link "Visit XenServer":
+    - /url: https://www.xenserver.com/
+    - img "XenServer"
+  - link "Become a member":
+    - /url: /about/become-a-member
+  - paragraph: Go deeper
+  - heading "Documentation and related pages." [level=2]
+  - navigation "Hypervisor documentation":
+    - paragraph: Documentation
+    - list:
+      - listitem:
+        - link "Supported features (SUPPORT.md)":
+          - /url: https://xenbits.xenproject.org/docs/unstable/SUPPORT.html
+      - listitem:
+        - link "Support matrix by release":
+          - /url: https://xenbits.xenproject.org/docs/unstable/support-matrix.html
+      - listitem:
+        - link "Administrator guide":
+          - /url: https://xenbits.xenproject.org/docs/latest/admin-guide/introduction.html
+      - listitem:
+        - link "User Handbook":
+          - /url: https://handbook.xenproject.org/
+      - listitem:
+        - link "Submitting patches":
+          - /url: https://wiki.xenproject.org/wiki/Submitting_Xen_Project_Patches
+      - listitem:
+        - link "Browse xen.git":
+          - /url: https://xenbits.xenproject.org/gitweb/?p=xen.git;a=summary
+  - navigation "Related pages":
+    - paragraph: On this site
+    - list:
+      - listitem:
+        - link "Architecture":
+          - /url: /technology/architecture
+      - listitem:
+        - link "Downloads":
+          - /url: /resources/downloads
+      - listitem:
+        - link "Security policy":
+          - /url: /about/security-policy
+      - listitem:
+        - link "Release signing keys":
+          - /url: /projects/hypervisor/openpgp-keys
+      - listitem:
+        - link "Mailing lists":
+          - /url: /resources/mailing-lists
+      - listitem:
+        - link "Research using Xen":
+          - /url: /research
+  - heading "Build on Xen." [level=2]
+  - paragraph: Download a release, ask questions on the mailing lists, or send your first patch. Reviews, testing, and documentation count as much as code.
+  - link "Download Xen":
+    - /url: /resources/downloads
+  - link "Start contributing":
+    - /url: /contribute/get-started
+  - region "Was this page helpful?":
+    - paragraph: Was this page helpful?
+    - group "Was this page helpful?":
+      - link "Yes, this page was helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fhypervisor%2F&entry.323267374=Yes
+        - text: "Yes"
+      - link "No, this page was not helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fhypervisor%2F&entry.323267374=No
+        - text: "No"
+      - link "Have a suggestion?":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fhypervisor%2F

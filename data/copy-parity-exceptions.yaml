@@ -105,6 +105,11 @@ exceptions:
     kind: event-update
     scope: recap hero, highlight film, recordings, program, venue, design day, and sponsor acknowledgments
     reason: Xen Summit 2026 is now a permanent past-event recap; expired registration and travel calls to action have been removed.
+  - id: hypervisor-redesign
+    route: /projects/hypervisor/
+    kind: redesigned-page
+    scope: full page narrative, section structure, and resource links
+    reason: The route moves from the legacy MDX layout to BaseLayout. It replaces inaccurate claims (GitLab issue 11) and clipart with a layered architecture diagram, sourced project facts, measured real-time results, deployment examples, and documentation links that replace the old sidebar.
   - id: about-claim-corrections
     route: /about/
     kind: accuracy-correction

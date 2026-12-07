@@ -55,8 +55,8 @@ const highValuePages = [
   {
     name: 'hypervisor',
     path: '/projects/hypervisor/',
-    title: /Hypervisor/i,
-    heading: /Hypervisor/i,
+    title: /Xen Hypervisor/i,
+    heading: /^The Xen hypervisor\./i,
     screenshot: 'hypervisor-page.png',
   },
   {

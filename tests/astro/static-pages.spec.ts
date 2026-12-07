@@ -10,7 +10,12 @@ const routes = [
   ],
   ['/about/security-policy/', 'Security policy', 'Scope of this process'],
   ['/projects/hvmi/', 'HVMI', 'What is HVMI?'],
-  ['/projects/hypervisor/', 'Hypervisor', 'Versatile Open-Source Virtualization'],
+  [
+    '/projects/hypervisor/',
+    'Xen Hypervisor',
+    'Less code with full privilege. More control over the rest.',
+    'The Xen hypervisor. One small core, from servers to vehicles.',
+  ],
   ['/projects/hypervisor/openpgp-keys/', 'OpenPGP Keys', 'The Hypervisor Team’s OpenPGP Keys'],
   [
     '/projects/embedded-and-automotive/',

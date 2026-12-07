@@ -1,0 +1,352 @@
+---
+import {getCollection} from 'astro:content';
+import CTA from '../../components/blocks/CTA.astro';
+import FeatureGrid from '../../components/blocks/FeatureGrid.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import LogoCloud from '../../components/blocks/LogoCloud.astro';
+import Stats from '../../components/blocks/Stats.astro';
+import PlatformLayersDiagram from '../../components/diagrams/PlatformLayersDiagram.astro';
+import Card from '../../components/primitives/Card.astro';
+import Container from '../../components/primitives/Container.astro';
+import Grid from '../../components/primitives/Grid.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import Section from '../../components/primitives/Section.astro';
+import Stack from '../../components/primitives/Stack.astro';
+import Text from '../../components/primitives/Text.astro';
+import {latestDownloadsFor, sortDownloadGroups, type DownloadGroup} from '../../data/downloads';
+import {hypervisorPlatformLayersDiagram} from '../../data/hypervisor-platform-layers';
+import {memberLogos} from '../../data/member-logos';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Xen Hypervisor';
+const description = 'Xen is an open-source type-1 hypervisor for servers, security-focused desktops, and embedded and automotive systems, with a small core, isolated service domains, and five years of support per release.';
+const keywords = [
+  'Xen Project',
+  'Xen hypervisor',
+  'type-1 hypervisor',
+  'open source hypervisor',
+  'virtualization',
+  'dom0less',
+  'real-time virtualization',
+  'long-term support',
+];
+
+const supportMatrix = 'https://xenbits.xenproject.org/docs/unstable/support-matrix.html';
+const supportFile = 'https://xenbits.xenproject.org/docs/unstable/SUPPORT.html';
+
+const downloads = latestDownloadsFor(sortDownloadGroups((await getCollection('downloads')).map(entry => entry.data as DownloadGroup)));
+const latestSeries = downloads.find(group => group.key === 'xen')?.versions[0];
+const latestXen = latestSeries && 'subversions' in latestSeries ? latestSeries.subversions[0]?.name : latestSeries?.name;
+
+const facts = [
+  {
+    value: '5 years',
+    label: 'Support for every release',
+    description: 'Three years of full support, then two years of security fixes, from Xen 4.20 onward.',
+    sourceHref: supportMatrix,
+    sourceLabel: 'Support matrix',
+  },
+  {
+    value: 'x86 · Arm',
+    label: 'Supported architectures',
+    description: 'From servers to embedded systems-on-chip. RISC-V and PowerPC ports are in development.',
+    sourceHref: supportFile,
+    sourceLabel: 'Supported features',
+  },
+  {
+    value: 'GPLv2',
+    label: 'Open source, no runtime royalties',
+    description: 'Developed upstream by many companies as a Linux Foundation project.',
+    sourceHref: '/about/governance/',
+    sourceLabel: 'Project governance',
+  },
+  {
+    value: '2003',
+    label: 'First published',
+    description: 'Xen began as a research project at the University of Cambridge and has been developed in the open ever since.',
+    sourceHref: '/research/barham2003xen/',
+    sourceLabel: 'Xen and the Art of Virtualization',
+  },
+];
+
+const strengths = [
+  {
+    icon: 'i-carbon-chip',
+    title: 'A small privileged core',
+    description: 'The hypervisor only schedules CPUs, manages memory, and handles interrupts. Operating systems, including the one that manages the system, run above it.',
+    href: '/technology/architecture/',
+    linkLabel: 'Explore the architecture',
+  },
+  {
+    icon: 'i-carbon-connect',
+    title: 'Drivers and management in their own domains',
+    description: 'Move device drivers into driver domains and device emulation into stub domains, which limits what a faulty or compromised driver can affect.',
+    href: '/technology/isolation-and-security/',
+    linkLabel: 'Review isolation and security',
+  },
+  {
+    icon: 'i-carbon-partition-collection',
+    title: 'Static partitioning with dom0less',
+    description: 'Boot a fixed set of domains straight from the hypervisor, with no control domain required, for embedded and mixed-criticality systems.',
+    href: '/projects/embedded-and-automotive/',
+    linkLabel: 'See embedded and automotive',
+  },
+  {
+    icon: 'i-carbon-time',
+    title: 'Real-time controls',
+    description: 'Pin CPUs with the null scheduler, isolate caches with coloring or CAT, and cap memory bandwidth to keep real-time guests predictable.',
+    href: '#real-time',
+    linkLabel: 'See measured latency',
+  },
+  {
+    icon: 'i-carbon-security',
+    title: 'A vendor-neutral security team',
+    description: 'The project, not one vendor, handles vulnerabilities: coordinated disclosure with advance notice, and public advisories with patches.',
+    href: '/about/security-policy/',
+    linkLabel: 'Read the security policy',
+  },
+  {
+    icon: 'i-carbon-partnership',
+    title: 'Open, upstream, and multi-vendor',
+    description: 'Design, code review, and testing happen in public. Public CI checks changes as they land, and you can connect your own boards to it.',
+    href: '/contribute/ci/',
+    linkLabel: 'Explore Xen CI',
+  },
+];
+
+const latency = [
+  {guest: 'FreeRTOS', without: '10.98 µs', with: '4.37 µs'},
+  {guest: 'Linux RT', without: '15.4 µs', with: '6.5 µs'},
+  {guest: 'Xen Test Framework', without: '21.24 µs', with: '4.41 µs'},
+];
+
+const realTimeControls = [
+  'Fixed partitions with dom0less or Hyperlaunch boot',
+  'A dedicated core per real-time vCPU with the null scheduler',
+  'Cache isolation with LLC coloring or cache allocation (CAT)',
+  'Memory bandwidth caps on Dom0 with MBA',
+];
+
+const deployments = [
+  {
+    eyebrow: 'Servers and cloud',
+    title: 'Complete virtualization platforms',
+    description: 'XCP-ng and XenServer build full server virtualization platforms on Xen, with the XAPI toolstack for pools, storage, networking, and live migration. Both are used as alternatives to VMware vSphere.',
+    links: [
+      {label: 'XCP-ng', href: '/projects/xcp-ng/'},
+      {label: 'XAPI', href: '/projects/xapi/'},
+      {label: 'Cloud and infrastructure', href: '/resources/use-cases/'},
+    ],
+  },
+  {
+    eyebrow: 'Security-focused desktops',
+    title: 'Isolation you can see',
+    description: 'Qubes OS uses Xen to run networking, USB, and groups of applications in separate domains, to limit what a compromised browser or device driver can reach.',
+    links: [{label: 'Qubes OS', href: 'https://www.qubes-os.org/intro/', external: true}],
+  },
+  {
+    eyebrow: 'Embedded and automotive',
+    title: 'Several operating systems on one chip',
+    description: 'Honda demonstrated Android Automotive for infotainment, AGL Linux for the instrument cluster, and Zephyr for a real-time workload on one Renesas R-Car V4H, then carried the same infotainment code to R-Car X5H.',
+    links: [
+      {label: 'Embedded and automotive', href: '/projects/embedded-and-automotive/'},
+      {label: 'Safety-critical systems', href: '/technology/safety/'},
+    ],
+  },
+  {
+    eyebrow: 'Unikernels',
+    title: 'Single-purpose guests',
+    description: 'Unikraft and MirageOS build specialized, minimal guests that boot directly on Xen, with no general-purpose operating system inside.',
+    links: [
+      {label: 'Unikraft', href: '/projects/unikraft/'},
+      {label: 'MirageOS', href: '/projects/mirage-os/'},
+    ],
+  },
+];
+
+const references = [
+  {label: 'Supported features (SUPPORT.md)', href: supportFile},
+  {label: 'Support matrix by release', href: supportMatrix},
+  {label: 'Administrator guide', href: 'https://xenbits.xenproject.org/docs/latest/admin-guide/introduction.html'},
+  {label: 'User Handbook', href: 'https://handbook.xenproject.org/'},
+  {label: 'Submitting patches', href: 'https://wiki.xenproject.org/wiki/Submitting_Xen_Project_Patches'},
+  {label: 'Browse xen.git', href: 'https://xenbits.xenproject.org/gitweb/?p=xen.git;a=summary'},
+];
+
+const related = [
+  {label: 'Architecture', href: '/technology/architecture/'},
+  {label: 'Downloads', href: '/resources/downloads/'},
+  {label: 'Security policy', href: '/about/security-policy/'},
+  {label: 'Release signing keys', href: '/projects/hypervisor/openpgp-keys/'},
+  {label: 'Mailing lists', href: '/resources/mailing-lists/'},
+  {label: 'Research using Xen', href: '/research/'},
+];
+---
+<BaseLayout {title} {description} {keywords} publicShell>
+  <Hero
+    id="hero"
+    eyebrow="Projects / Hypervisor"
+    title="The Xen hypervisor. One small core, from servers to vehicles."
+    description="Xen is an open-source type-1 hypervisor. It runs directly on the hardware and gives each operating system its own domain, including the ones that run drivers and management tools. The same hypervisor runs server virtualization platforms, security-focused desktops, and mixed-criticality embedded and automotive systems."
+    actions={[
+      {label: 'Download Xen', href: '/resources/downloads/'},
+      {label: 'Explore the architecture', href: '/technology/architecture/', variant: 'secondary'},
+    ]}
+    layout="balanced"
+  >
+    <PlatformLayersDiagram slot="media" {...hypervisorPlatformLayersDiagram} />
+  </Hero>
+
+  <Stats
+    id="facts"
+    eyebrow="Xen at a glance"
+    title="Maintained for the long run."
+    description={latestXen ? `The latest release is Xen ${latestXen}. Each release gets five years of support, so you can plan upgrades instead of chasing them.` : 'Each release gets five years of support, so you can plan upgrades instead of chasing them.'}
+    columns="4"
+    containerSize="wide"
+    stats={facts}
+  />
+
+  <FeatureGrid
+    id="strengths"
+    eyebrow="Why Xen"
+    title="Less code with full privilege. More control over the rest."
+    description="Xen keeps the most privileged layer small and lets you decide what else runs with privilege, on which cores, and with which devices."
+    features={strengths}
+  />
+
+  <Section id="real-time" surface="1" spacing="technical">
+    <Container>
+      <div class="two-column">
+        <Stack gap="4">
+          <Text size="eyebrow" tone="muted">Measured real-time</Text>
+          <Heading size="heading-l">Under 7 µs interrupt latency, with the GPU under AI load.</Heading>
+          <Text>AMD measured worst-case interrupt latency over 12 hours on AMD Ryzen AI Embedded, with Dom0 running cache and memory-bandwidth stress. With Xen's real-time controls enabled, every guest stayed under 7 µs, including while an AI workload kept the GPU fully busy.</Text>
+          <ul class="control-list">
+            {realTimeControls.map(control => <li>{control}</li>)}
+          </ul>
+          <Text size="caption" tone="muted">Measured by Luca Miccio (AMD). Latency depends on the hardware, configuration, and workload, so measure on your own target.</Text>
+        </Stack>
+        <Card as="div">
+          <table class="latency-table">
+            <caption>Worst-case interrupt latency over 12 hours, with Dom0 under cache and memory-bandwidth stress</caption>
+            <thead>
+              <tr><th scope="col">Guest</th><th scope="col">No isolation</th><th scope="col">Xen isolation</th></tr>
+            </thead>
+            <tbody>
+              {latency.map(row => (
+                <tr><th scope="row">{row.guest}</th><td>{row.without}</td><td class="latency-good">{row.with}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </Card>
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="deployments">
+    <Container>
+      <Stack gap="8">
+        <Stack gap="3" class="uno-max-w-[54rem]">
+          <Text size="eyebrow" tone="muted">Where Xen runs</Text>
+          <Heading size="heading-xl">One hypervisor, very different systems.</Heading>
+          <Text>Xen is the base layer of products and projects with different priorities: uptime and management at scale, strict isolation on a desktop, or timing guarantees on a shared chip.</Text>
+        </Stack>
+        <Grid columns="2" gap="5">
+          {deployments.map(item => (
+            <Card>
+              <Stack gap="3">
+                <Text size="eyebrow" tone="accent-primary">{item.eyebrow}</Text>
+                <Heading as="h3" size="heading-m">{item.title}</Heading>
+                <Text size="caption">{item.description}</Text>
+                <ul class="inline-links">
+                  {item.links.map(link => (
+                    <li><a href={link.href}>{link.label}<span aria-hidden="true">{'external' in link ? ' ↗' : ' →'}</span></a></li>
+                  ))}
+                </ul>
+              </Stack>
+            </Card>
+          ))}
+        </Grid>
+      </Stack>
+    </Container>
+  </Section>
+
+  <Section id="security-and-support" surface="1" spacing="technical">
+    <Container>
+      <div class="two-column">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">Security and support</Text>
+          <Heading size="heading-l">When an advisory lands, you know who fixes it.</Heading>
+        </Stack>
+        <Stack gap="4">
+          <Text>The Xen Project security team is run by the project, not by one vendor. Vulnerabilities are handled through coordinated disclosure: organizations on the pre-disclosure list get advance notice of embargoed issues, and issues are published as Xen Security Advisories, with patches when available.</Text>
+          <Text>Each release from Xen 4.20 onward gets three years of full support and two more years of security support. New releases arrive roughly every eight months, so there is always a supported upgrade path. Check the <a href={supportMatrix}>support matrix</a> for the dates of each release.</Text>
+          <ul class="inline-links">
+            <li><a href="/about/security-policy/">Read the security policy<span aria-hidden="true"> →</span></a></li>
+            <li><a href="https://xenbits.xenproject.org/xsa/">Browse security advisories<span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </Stack>
+      </div>
+    </Container>
+  </Section>
+
+  <LogoCloud
+    id="members"
+    eyebrow="Members"
+    title="Backed by cloud, semiconductor, automotive, and aerospace organizations."
+    description="Xen Project members fund shared infrastructure and help steer the project, alongside contributors from many other companies and universities."
+    surface="0"
+    logos={memberLogos}
+    action={{label: 'Become a member', href: '/about/become-a-member/', variant: 'secondary'}}
+  />
+
+  <Section id="references" spacing="related">
+    <Container>
+      <div class="two-column">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">Go deeper</Text>
+          <Heading size="heading-m">Documentation and related pages.</Heading>
+        </Stack>
+        <div class="link-columns">
+          <nav aria-label="Hypervisor documentation">
+            <Text size="caption" tone="muted" class="uno-mb-3">Documentation</Text>
+            <ul>{references.map(link => <li><a href={link.href}>{link.label}<span aria-hidden="true"> ↗</span></a></li>)}</ul>
+          </nav>
+          <nav aria-label="Related pages">
+            <Text size="caption" tone="muted" class="uno-mb-3">On this site</Text>
+            <ul>{related.map(link => <li><a href={link.href}>{link.label}<span aria-hidden="true"> →</span></a></li>)}</ul>
+          </nav>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <CTA
+    title="Build on Xen."
+    description="Download a release, ask questions on the mailing lists, or send your first patch. Reviews, testing, and documentation count as much as code."
+    actions={[
+      {label: 'Download Xen', href: '/resources/downloads/'},
+      {label: 'Start contributing', href: '/contribute/get-started/', variant: 'secondary'},
+    ]}
+  />
+</BaseLayout>
+<style>
+  .two-column { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; align-items: start; }
+  .two-column a, .inline-links a, .link-columns a { color: var(--xp-accent-primary); text-underline-offset: .25em; }
+  .control-list { margin: 0; padding-left: 1.25rem; display: grid; gap: .5rem; color: var(--xp-text-secondary); }
+  .inline-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .9375rem; }
+  .latency-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .latency-table caption { text-align: left; color: var(--xp-text-muted); font-size: .8125rem; padding-bottom: 1rem; caption-side: top; }
+  .latency-table th, .latency-table td { text-align: left; padding: .75rem .5rem; border-bottom: 1px solid var(--xp-border-muted); }
+  .latency-table thead th { color: var(--xp-text-muted); font-weight: 600; font-size: .8125rem; }
+  .latency-table tbody th { color: var(--xp-text-primary); font-weight: 600; }
+  .latency-table td { color: var(--xp-text-secondary); font-variant-numeric: tabular-nums; }
+  .latency-table .latency-good { color: var(--xp-accent-primary); font-weight: 700; }
+  .link-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .link-columns ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; font-size: .9375rem; }
+  @media (max-width: 767px) {
+    .two-column { grid-template-columns: 1fr; gap: 1.5rem; }
+    .link-columns { grid-template-columns: 1fr; }
+  }
+</style>
