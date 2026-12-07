@@ -1,27 +1,101 @@
 ---
-import CardGrid from '../../components/legacy/CardGrid.astro';
-import MediaBlock from '../../components/legacy/MediaBlock.astro';
-import Section from '../../components/legacy/Section.astro';
-import {projects} from '../../data/projects';
-import LegacyLayout from '../../layouts/LegacyLayout.astro';
+import CTA from '../../components/blocks/CTA.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import Card from '../../components/primitives/Card.astro';
+import Container from '../../components/primitives/Container.astro';
+import Grid from '../../components/primitives/Grid.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import Section from '../../components/primitives/Section.astro';
+import Stack from '../../components/primitives/Stack.astro';
+import Text from '../../components/primitives/Text.astro';
+import {projects, type Project} from '../../data/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'All projects';
-const description = 'Learn about Xen Project, its mission, history, and the vibrant community behind the Xen open source hypervisor. Find out how you can get involved.';
-const keywords = ['Xen Project', 'open source', 'community', 'projects', 'development', 'contributions', 'innovation', 'resources'];
-const cards = projects.map((project) => ({...project, link: project.route, linkText: 'Discover', linkIcon: 'fa-arrow-right'}));
----
+const description = 'The open-source projects hosted by the Xen Project: the Xen hypervisor, the XAPI toolstack and XCP-ng, security and platform work, and unikernels.';
+const keywords = ['Xen Project', 'open source', 'projects', 'Xen hypervisor', 'XAPI', 'XCP-ng', 'unikernels', 'HVMI', 'Windows PV Drivers'];
 
-<LegacyLayout title={title} description={description} keywords={keywords}>
-  <article class="article page-single">
-    <div class="container page-top"><h1>{title}</h1><div class="description">{description}</div></div>
-    <div class="single-content">
-      <Section><CardGrid items={cards} cols={4} class="list-pages align-flex-start" titleLevel={2} /></Section>
-      <Section class="section-square-primary txt-c content-markdown">
-        <h2>Join the <strong>conversation</strong></h2>
-        <p class="mg-t-md"><a href="/resources/matrix/" class="btn btn-primary mg-r-md">Join Matrix <i class="fas fa-arrow-right"></i></a> <a href="/resources/mailing-lists/" class="btn btn-secondary">Join our mailing lists <i class="fas fa-arrow-right"></i></a></p>
-      </Section>
-      <Section><MediaBlock title="Led by a **dedicated community**" media="/img/flatline/team-work.svg" alt="Illustration of a team working together on a project, with a shared vision and goal." animate>The Xen community is a dynamic and collaborative ecosystem comprised of developers, researchers, and enthusiasts dedicated to advancing open-source virtualization technology. With diverse backgrounds and expertise, members actively contribute to Xen's evolution, fostering innovation, sharing knowledge, and supporting one another through continuous development efforts.<p class="mg-t-md"><a href="/contribute/get-started/" class="btn btn-primary">Get started <i class="fas fa-arrow-right"></i></a></p></MediaBlock></Section>
-      <Section><MediaBlock title="About **Xen Project**" media="/img/flatline/data-process.svg" alt="Illustration of a laptop connected to cloud storage and file management icons." mediaPosition="right" animate>The Xen community is a dynamic and collaborative ecosystem comprised of developers, researchers, and enthusiasts dedicated to advancing open-source virtualization technology. With diverse backgrounds and expertise, members actively contribute to Xen's evolution, fostering innovation, sharing knowledge, and supporting one another through continuous development efforts.<p class="mg-t-md"><a href="/contribute/get-started/" class="btn btn-secondary">Get started <i class="fas fa-arrow-right"></i></a></p></MediaBlock></Section>
-    </div>
-  </article>
-</LegacyLayout>
+const groups: Array<{id: Project['group']; eyebrow: string; title: string; description: string}> = [
+  {
+    id: 'core',
+    eyebrow: 'Core',
+    title: 'The hypervisor and the platform built on it.',
+    description: 'The Xen hypervisor, the XAPI toolstack that manages it, and XCP-ng, which packages both into a complete virtualization platform.',
+  },
+  {
+    id: 'platforms',
+    eyebrow: 'Security and platforms',
+    title: 'Work that extends Xen to new systems.',
+    description: 'Embedded and automotive support, memory introspection for security monitoring, and drivers for Windows guests.',
+  },
+  {
+    id: 'specialized',
+    eyebrow: 'Specialized systems',
+    title: 'Unikernels that run directly on Xen.',
+    description: 'Library operating systems that build small, single-purpose guests.',
+  },
+  {
+    id: 'resources',
+    eyebrow: 'Project resources',
+    title: 'Keys for verifying releases.',
+    description: 'Signing keys for releases and security advisories.',
+  },
+];
+
+const projectsIn = (group: Project['group']) => projects.filter(project => project.group === group);
+---
+<BaseLayout {title} {description} {keywords} publicShell>
+  <Hero
+    id="hero"
+    eyebrow="Projects"
+    title="All projects"
+    statement="Open-source virtualization, from the hypervisor up."
+    description="The Xen Project hosts the Xen hypervisor and the projects around it. Each one is developed in the open, under the same governance, with its own maintainers and community."
+    actions={[
+      {label: 'Start contributing', href: '/contribute/get-started/'},
+      {label: 'Join the mailing lists', href: '/resources/mailing-lists/', variant: 'secondary'},
+    ]}
+    containerSize="page"
+  />
+
+  {groups.map((group, index) => (
+    <Section id={group.id} surface={index % 2 === 0 ? '0' : '1'} spacing="technical">
+      <Container>
+        <div class="group-layout">
+          <Stack gap="3">
+            <Text size="eyebrow" tone="accent-primary">{group.eyebrow}</Text>
+            <Heading size="heading-l">{group.title}</Heading>
+            <Text size="caption">{group.description}</Text>
+          </Stack>
+          <Grid columns="2" gap="5">
+            {projectsIn(group.id).map(project => (
+              <Card>
+                <Stack gap="3">
+                  <Heading as="h3" size="heading-m">{project.title}</Heading>
+                  <Text size="caption">{project.description}</Text>
+                  <a class="text-link" href={project.route} aria-label={`Explore ${project.title}`}>Explore<span aria-hidden="true"> →</span></a>
+                </Stack>
+              </Card>
+            ))}
+          </Grid>
+        </div>
+      </Container>
+    </Section>
+  ))}
+
+  <CTA
+    title="Join the conversation."
+    description="Every project is discussed in public. Ask questions, follow design discussions, or find a first issue to work on."
+    actions={[
+      {label: 'Join Matrix', href: '/resources/matrix/'},
+      {label: 'Join the mailing lists', href: '/resources/mailing-lists/', variant: 'secondary'},
+    ]}
+  />
+</BaseLayout>
+<style>
+  .group-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; align-items: start; }
+  .text-link { color: var(--xp-accent-primary); text-underline-offset: .25em; font-size: .875rem; }
+  @media (max-width: 1023px) {
+    .group-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>

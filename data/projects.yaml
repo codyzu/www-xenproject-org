@@ -1,36 +1,45 @@
 - title: OpenPGP Keys
   description: OpenPGP Keys for the Xen Project.
   route: /projects/hypervisor/openpgp-keys/
+  group: resources
   order: 10
 - title: Embedded & Automotive
   description: Open source virtualization for embedded and automotive systems that need isolation, mixed workloads, hardware-aware boundaries, and long-term platform control.
   route: /projects/embedded-and-automotive/
+  group: platforms
   order: 20
 - title: HVMI
   description: Explore Xen Project's Hypervisor Memory Introspection (HVMI). Learn how HVMI enhances security by providing real-time monitoring and protection for virtualized environments.
   route: /projects/hvmi/
+  group: platforms
   order: 30
 - title: Hypervisor
-  description: Discover Xen Hypervisor, the open-source virtualization platform.
+  description: An open-source type-1 hypervisor with a small core and isolated service domains, used from servers and desktops to embedded and automotive systems.
   route: /projects/hypervisor/
+  group: core
   order: 40
 - title: Mirage OS
   description: MirageOS is a library operating system that constructs unikernels for secure, high-performance, low-energy footprint applications.
   route: /projects/mirage-os/
+  group: specialized
   order: 50
 - title: Unikraft
   description: Unikraft is an open-source project for building efficient, secure unikernels. It provides customizable libraries and tools to create lightweight, single-purpose operating systems.
   route: /projects/unikraft/
+  group: specialized
   order: 60
 - title: Windows PV Drivers
   description: Windows PV Drivers enhance the performance and efficiency of Windows virtual machines. Access documentation and support for seamless integration.
   route: /projects/windows-pv-drivers/
+  group: platforms
   order: 70
 - title: XAPI
   description: The XAPI project is an enterprise-ready toolstack for use with the Xen Project hypervisor.
   route: /projects/xapi/
+  group: core
   order: 80
 - title: XCP-ng
   description: XCP-ng (Xen Cloud Platform – new generation) is a turnkey virtualization platform built on the Xen Project Hypervisor and using the Xen API (XAPI). It is typically managed with Xen Orchestra, an agentless, multi-cluster web interface that provides management, monitoring, and backup capabilities.
   route: /projects/xcp-ng/
+  group: core
   order: 90

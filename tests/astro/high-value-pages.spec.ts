@@ -28,7 +28,7 @@ const highValuePages = [
     name: 'about',
     path: '/about/',
     title: /About Xen Project/i,
-    heading: /About Xen Project/i,
+    heading: /^About the Xen Project$/i,
     screenshot: 'about-page.png',
   },
   {

@@ -60,20 +60,4 @@ test.describe('homepage latest project momentum', () => {
     expect(Math.max(...titleOffsets) - Math.min(...titleOffsets)).toBeLessThan(0.5);
   });
 
-  test('keeps the legacy About news presentation on the shared server-side cache', async ({page}) => {
-    const ghostRequests: string[] = [];
-    page.on('request', (request) => {
-      if (request.url().includes('/ghost/api/content/')) ghostRequests.push(request.url());
-    });
-    await page.goto('/about/');
-
-    const latest = page.locator('[data-latest-news]');
-    await expect(latest).toBeVisible();
-    const postCount = await latest.locator('article:not(.carousel-item--clone)').count();
-    expect(postCount).toBeGreaterThan(0);
-    expect(postCount).toBeLessThanOrEqual(10);
-    await expect(latest).not.toHaveAttribute('data-ghost-content-api-key');
-    await expect(latest).not.toHaveAttribute('data-ghost-api-url');
-    expect(ghostRequests).toEqual([]);
-  });
 });

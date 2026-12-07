@@ -110,18 +110,23 @@ exceptions:
     kind: redesigned-page
     scope: full page narrative, section structure, and resource links
     reason: The route moves from the legacy MDX layout to BaseLayout. It replaces inaccurate claims (GitLab issue 11) and clipart with a layered architecture diagram, sourced project facts, measured real-time results, deployment examples, and documentation links that replace the old sidebar.
-  - id: about-claim-corrections
+  - id: about-redesign
     route: /about/
-    kind: accuracy-correction
-    scope: hypervisor and XAPI technology descriptions, and page description
-    reason: Removes the unsupported "open source standard" and "leading" claims and uses the current XenServer name (GitLab issue 11).
-  - id: all-projects-claim-correction
+    kind: redesigned-page
+    scope: full page narrative, section structure, technology and principle summaries, history timeline, and member logos
+    reason: The route moves from LegacyLayout to BaseLayout. Clipart and the legacy news block are replaced by the community group photo, a dated history timeline, governance principles, and member logos. Unsupported claims are removed (GitLab issue 11).
+  - id: all-projects-redesign
     route: /projects/all-projects/
-    kind: accuracy-correction
-    scope: page description
-    reason: Removes the unsupported "leading open source hypervisor" claim (GitLab issue 11).
-  - id: xcp-ng-claim-correction
+    kind: redesigned-index
+    scope: page description, grouped project cards, and calls to action
+    reason: The route moves from LegacyLayout to BaseLayout and groups projects the same way as the Projects menu. Duplicated filler sections and the description copied from the About page are removed.
+  - id: xcp-ng-redesign
     route: /projects/xcp-ng/
+    kind: redesigned-page
+    scope: full page narrative, section structure, and resource links
+    reason: The route moves from the legacy MDX layout to BaseLayout, with a platform diagram instead of clipart. Unverifiable investment and staffing figures and an unsupported security comparison are removed (GitLab issue 11).
+  - id: hypervisor-project-summary
+    route: /
     kind: accuracy-correction
-    scope: Secure Hypervisor feature description
-    reason: Replaces the unsupported "one of the most secure virtualization platforms" claim with a description of the design (GitLab issue 11).
+    scope: Hypervisor project card description
+    reason: The shared project description in data/projects.yaml now says what the hypervisor is and where it is used, instead of a generic "Discover" teaser.

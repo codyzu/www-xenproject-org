@@ -14,7 +14,7 @@ export const hypervisorPlatformLayersDiagram: PlatformLayersDiagramData = {
       description: 'Each operating system runs in its own domain with its own memory and virtual CPUs.',
       items: [
         {label: 'Linux', icon: 'i-carbon-linux'},
-        {label: 'Windows', icon: 'i-carbon-laptop'},
+        {label: 'Windows', icon: 'i-carbon-window-base'},
         {label: 'RTOS', icon: 'i-carbon-time'},
         {label: 'Unikernels', icon: 'i-carbon-application'},
       ],

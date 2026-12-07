@@ -3,14 +3,15 @@ import {projects} from '../../src/data/projects.ts';
 import {navigationItems} from '../../src/data/navigation.ts';
 
 test.describe('Phase 7A cutover-readiness routes', () => {
-  test('renders the complete ordered project catalog', async ({page}) => {
+  test('renders the complete project catalog grouped by area', async ({page}) => {
     await page.goto('/projects/all-projects/');
     await expect(page.getByRole('heading', {level: 1, name: 'All projects'})).toBeVisible();
-    const cards = page.locator('.list-pages .card');
-    await expect(cards).toHaveCount(projects.length);
-    await expect(cards.locator('.card__label')).toHaveText(projects.map(project => project.title));
-    for (const [index, project] of projects.entries()) {
-      await expect(cards.nth(index).getByRole('link', {name: 'Discover'})).toHaveAttribute('href', project.route);
+    const groupOrder = ['core', 'platforms', 'specialized', 'resources'];
+    const expected = groupOrder.flatMap(group => projects.filter(project => project.group === group));
+    expect(expected).toHaveLength(projects.length);
+    await expect(page.locator('main h3')).toHaveText(expected.map(project => project.title));
+    for (const project of projects) {
+      await expect(page.getByRole('link', {name: `Explore ${project.title}`})).toHaveAttribute('href', project.route);
     }
   });
 

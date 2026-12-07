@@ -1,76 +1,203 @@
 ---
-import LatestNewsShell from '../../components/legacy/LatestNewsShell.astro';
-import MediaBlock from '../../components/legacy/MediaBlock.astro';
-import LogoWheel from '../../components/react/LogoWheel';
-import Section from '../../components/legacy/Section.astro';
-import LegacyLayout from '../../layouts/LegacyLayout.astro';
+import {Image} from 'astro:assets';
+import CTA from '../../components/blocks/CTA.astro';
+import FeatureGrid from '../../components/blocks/FeatureGrid.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import LogoCloud from '../../components/blocks/LogoCloud.astro';
+import Container from '../../components/primitives/Container.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import Section from '../../components/primitives/Section.astro';
+import Stack from '../../components/primitives/Stack.astro';
+import Text from '../../components/primitives/Text.astro';
+import groupPhoto from '../../assets/photos/xen-community-group-photo.png';
+import {memberLogos} from '../../data/member-logos';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'About Xen Project';
-const description = 'Learn about Xen Project, its mission, history, and the vibrant community behind the Xen open source hypervisor. Find out how you can get involved.';
-const keywords = ['Xen Project', 'virtualization', 'hypervisor', 'open source', 'cloud computing', 'community', 'innovation', 'governance', 'collaboration', 'security', 'embedded systems', 'real-time systems', 'automotive', 'Linux Foundation'];
+const description = 'The Xen Project is an open community that develops the Xen hypervisor and related open-source virtualization projects as a Linux Foundation project. Learn how it works, its history, and how to get involved.';
+const keywords = ['Xen Project', 'virtualization', 'hypervisor', 'open source', 'community', 'governance', 'history', 'Linux Foundation', 'members'];
+
+const technologies = [
+  {
+    icon: 'i-carbon-chip',
+    title: 'Xen hypervisor',
+    description: 'An open-source type-1 hypervisor with a small core, used in servers, security-focused desktops, and embedded and automotive systems.',
+    href: '/projects/hypervisor/',
+    linkLabel: 'Explore the hypervisor',
+  },
+  {
+    icon: 'i-carbon-container-services',
+    title: 'XAPI and XCP-ng',
+    description: 'The XAPI toolstack manages pools of Xen hosts. XCP-ng and XenServer build complete virtualization platforms on it.',
+    href: '/projects/xcp-ng/',
+    linkLabel: 'Explore XCP-ng',
+  },
+  {
+    icon: 'i-carbon-window-base',
+    title: 'Windows PV Drivers',
+    description: 'Drivers that let Windows guests use Xen\'s paravirtualized devices. Linux and BSD include their drivers upstream.',
+    href: '/projects/windows-pv-drivers/',
+    linkLabel: 'Explore Windows PV Drivers',
+  },
+  {
+    icon: 'i-carbon-application',
+    title: 'Unikernels',
+    description: 'Unikraft and MirageOS build small, single-purpose guests that run directly on Xen.',
+    href: '/projects/all-projects/',
+    linkLabel: 'See all projects',
+  },
+];
+
+const principles = [
+  {
+    icon: 'i-carbon-earth',
+    title: 'Openness',
+    description: 'Anyone can participate under the same rules, including direct competitors in the marketplace.',
+  },
+  {
+    icon: 'i-carbon-view',
+    title: 'Transparency',
+    description: 'Discussions, decisions, plans, and minutes are public and easy to find.',
+  },
+  {
+    icon: 'i-carbon-growth',
+    title: 'Meritocracy',
+    description: 'Responsibility follows contribution. Leadership roles are earned through peer recognition.',
+  },
+  {
+    icon: 'i-carbon-tree-view',
+    title: 'Local decision making',
+    description: 'Each sub-project makes the technical decisions that only affect it.',
+  },
+];
+
+const milestones = [
+  {year: '2003', text: 'Xen is published at SOSP by researchers at the University of Cambridge.', href: '/research/barham2003xen/', label: 'Read the paper'},
+  {year: '2013', text: 'The Xen Project becomes a Linux Foundation Collaborative Project.'},
+  {year: '2018', text: 'The project marks 15 years of Xen.', href: 'https://15anniversary.xenproject.org/', label: 'Explore the 15-year history', external: true},
+  {year: '2023', text: 'Twenty years of Xen.'},
+  {year: '2026', text: 'Every release from Xen 4.20 gets five years of support, Xen 4.22 ships, and the Xen Safety Initiative launches.', href: '/technology/safety/', label: 'Learn about safety work'},
+];
 ---
+<BaseLayout {title} {description} {keywords} publicShell>
+  <Hero
+    id="hero"
+    eyebrow="About"
+    title="About the Xen Project"
+    statement="An open community building open-source virtualization since 2003."
+    description="The Xen Project develops the Xen hypervisor and the projects around it. Contributors from many companies, universities, and individuals work on it in public, as a Linux Foundation project, under the GPLv2."
+    actions={[
+      {label: 'Get started', href: '/contribute/get-started/'},
+      {label: 'Read the governance', href: '/about/governance/', variant: 'secondary'},
+    ]}
+    layout="balanced"
+  >
+    <figure slot="media" class="group-photo">
+      <Image src={groupPhoto} alt="Group photo of Xen Project contributors at a Xen Project Developer and Design Summit, standing in front of a stage with Xen Project banners." widths={[640, 960, 1280]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" />
+      <figcaption>Contributors at a Xen Project Developer and Design Summit.</figcaption>
+    </figure>
+  </Hero>
 
-<LegacyLayout title={title} description={description} keywords={keywords}>
-  <article class="article page-single">
-    <div class="container page-top"><h1>{title}</h1><div class="description">{description}</div></div>
-    <div class="single-content">
-      <Section>
-        <MediaBlock title="A global open source community" media="/img/flatline/java.svg" alt="Illustration of a laptop displaying code, with a cup of coffee and a notebook beside it, symbolizing a coding or development environment." animate>
-          <p>Xen (pronounced /’zɛn/) Project has its origins in the ancient Greek term Xenos (ξένος), which can be used to refer to guest-friends whose relationship is constructed under the ritual of xenia (“guest-friendship”), which in term is a wordplay on the idea of guest operating systems as well as a community of developers and users. Learn about the project’s interesting history here.</p>
-          <p>The community follows a number of principles, including Openness, Transparency, Meritocracy, and Consensus Decision Making.</p>
-          <p>Find out more about how the community governs itself.</p>
-        </MediaBlock>
-      </Section>
+  <FeatureGrid
+    id="technologies"
+    eyebrow="What we build"
+    title="One hypervisor, and the projects built around it."
+    columns="4"
+    features={technologies}
+  />
 
-      <img src="/img/others/xen-team-photo-2.png" alt="Group photo of attendees at the Xen Project Developer and Design Summit, standing in front of a presentation screen with the Xen Project logo." class="image-ratio-large" loading="lazy" />
+  <FeatureGrid
+    id="principles"
+    eyebrow="How we work"
+    title="Open by default."
+    description="The project follows a small set of principles set out in its governance. Technical decisions belong to the people who do the work."
+    surface="1"
+    columns="4"
+    features={principles}
+  />
 
-      <Section>
-        <MediaBlock media="/img/flatline/data-process-with-xen-logo.svg" mediaPosition="right" alt="Illustration of a computer monitor displaying bar charts and server racks labeled with Xen Project logos, representing data management and analysis." animate>
-          <p>The Xen Project is the home for several virtualization-related open source projects. The community is focused on advancing virtualization in a number of different commercial and open source applications, including server virtualization, Infrastructure as a Services (IaaS), desktop virtualization, security applications, embedded and hardware appliances, and automotive/aviation.</p>
-          <p>Software hosted on XenProject.org is, and always will be, open source. The code is licensed under the GNU General Public License (GPL2). Our community follows a governance process based on openness, transparency, and meritocracy.</p>
-        </MediaBlock>
-      </Section>
+  <Section id="name" spacing="technical">
+    <Container>
+      <div class="two-column">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">The name</Text>
+          <Heading size="heading-l">Xen, from the Greek xenos.</Heading>
+        </Stack>
+        <Stack gap="4">
+          <Text>Xen (pronounced /zɛn/) comes from the ancient Greek xenos (ξένος), a guest-friend bound by xenia, the ritual of hospitality. It fits a hypervisor that hosts guest operating systems, and a community of developers and users.</Text>
+        </Stack>
+      </div>
+    </Container>
+  </Section>
 
-      <Section>
-        <MediaBlock title="History" media="/img/others/xen-project-s-history.svg" alt="Illustration of a timeline with milestones for the years 2003, 2013, 2018 and 2024, representing project progress and development." animate>
-          <p>We recently celebrated 20 years in The Xen Project. The timeline shows key milestones over the years, starting from 2003 to the present day in 2024.</p>
-          <p class="mg-t-md"><a href="https://15anniversary.xenproject.org/" class="btn btn-secondary">Discover Xen Project history <i class="fas fa-arrow-up-right-from-square"></i></a></p>
-        </MediaBlock>
-      </Section>
+  <Section id="history" surface="1" spacing="technical">
+    <Container>
+      <div class="two-column">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">History</Text>
+          <Heading size="heading-l">More than twenty years of Xen.</Heading>
+        </Stack>
+        <ol class="timeline">
+          {milestones.map(milestone => (
+            <li>
+              <span class="timeline-year">{milestone.year}</span>
+              <p>
+                {milestone.text}
+                {milestone.href && <> <a href={milestone.href}>{milestone.label}<span aria-hidden="true">{'external' in milestone ? ' ↗' : ' →'}</span></a></>}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Container>
+  </Section>
 
-      <Section class="section-square-rounded">
-        <div class="row cols-2">
-          <div class="col">
-            <h2>Open-source technologies</h2>
-            <p>The Xen Project has created a number of open source technologies for specific purposes:</p>
-            <p>If you are unsure which technology is right for you, check out our team portals. In addition, read the Xen Overview document to learn about Xen's architecture, components and some of the key choices you will have to make.</p>
-          </div>
-          <div class="col color-txt-base">
-            <ul>
-              <li><strong>The Xen Project Hypervisor</strong> is an open source type-1 hypervisor and the foundation for all solutions hosted on the Xen Project website. It includes a build configuration for Arm that targets embedded and mobile devices on the Arm architecture.</li>
-              <li><strong>Drivers for the Xen Project Hypervisor</strong> are delivered with host operating systems such as Linux and BSD distributions. The project maintains Windows drivers, which are developed as part of the Windows PV Drivers project.</li>
-              <li><strong>XAPI</strong> is a Xen Project toolstack for an enterprise-ready virtualization platforms based on the Xen Hypervisor. XAPI adds further management functionality to Xen and adds many integrations for cloud, storage, and networking solutions. XAPI is used by XenServer (formerly Citrix Hypervisor), XCP-ng and Magrana Server.</li>
-              <li><strong>The project also hosts a number of Unikernel technologies:</strong> Unikraft, which is an SDK to build Unikernel bases; Mirage OS which is a Ocaml based Unikernel.</li>
-            </ul>
-          </div>
-        </div>
-      </Section>
+  <Section id="linux-foundation" spacing="technical">
+    <Container>
+      <div class="two-column">
+        <Stack gap="3">
+          <Text size="eyebrow" tone="muted">Stewardship</Text>
+          <Heading size="heading-l">A Linux Foundation project.</Heading>
+        </Stack>
+        <Stack gap="4">
+          <Text>The Xen Project is a <a href="https://www.linuxfoundation.org/">Linux Foundation</a> Collaborative Project. The Linux Foundation provides the legal, financial, and organizational home, so the community can focus on the software.</Text>
+          <Text>Software hosted by the Xen Project is, and always will be, open source.</Text>
+        </Stack>
+      </div>
+    </Container>
+  </Section>
 
-      <Section>
-        <MediaBlock title="A Linux Foundation collaborative project" media="/img/logos/logo-linux-foundation.svg" alt="The Linux Foundation logo" animate>
-          <p>Projects under The Linux Foundation are independently funded software projects that harness the power of collaborative development to fuel innovation across industries and ecosystems. By spreading the collaborative DNA of the largest collaborative software development project in history, The Linux Foundation provides the essential collaborative and organizational framework so project hosts can focus on innovation and results. Linux Foundation Collaborative Projects span the enterprise, mobile, and embedded markets and are backed by many of the largest names in computing.</p>
-        </MediaBlock>
-      </Section>
+  <LogoCloud
+    id="members"
+    eyebrow="Members"
+    title="Supported by members who help steer the project."
+    description="The Advisory Board funds shared infrastructure, events, and trademark stewardship. Technical decisions stay with the open community."
+    surface="1"
+    logos={memberLogos}
+    action={{label: 'Become a member', href: '/about/become-a-member/', variant: 'secondary'}}
+  />
 
-      <Section>
-        <MediaBlock title="Governed by Xen project members" mediaPosition="right" animate>
-          <p>Board members can propose and vote upon changes to the Xen Project. Members also gain valuable strategic insight into project plans and future scope.</p>
-          <p class="mg-t-md"><a href="/about/become-a-member/" class="btn btn-secondary">Join the advisory board <i class="fas fa-arrow-right"></i></a></p>
-          <div id="logo-wheel" class="uno-w-full" slot="media"><LogoWheel client:visible /></div>
-        </MediaBlock>
-      </Section>
-
-      <Section><LatestNewsShell /></Section>
-    </div>
-  </article>
-</LegacyLayout>
+  <CTA
+    title="Get involved."
+    description="Send a patch, review one, test a release on your hardware, or improve the documentation. Every kind of contribution counts."
+    actions={[
+      {label: 'Start contributing', href: '/contribute/get-started/'},
+      {label: 'Read the blog', href: '/blog/', variant: 'secondary'},
+    ]}
+  />
+</BaseLayout>
+<style>
+  .group-photo { margin: 0; display: grid; gap: .75rem; }
+  .group-photo :global(img) { width: 100%; height: auto; border-radius: var(--xp-radius-lg, 1rem); border: 1px solid var(--xp-border-muted); }
+  .group-photo figcaption { color: var(--xp-text-muted); font-size: .8125rem; }
+  .two-column { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; align-items: start; }
+  .two-column a { color: var(--xp-accent-primary); text-underline-offset: .25em; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; border-left: 2px solid var(--xp-border-muted); }
+  .timeline li { position: relative; padding-left: 1.5rem; display: grid; gap: .25rem; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: .35rem; width: 12px; height: 12px; border-radius: 999px; background: var(--xp-accent-primary); }
+  .timeline-year { font-weight: 700; color: var(--xp-text-primary); font-variant-numeric: tabular-nums; }
+  .timeline p { margin: 0; color: var(--xp-text-secondary); }
+  @media (max-width: 767px) {
+    .two-column { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>

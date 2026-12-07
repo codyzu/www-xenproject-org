@@ -1,73 +1,135 @@
 - main:
+  - paragraph: Projects / XCP-ng
+  - heading "XCP-ng. Turnkey virtualization built on Xen." [level=1]
+  - paragraph: XCP-ng (Xen Cloud Platform – new generation) packages the Xen hypervisor and the XAPI toolstack into one open-source platform for running virtual machines. It is typically managed with Xen Orchestra and runs everything from a single homelab server to large data-center pools.
+  - link "Download XCP-ng":
+    - /url: /resources/downloads
+  - link "Read the documentation":
+    - /url: https://docs.xcp-ng.org/
+  - figure "An XCP-ng pool":
+    - paragraph: An XCP-ng pool
+    - paragraph: Management
+    - paragraph: Xen Orchestra
+    - paragraph: A web interface and API for pools, backups, monitoring, and access control across many hosts.
+    - list:
+      - listitem: Web UI
+      - listitem: Backups
+      - listitem: API
+    - paragraph: Domains
+    - paragraph: Virtual machines and XAPI
+    - paragraph: Guests run in their own domains. The XAPI toolstack in the control domain manages pools, storage, networking, and live migration.
+    - list:
+      - listitem: Linux VMs
+      - listitem: Windows VMs
+      - listitem: XAPI
+    - paragraph: Virtualization boundary
+    - paragraph: Xen hypervisor
+    - paragraph: The same open-source Xen hypervisor, packaged and tested as part of each XCP-ng release.
+    - paragraph: Hardware
+    - paragraph: x86 servers
+    - paragraph: From a single homelab machine to pools of data-center hosts with shared storage.
+    - paragraph: Xen Orchestra manages pools of XCP-ng hosts through the XAPI toolstack, which runs in the control domain above the Xen hypervisor on x86 servers. Virtual machines run as separate guest domains.
+  - paragraph: Why XCP-ng
+  - heading "Everything you need to run virtual machines, in one open-source platform." [level=2]
   - article:
-    - heading "XCP-ng" [level=1]
-    - text: XCP-ng (Xen Cloud Platform – new generation) is a turnkey virtualization platform built on the Xen Project Hypervisor and using the Xen API (XAPI). It is typically managed with Xen Orchestra, an agentless, multi-cluster web interface that provides management, monitoring, and backup capabilities.
-    - heading "Turnkey open-source hypervisor" [level=2]:
-      - text: Turnkey
-      - strong: open-source hypervisor
-    - paragraph:
-      - text: XCP-ng enables an easy way to deploy a VM based infrastructure using Xen as the hypervisor and XAPI to deliver an out of the box, turnkey, solution. XCP-ng satisfies the needs of any sized organization from their thriving community of homelabbers to massive data centers.
-      - strong: XCP-ng is built to run in numerous configurations for any type of production environment.
-      - text: See
-      - link "real-world examples":
-        - /url: https://vates.tech/user-stories/?utm_source=xenproject.org&utm_medium=backlink
-      - text: of XCP-ng in action.
-    - 'img "Logo of XCP-ng : Illustration of a red rocket ship blasting off into space with a circular background, symbolizing innovation and progress."'
-    - heading "Project’s history" [level=2]:
-      - text: Project’s
-      - strong: history
-    - paragraph:
-      - text: In 2018 XCP-ng was born, following Citrix System’s announcement to remove features from their free version and place them behind paid tiers. XCP-ng was launched with the intentions of revitalizing the original goals of the XCP project, to
-      - strong: provide free and community back version of XenServer.
-    - img "Illustration of a timeline with milestones for the years 2018, 2020, 2022 and 2024, representing project progress and development."
+    - heading "Complete out of the box" [level=3]
+    - paragraph: One installer gives you the Xen hypervisor, the XAPI toolstack, storage and networking, and live migration between hosts in a pool.
+  - article:
+    - heading "Managed with Xen Orchestra" [level=3]
+    - paragraph: An agentless web interface and API for many pools at once, with backups, monitoring, and role-based access control.
+    - link "Explore Xen Orchestra":
+      - /url: https://xen-orchestra.com/
+  - article:
+    - heading "Long-term support releases" [level=3]
+    - paragraph: XCP-ng 8.3 is the current long-term support release, with regular updates, so stable deployments can run for years.
+    - link "Download XCP-ng":
+      - /url: /resources/downloads
+  - article:
+    - heading "Xen isolation underneath" [level=3]
+    - paragraph: Guests run in separate Xen domains, and device access goes through the control domain unless you assign a device directly. Security updates ship regularly.
+    - link "Learn about the hypervisor":
+      - /url: /projects/hypervisor
+  - article:
+    - heading "Commercial support when you need it" [level=3]
+    - paragraph: Vates, the company behind XCP-ng and Xen Orchestra, sells professional support. The platform itself stays fully open source.
+    - link "See support options":
+      - /url: https://vates.tech/pricing-and-support/
+  - article:
+    - heading "An active community" [level=3]
+    - paragraph: From homelabs to data centers, users share guides and answers on the forum, and file and discuss issues on GitHub.
+    - link "Visit the forum":
+      - /url: https://xcp-ng.org/forum/
+  - paragraph: History
+  - heading "A community-backed XenServer, since 2018." [level=2]
+  - paragraph: "XCP-ng was born in 2018, after Citrix moved features of the free XenServer edition behind paid tiers. It revived the goal of the original Xen Cloud Platform: a free, community-backed distribution of XenServer."
+  - paragraph: Today XCP-ng is developed by a team of engineers at Vates together with community contributors, and is one of the platforms organizations evaluate as an alternative to VMware vSphere.
+  - paragraph: Get started
+  - heading "From first install to production." [level=2]
+  - article:
+    - heading "Read the documentation" [level=3]
+    - paragraph: Step-by-step guides from installation to managing pools, storage, and virtual machines.
+    - link "XCP-ng documentation":
+      - /url: https://docs.xcp-ng.org/
+  - article:
+    - heading "Watch the training videos" [level=3]
+    - paragraph: Video tutorials on installing XCP-ng and running it with Xen Orchestra.
+    - link "Training playlist":
+      - /url: https://www.youtube.com/watch?v=xJyJdUB7z-A&list=PLH8MZTWmpNThavT5xh8f11DgawmmEJsgJ
+  - article:
+    - heading "See it in production" [level=3]
+    - paragraph: User stories from organizations that run XCP-ng.
+    - link "Real-world examples":
+      - /url: https://vates.tech/user-stories/?utm_source=xenproject.org&utm_medium=backlink
+  - paragraph: Contribute
+  - heading "Test, report, and contribute." [level=2]
+  - paragraph: XCP-ng is developed in the open. The development process explains how to help through testing, feedback, or code.
+  - navigation "XCP-ng resources":
+    - paragraph: XCP-ng
     - list:
       - listitem:
-        - heading " Scalable" [level=2]
-        - paragraph: XCP-ng benefits from Long-term support with regular updates. This ensures that the platform will continue to be interoperable and work with your existing and future tools and that stable deployments will continue for many years.
+        - link "Documentation":
+          - /url: https://docs.xcp-ng.org/
       - listitem:
-        - heading " Secure Hypervisor" [level=2]
-        - paragraph: XCP-ng is based on the Xen hypervisor, which keeps device drivers and management tools out of the hypervisor itself. Monthly security updates improve security and prevent loopholes. In addition only the domain zero is able to communicate directly to your hardware, greatly reducing the risk of attacks through unprivileged VMs.
+        - link "Development process":
+          - /url: https://docs.xcp-ng.org/category/development-process/
       - listitem:
-        - heading " Innovative" [level=2]
-        - paragraph: Benefiting from more than € 15 million euros in investments, 20 dedicated developers and monthly updates, XCP-ng continues to improve the performance, security and the interoperability of the platform.
+        - link "Source code on GitHub":
+          - /url: https://github.com/xcp-ng
       - listitem:
-        - heading " Easy to administrate" [level=2]
-        - paragraph: Step-by-step guides covering installation to management of VMS and active community forums, make it easier than ever to use XCP-ng.
-    - heading "How to get started?" [level=2]:
-      - text: How to
-      - strong: get started?
-    - paragraph:
-      - text: There are many ways to get started with XCP-ng. There are a number of
-      - strong: video training tutorials
-      - text: on our youtube channel,
-      - strong: step-by-step written instructions
-      - text: in our documentation, and a training course for XCP-ng is coming soon.
-    - paragraph:
-      - link:
-        - /url: https://www.youtube.com/watch?v=xJyJdUB7z-A&list=PLH8MZTWmpNThavT5xh8f11DgawmmEJsgJ
-    - paragraph:
-      - link "Watch training ":
-        - /url: https://www.youtube.com/watch?v=xJyJdUB7z-A&list=PLH8MZTWmpNThavT5xh8f11DgawmmEJsgJ
-    - paragraph
-    - paragraph:
-      - link:
-        - /url: https://docs.xcp-ng.org/
-    - paragraph:
-      - link "Read step-by-step documentation instructions":
-        - /url: https://docs.xcp-ng.org/
-    - link "":
-      - /url: https://docs.xcp-ng.org/
-    - paragraph
-    - img "Illustration of a green rocket launching from a laptop screen, symbolizing a startup or new project launch."
-    - heading "Development process" [level=2]:
-      - strong: Development
-      - text: process
-    - paragraph: XCP-ng is actively developed by a dedicated team of engineers, alongside a growing community of contributors. Our documentation details the development process and how you can get involved—through testing, feedback, or code contributions. The current LTS version is XCP-ng 8.3.
-    - paragraph:
-      - link:
-        - /url: https://xcp-ng.org/docs/develprocess.html
-    - paragraph:
-      - link "Read about XCP-ng development process ":
-        - /url: https://xcp-ng.org/docs/develprocess.html
-    - paragraph
-    - img "Illustration of a person typing code on a computer, symbolizing software development and programming."
+        - link "Report a bug":
+          - /url: https://github.com/xcp-ng/xcp/issues
+      - listitem:
+        - link "Forum":
+          - /url: https://xcp-ng.org/forum/
+  - navigation "Related pages":
+    - paragraph: On this site
+    - list:
+      - listitem:
+        - link "Xen hypervisor":
+          - /url: /projects/hypervisor
+      - listitem:
+        - link "XAPI toolstack":
+          - /url: /projects/xapi
+      - listitem:
+        - link "Cloud and infrastructure":
+          - /url: /resources/use-cases
+      - listitem:
+        - link "Downloads":
+          - /url: /resources/downloads
+  - heading "Try XCP-ng on your own hardware." [level=2]
+  - paragraph: Install it on a spare x86 machine, then add Xen Orchestra to manage it.
+  - link "Download XCP-ng":
+    - /url: /resources/downloads
+  - link "Ask on the forum":
+    - /url: https://xcp-ng.org/forum/
+  - region "Was this page helpful?":
+    - paragraph: Was this page helpful?
+    - group "Was this page helpful?":
+      - link "Yes, this page was helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fxcp-ng%2F&entry.323267374=Yes
+        - text: "Yes"
+      - link "No, this page was not helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fxcp-ng%2F&entry.323267374=No
+        - text: "No"
+      - link "Have a suggestion?":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fxcp-ng%2F

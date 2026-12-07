@@ -1,74 +1,139 @@
 - main:
+  - paragraph: About
+  - heading "About the Xen Project" [level=1]
+  - paragraph: An open community building open-source virtualization since 2003.
+  - paragraph: The Xen Project develops the Xen hypervisor and the projects around it. Contributors from many companies, universities, and individuals work on it in public, as a Linux Foundation project, under the GPLv2.
+  - link "Get started":
+    - /url: /contribute/get-started
+  - link "Read the governance":
+    - /url: /about/governance
+  - figure "Contributors at a Xen Project Developer and Design Summit.":
+    - img "Group photo of Xen Project contributors at a Xen Project Developer and Design Summit, standing in front of a stage with Xen Project banners."
+    - text: Contributors at a Xen Project Developer and Design Summit.
+  - paragraph: What we build
+  - heading "One hypervisor, and the projects built around it." [level=2]
   - article:
-    - heading "About Xen Project" [level=1]
-    - text: Learn about Xen Project, its mission, history, and the vibrant community behind the Xen open source hypervisor. Find out how you can get involved.
-    - heading "A global open source community" [level=2]
-    - paragraph: Xen (pronounced /’zɛn/) Project has its origins in the ancient Greek term Xenos (ξένος), which can be used to refer to guest-friends whose relationship is constructed under the ritual of xenia (“guest-friendship”), which in term is a wordplay on the idea of guest operating systems as well as a community of developers and users. Learn about the project’s interesting history here.
-    - paragraph: The community follows a number of principles, including Openness, Transparency, Meritocracy, and Consensus Decision Making.
-    - paragraph: Find out more about how the community governs itself.
-    - img "Illustration of a laptop displaying code, with a cup of coffee and a notebook beside it, symbolizing a coding or development environment."
-    - img "Group photo of attendees at the Xen Project Developer and Design Summit, standing in front of a presentation screen with the Xen Project logo."
-    - paragraph: The Xen Project is the home for several virtualization-related open source projects. The community is focused on advancing virtualization in a number of different commercial and open source applications, including server virtualization, Infrastructure as a Services (IaaS), desktop virtualization, security applications, embedded and hardware appliances, and automotive/aviation.
-    - paragraph: Software hosted on XenProject.org is, and always will be, open source. The code is licensed under the GNU General Public License (GPL2). Our community follows a governance process based on openness, transparency, and meritocracy.
-    - img "Illustration of a computer monitor displaying bar charts and server racks labeled with Xen Project logos, representing data management and analysis."
-    - heading "History" [level=2]
-    - paragraph: We recently celebrated 20 years in The Xen Project. The timeline shows key milestones over the years, starting from 2003 to the present day in 2024.
-    - paragraph:
-      - link "Discover Xen Project history ":
-        - /url: https://15anniversary.xenproject.org/
-    - img "Illustration of a timeline with milestones for the years 2003, 2013, 2018 and 2024, representing project progress and development."
-    - heading "Open-source technologies" [level=2]
-    - paragraph: "The Xen Project has created a number of open source technologies for specific purposes:"
-    - paragraph: If you are unsure which technology is right for you, check out our team portals. In addition, read the Xen Overview document to learn about Xen's architecture, components and some of the key choices you will have to make.
-    - list:
-      - listitem:
-        - strong: The Xen Project Hypervisor
-        - text: is an open source type-1 hypervisor and the foundation for all solutions hosted on the Xen Project website. It includes a build configuration for Arm that targets embedded and mobile devices on the Arm architecture.
-      - listitem:
-        - strong: Drivers for the Xen Project Hypervisor
-        - text: are delivered with host operating systems such as Linux and BSD distributions. The project maintains Windows drivers, which are developed as part of the Windows PV Drivers project.
-      - listitem:
-        - strong: XAPI
-        - text: is a Xen Project toolstack for an enterprise-ready virtualization platforms based on the Xen Hypervisor. XAPI adds further management functionality to Xen and adds many integrations for cloud, storage, and networking solutions. XAPI is used by XenServer (formerly Citrix Hypervisor), XCP-ng and Magrana Server.
-      - listitem:
-        - strong: "The project also hosts a number of Unikernel technologies:"
-        - text: Unikraft, which is an SDK to build Unikernel bases; Mirage OS which is a Ocaml based Unikernel.
-    - heading "A Linux Foundation collaborative project" [level=2]
-    - paragraph: Projects under The Linux Foundation are independently funded software projects that harness the power of collaborative development to fuel innovation across industries and ecosystems. By spreading the collaborative DNA of the largest collaborative software development project in history, The Linux Foundation provides the essential collaborative and organizational framework so project hosts can focus on innovation and results. Linux Foundation Collaborative Projects span the enterprise, mobile, and embedded markets and are backed by many of the largest names in computing.
-    - img "The Linux Foundation logo"
-    - heading "Governed by Xen project members" [level=2]
-    - paragraph: Board members can propose and vote upon changes to the Xen Project. Members also gain valuable strategic insight into project plans and future scope.
-    - paragraph:
-      - link "Join the advisory board ":
-        - /url: /about/become-a-member
-    - list:
-      - listitem:
-        - img "amd logo"
-      - listitem:
-        - img "arm logo"
-      - listitem:
-        - img "aws logo"
-      - listitem:
-        - img "boeing logo"
-      - listitem:
-        - img "epam logo"
-      - listitem:
-        - img "ford logo"
-      - listitem:
-        - img "honda logo"
-      - listitem:
-        - img "logo linux foundation"
-      - listitem:
-        - img "renesas logo"
-      - listitem:
-        - img "vates logo"
-      - listitem:
-        - img "xenserver logo"
-    - heading "Latest news Read all news " [level=2]:
-      - text: Latest
-      - strong: news
-      - link "Read all news ":
-        - /url: /blog
-    - region "Latest Xen Project news":
-      - button "Previous news" [disabled]: 
-      - button "Next news": 
+    - heading "Xen hypervisor" [level=3]
+    - paragraph: An open-source type-1 hypervisor with a small core, used in servers, security-focused desktops, and embedded and automotive systems.
+    - link "Explore the hypervisor":
+      - /url: /projects/hypervisor
+  - article:
+    - heading "XAPI and XCP-ng" [level=3]
+    - paragraph: The XAPI toolstack manages pools of Xen hosts. XCP-ng and XenServer build complete virtualization platforms on it.
+    - link "Explore XCP-ng":
+      - /url: /projects/xcp-ng
+  - article:
+    - heading "Windows PV Drivers" [level=3]
+    - paragraph: Drivers that let Windows guests use Xen's paravirtualized devices. Linux and BSD include their drivers upstream.
+    - link "Explore Windows PV Drivers":
+      - /url: /projects/windows-pv-drivers
+  - article:
+    - heading "Unikernels" [level=3]
+    - paragraph: Unikraft and MirageOS build small, single-purpose guests that run directly on Xen.
+    - link "See all projects":
+      - /url: /projects/all-projects
+  - paragraph: How we work
+  - heading "Open by default." [level=2]
+  - paragraph: The project follows a small set of principles set out in its governance. Technical decisions belong to the people who do the work.
+  - article:
+    - heading "Openness" [level=3]
+    - paragraph: Anyone can participate under the same rules, including direct competitors in the marketplace.
+  - article:
+    - heading "Transparency" [level=3]
+    - paragraph: Discussions, decisions, plans, and minutes are public and easy to find.
+  - article:
+    - heading "Meritocracy" [level=3]
+    - paragraph: Responsibility follows contribution. Leadership roles are earned through peer recognition.
+  - article:
+    - heading "Local decision making" [level=3]
+    - paragraph: Each sub-project makes the technical decisions that only affect it.
+  - paragraph: The name
+  - heading "Xen, from the Greek xenos." [level=2]
+  - paragraph: Xen (pronounced /zɛn/) comes from the ancient Greek xenos (ξένος), a guest-friend bound by xenia, the ritual of hospitality. It fits a hypervisor that hosts guest operating systems, and a community of developers and users.
+  - paragraph: History
+  - heading "More than twenty years of Xen." [level=2]
+  - list:
+    - listitem:
+      - text: "2003"
+      - paragraph:
+        - text: Xen is published at SOSP by researchers at the University of Cambridge.
+        - link "Read the paper":
+          - /url: /research/barham2003xen
+    - listitem:
+      - text: "2013"
+      - paragraph: The Xen Project becomes a Linux Foundation Collaborative Project.
+    - listitem:
+      - text: "2018"
+      - paragraph:
+        - text: The project marks 15 years of Xen.
+        - link "Explore the 15-year history":
+          - /url: https://15anniversary.xenproject.org/
+    - listitem:
+      - text: "2023"
+      - paragraph: Twenty years of Xen.
+    - listitem:
+      - text: "2026"
+      - paragraph:
+        - text: Every release from Xen 4.20 gets five years of support, Xen 4.22 ships, and the Xen Safety Initiative launches.
+        - link "Learn about safety work":
+          - /url: /technology/safety
+  - paragraph: Stewardship
+  - heading "A Linux Foundation project." [level=2]
+  - paragraph:
+    - text: The Xen Project is a
+    - link "Linux Foundation":
+      - /url: https://www.linuxfoundation.org/
+    - text: Collaborative Project. The Linux Foundation provides the legal, financial, and organizational home, so the community can focus on the software.
+  - paragraph: Software hosted by the Xen Project is, and always will be, open source.
+  - paragraph: Members
+  - heading "Supported by members who help steer the project." [level=2]
+  - paragraph: The Advisory Board funds shared infrastructure, events, and trademark stewardship. Technical decisions stay with the open community.
+  - link "Visit AMD":
+    - /url: http://www.amd.com/
+    - img "AMD"
+  - link "Visit ARM":
+    - /url: https://www.arm.com/
+    - img "ARM"
+  - link "Visit AWS":
+    - /url: https://aws.amazon.com/
+    - img "AWS"
+  - link "Visit Boeing":
+    - /url: https://www.boeing.com/
+    - img "Boeing"
+  - link "Visit EPAM":
+    - /url: https://www.epam.com/
+    - img "EPAM"
+  - link "Visit Ford Motor Company":
+    - /url: https://ford.com/
+    - img "Ford Motor Company"
+  - link "Visit Honda":
+    - /url: https://www.honda.com/
+    - img "Honda"
+  - link "Visit Renesas":
+    - /url: https://www.renesas.com/
+    - img "Renesas"
+  - link "Visit Vates":
+    - /url: https://vates.fr/
+    - img "Vates"
+  - link "Visit XenServer":
+    - /url: https://www.xenserver.com/
+    - img "XenServer"
+  - link "Become a member":
+    - /url: /about/become-a-member
+  - heading "Get involved." [level=2]
+  - paragraph: Send a patch, review one, test a release on your hardware, or improve the documentation. Every kind of contribution counts.
+  - link "Start contributing":
+    - /url: /contribute/get-started
+  - link "Read the blog":
+    - /url: /blog
+  - region "Was this page helpful?":
+    - paragraph: Was this page helpful?
+    - group "Was this page helpful?":
+      - link "Yes, this page was helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fabout%2F&entry.323267374=Yes
+        - text: "Yes"
+      - link "No, this page was not helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fabout%2F&entry.323267374=No
+        - text: "No"
+      - link "Have a suggestion?":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fabout%2F

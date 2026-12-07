@@ -323,16 +323,10 @@ for (const filePath of browserFiles) {
 
 if (ghostContentRequired) {
   const homepagePath = path.join(artifactDirectory, 'index.html');
-  const aboutPath = path.join(artifactDirectory, 'about/index.html');
   const homepage = fs.existsSync(homepagePath) ? load(fs.readFileSync(homepagePath, 'utf8')) : undefined;
-  const about = fs.existsSync(aboutPath) ? load(fs.readFileSync(aboutPath, 'utf8')) : undefined;
 
   if (!homepage || homepage('#latest article').length === 0) {
     errors.push('index.html: required cached Ghost latest-news content is missing');
-  }
-
-  if (!about || about('[data-latest-news] article').length === 0) {
-    errors.push('about/index.html: required cached Ghost latest-news content is missing');
   }
 }
 

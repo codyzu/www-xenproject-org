@@ -8,6 +8,7 @@ const projectSchema = z.object({
   description: z.string().min(1),
   route: z.string().regex(/^\/projects\/.+\/$/),
   order: z.number().int().nonnegative(),
+  group: z.enum(['core', 'platforms', 'specialized', 'resources']),
 });
 
 export type Project = z.infer<typeof projectSchema>;

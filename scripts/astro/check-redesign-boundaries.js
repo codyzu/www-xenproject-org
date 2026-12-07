@@ -105,6 +105,9 @@ for (const filePath of publicPageFiles) {
   const isInternalDesignSystem = file === 'src/pages/internal/design-system.astro';
   const isApprovedPublicRedesign = [
     'src/pages/index.astro',
+    'src/pages/about/index.astro',
+    'src/pages/projects/all-projects.astro',
+    'src/pages/projects/xcp-ng.astro',
     'src/pages/about/become-a-member.astro',
     'src/pages/about/project-members.astro',
     'src/pages/community/index.astro',

@@ -1,64 +1,92 @@
 - main:
+  - paragraph: Projects
+  - heading "All projects" [level=1]
+  - paragraph: Open-source virtualization, from the hypervisor up.
+  - paragraph: The Xen Project hosts the Xen hypervisor and the projects around it. Each one is developed in the open, under the same governance, with its own maintainers and community.
+  - link "Start contributing":
+    - /url: /contribute/get-started
+  - link "Join the mailing lists":
+    - /url: /resources/mailing-lists
+  - paragraph: Core
+  - heading "The hypervisor and the platform built on it." [level=2]
+  - paragraph: The Xen hypervisor, the XAPI toolstack that manages it, and XCP-ng, which packages both into a complete virtualization platform.
   - article:
-    - heading "All projects" [level=1]
-    - text: Learn about Xen Project, its mission, history, and the vibrant community behind the Xen open source hypervisor. Find out how you can get involved.
-    - heading "OpenPGP Keys" [level=2]
-    - text: OpenPGP Keys for the Xen Project.
-    - link "Discover ":
-      - /url: /projects/hypervisor/openpgp-keys
-    - heading "Embedded & Automotive" [level=2]
-    - text: Open source virtualization for embedded and automotive systems that need isolation, mixed workloads, hardware-aware boundaries, and long-term platform control.
-    - link "Discover ":
-      - /url: /projects/embedded-and-automotive
-    - heading "HVMI" [level=2]
-    - text: Explore Xen Project's Hypervisor Memory Introspection (HVMI). Learn how HVMI enhances security by providing real-time monitoring and protection for virtualized environments.
-    - link "Discover ":
-      - /url: /projects/hvmi
-    - heading "Hypervisor" [level=2]
-    - text: Discover Xen Hypervisor, the open-source virtualization platform.
-    - link "Discover ":
+    - heading "Hypervisor" [level=3]
+    - paragraph: An open-source type-1 hypervisor with a small core and isolated service domains, used from servers and desktops to embedded and automotive systems.
+    - link "Explore Hypervisor":
       - /url: /projects/hypervisor
-    - heading "Mirage OS" [level=2]
-    - text: MirageOS is a library operating system that constructs unikernels for secure, high-performance, low-energy footprint applications.
-    - link "Discover ":
-      - /url: /projects/mirage-os
-    - heading "Unikraft" [level=2]
-    - text: Unikraft is an open-source project for building efficient, secure unikernels. It provides customizable libraries and tools to create lightweight, single-purpose operating systems.
-    - link "Discover ":
-      - /url: /projects/unikraft
-    - heading "Windows PV Drivers" [level=2]
-    - text: Windows PV Drivers enhance the performance and efficiency of Windows virtual machines. Access documentation and support for seamless integration.
-    - link "Discover ":
-      - /url: /projects/windows-pv-drivers
-    - heading "XAPI" [level=2]
-    - text: The XAPI project is an enterprise-ready toolstack for use with the Xen Project hypervisor.
-    - link "Discover ":
+      - text: Explore
+  - article:
+    - heading "XAPI" [level=3]
+    - paragraph: The XAPI project is an enterprise-ready toolstack for use with the Xen Project hypervisor.
+    - link "Explore XAPI":
       - /url: /projects/xapi
-    - heading "XCP-ng" [level=2]
-    - text: XCP-ng (Xen Cloud Platform – new generation) is a turnkey virtualization platform built on the Xen Project Hypervisor and using the Xen API (XAPI). It is typically managed with Xen Orchestra, an agentless, multi-cluster web interface that provides management, monitoring, and backup capabilities.
-    - link "Discover ":
+      - text: Explore
+  - article:
+    - heading "XCP-ng" [level=3]
+    - paragraph: XCP-ng (Xen Cloud Platform – new generation) is a turnkey virtualization platform built on the Xen Project Hypervisor and using the Xen API (XAPI). It is typically managed with Xen Orchestra, an agentless, multi-cluster web interface that provides management, monitoring, and backup capabilities.
+    - link "Explore XCP-ng":
       - /url: /projects/xcp-ng
-    - heading "Join the conversation" [level=2]:
-      - text: Join the
-      - strong: conversation
-    - paragraph:
-      - link "Join Matrix ":
-        - /url: /resources/matrix
-      - link "Join our mailing lists ":
-        - /url: /resources/mailing-lists
-    - heading "Led by a dedicated community" [level=2]:
-      - text: Led by a
-      - strong: dedicated community
-    - text: The Xen community is a dynamic and collaborative ecosystem comprised of developers, researchers, and enthusiasts dedicated to advancing open-source virtualization technology. With diverse backgrounds and expertise, members actively contribute to Xen's evolution, fostering innovation, sharing knowledge, and supporting one another through continuous development efforts.
-    - paragraph:
-      - link "Get started ":
-        - /url: /contribute/get-started
-    - img "Illustration of a team working together on a project, with a shared vision and goal."
-    - heading "About Xen Project" [level=2]:
-      - text: About
-      - strong: Xen Project
-    - text: The Xen community is a dynamic and collaborative ecosystem comprised of developers, researchers, and enthusiasts dedicated to advancing open-source virtualization technology. With diverse backgrounds and expertise, members actively contribute to Xen's evolution, fostering innovation, sharing knowledge, and supporting one another through continuous development efforts.
-    - paragraph:
-      - link "Get started ":
-        - /url: /contribute/get-started
-    - img "Illustration of a laptop connected to cloud storage and file management icons."
+      - text: Explore
+  - paragraph: Security and platforms
+  - heading "Work that extends Xen to new systems." [level=2]
+  - paragraph: Embedded and automotive support, memory introspection for security monitoring, and drivers for Windows guests.
+  - article:
+    - heading "Embedded & Automotive" [level=3]
+    - paragraph: Open source virtualization for embedded and automotive systems that need isolation, mixed workloads, hardware-aware boundaries, and long-term platform control.
+    - link "Explore Embedded & Automotive":
+      - /url: /projects/embedded-and-automotive
+      - text: Explore
+  - article:
+    - heading "HVMI" [level=3]
+    - paragraph: Explore Xen Project's Hypervisor Memory Introspection (HVMI). Learn how HVMI enhances security by providing real-time monitoring and protection for virtualized environments.
+    - link "Explore HVMI":
+      - /url: /projects/hvmi
+      - text: Explore
+  - article:
+    - heading "Windows PV Drivers" [level=3]
+    - paragraph: Windows PV Drivers enhance the performance and efficiency of Windows virtual machines. Access documentation and support for seamless integration.
+    - link "Explore Windows PV Drivers":
+      - /url: /projects/windows-pv-drivers
+      - text: Explore
+  - paragraph: Specialized systems
+  - heading "Unikernels that run directly on Xen." [level=2]
+  - paragraph: Library operating systems that build small, single-purpose guests.
+  - article:
+    - heading "Mirage OS" [level=3]
+    - paragraph: MirageOS is a library operating system that constructs unikernels for secure, high-performance, low-energy footprint applications.
+    - link "Explore Mirage OS":
+      - /url: /projects/mirage-os
+      - text: Explore
+  - article:
+    - heading "Unikraft" [level=3]
+    - paragraph: Unikraft is an open-source project for building efficient, secure unikernels. It provides customizable libraries and tools to create lightweight, single-purpose operating systems.
+    - link "Explore Unikraft":
+      - /url: /projects/unikraft
+      - text: Explore
+  - paragraph: Project resources
+  - heading "Keys for verifying releases." [level=2]
+  - paragraph: Signing keys for releases and security advisories.
+  - article:
+    - heading "OpenPGP Keys" [level=3]
+    - paragraph: OpenPGP Keys for the Xen Project.
+    - link "Explore OpenPGP Keys":
+      - /url: /projects/hypervisor/openpgp-keys
+      - text: Explore
+  - heading "Join the conversation." [level=2]
+  - paragraph: Every project is discussed in public. Ask questions, follow design discussions, or find a first issue to work on.
+  - link "Join Matrix":
+    - /url: /resources/matrix
+  - link "Join the mailing lists":
+    - /url: /resources/mailing-lists
+  - region "Was this page helpful?":
+    - paragraph: Was this page helpful?
+    - group "Was this page helpful?":
+      - link "Yes, this page was helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fall-projects%2F&entry.323267374=Yes
+        - text: "Yes"
+      - link "No, this page was not helpful":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fall-projects%2F&entry.323267374=No
+        - text: "No"
+      - link "Have a suggestion?":
+        - /url: https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform?usp=pp_url&entry.1495144884=https%3A%2F%2Fxenproject.org%2Fprojects%2Fall-projects%2F

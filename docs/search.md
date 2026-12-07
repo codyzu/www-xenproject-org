@@ -38,7 +38,7 @@ message.
 
 - `npm run build` builds Astro and Pagefind. It reads `.cache/ghost-search/posts.json` if present, never contacts Ghost,
   and completes with an Astro-only index plus clear warnings when the cache is absent. The homepage latest-news section
-  and the legacy About-page news presentation omit themselves when no usable cache exists.
+  omits itself when no usable cache exists.
 - `npm run search:refresh` optionally loads `.env.local`, fetches every page of public posts, and atomically replaces the
   normalized local cache. Exported shell or CI values take precedence over the file. Both Ghost variables are required;
   a failed refresh leaves the previous cache intact.

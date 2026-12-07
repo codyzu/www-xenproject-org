@@ -27,7 +27,7 @@ const routes = [
   ['/projects/unikraft/', 'Unikraft', 'Basic concepts'],
   ['/projects/windows-pv-drivers/', 'Windows PV Drivers', 'About Windows PV Drivers'],
   ['/projects/xapi/', 'XAPI', 'What is XAPI?'],
-  ['/projects/xcp-ng/', 'XCP-ng', 'Project’s history'],
+  ['/projects/xcp-ng/', 'XCP-ng', 'Everything you need to run virtual machines', 'XCP-ng. Turnkey virtualization built on Xen.'],
   ['/resources/mailing-lists/', 'Join mailing lists', 'General'],
 ] as const;
 

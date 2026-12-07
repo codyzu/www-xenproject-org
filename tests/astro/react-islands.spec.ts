@@ -36,15 +36,11 @@ test.describe('React island migration guardrails', () => {
     );
   });
 
-  test('hydrates the Astro-owned About logo wheel island', async ({page}) => {
+  test('keeps the redesigned About page free of the retired logo wheel', async ({page}) => {
     await page.goto('/about/');
 
-    const island = page.locator('#logo-wheel').first();
-    await island.scrollIntoViewIfNeeded();
-    await expect(island).toBeVisible();
-    await expect(island.locator('img')).not.toHaveCount(0);
-    await expect(island.locator('img').first()).toHaveAttribute('alt', /\S/);
-    await expect(island.locator('img').first()).toHaveAttribute('src', /\S/);
+    await expect(page.locator('#logo-wheel')).toHaveCount(0);
+    await expect(page.getByRole('heading', {level: 1, name: 'About the Xen Project'})).toBeVisible();
   });
 
   test('hydrates the Astro-owned Get started logo wheel island', async ({page}) => {

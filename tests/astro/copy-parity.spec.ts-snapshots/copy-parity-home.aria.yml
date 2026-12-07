@@ -120,7 +120,7 @@
       - /url: /projects/hvmi
   - article:
     - heading "Hypervisor" [level=3]
-    - paragraph: Discover Xen Hypervisor, the open-source virtualization platform.
+    - paragraph: An open-source type-1 hypervisor with a small core and isolated service domains, used from servers and desktops to embedded and automotive systems.
     - link "Explore the hypervisor":
       - /url: /projects/hypervisor
   - article:
