@@ -1,7 +1,7 @@
 - main:
   - article:
     - heading "All projects" [level=1]
-    - text: Learn about Xen Project, its mission, history, and the vibrant community behind the leading open source hypervisor. Find out how you can get involved.
+    - text: Learn about Xen Project, its mission, history, and the vibrant community behind the Xen open source hypervisor. Find out how you can get involved.
     - heading "OpenPGP Keys" [level=2]
     - text: OpenPGP Keys for the Xen Project.
     - link "Discover ":

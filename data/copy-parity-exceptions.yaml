@@ -105,3 +105,18 @@ exceptions:
     kind: event-update
     scope: recap hero, highlight film, recordings, program, venue, design day, and sponsor acknowledgments
     reason: Xen Summit 2026 is now a permanent past-event recap; expired registration and travel calls to action have been removed.
+  - id: about-claim-corrections
+    route: /about/
+    kind: accuracy-correction
+    scope: hypervisor and XAPI technology descriptions, and page description
+    reason: Removes the unsupported "open source standard" and "leading" claims and uses the current XenServer name (GitLab issue 11).
+  - id: all-projects-claim-correction
+    route: /projects/all-projects/
+    kind: accuracy-correction
+    scope: page description
+    reason: Removes the unsupported "leading open source hypervisor" claim (GitLab issue 11).
+  - id: xcp-ng-claim-correction
+    route: /projects/xcp-ng/
+    kind: accuracy-correction
+    scope: Secure Hypervisor feature description
+    reason: Replaces the unsupported "one of the most secure virtualization platforms" claim with a description of the design (GitLab issue 11).

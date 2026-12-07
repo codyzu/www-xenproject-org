@@ -1,6 +1,6 @@
 export const siteMetadata = {
   title: 'Xen Project',
   description:
-    'The Xen Project develops enterprise-grade open source virtualization solutions trusted by millions of users. Secure, flexible, and powerful hypervisor technology.',
+    'The Xen Project develops an open source type-1 hypervisor and related virtualization technologies for servers, cloud, security-focused systems, and embedded and automotive platforms.',
   socialImage: '/img/logo-xen.svg',
 } as const;

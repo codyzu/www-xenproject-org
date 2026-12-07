@@ -1,7 +1,7 @@
 - main:
   - article:
     - heading "About Xen Project" [level=1]
-    - text: Learn about Xen Project, its mission, history, and the vibrant community behind the leading open source hypervisor. Find out how you can get involved.
+    - text: Learn about Xen Project, its mission, history, and the vibrant community behind the Xen open source hypervisor. Find out how you can get involved.
     - heading "A global open source community" [level=2]
     - paragraph: Xen (pronounced /’zɛn/) Project has its origins in the ancient Greek term Xenos (ξένος), which can be used to refer to guest-friends whose relationship is constructed under the ritual of xenia (“guest-friendship”), which in term is a wordplay on the idea of guest operating systems as well as a community of developers and users. Learn about the project’s interesting history here.
     - paragraph: The community follows a number of principles, including Openness, Transparency, Meritocracy, and Consensus Decision Making.
@@ -23,13 +23,13 @@
     - list:
       - listitem:
         - strong: The Xen Project Hypervisor
-        - text: is the open source standard for hardware virtualization and the foundation for all solutions hosted on the Xen Project website. It includes a build configuration for Arm that targets embedded and mobile devices on the Arm architecture.
+        - text: is an open source type-1 hypervisor and the foundation for all solutions hosted on the Xen Project website. It includes a build configuration for Arm that targets embedded and mobile devices on the Arm architecture.
       - listitem:
         - strong: Drivers for the Xen Project Hypervisor
         - text: are delivered with host operating systems such as Linux and BSD distributions. The project maintains Windows drivers, which are developed as part of the Windows PV Drivers project.
       - listitem:
         - strong: XAPI
-        - text: is a Xen Project toolstack for an enterprise-ready virtualization platforms based on the Xen Hypervisor. XAPI adds further management functionality to Xen and adds many integrations for cloud, storage, and networking solutions. XAPI is used by the Citrix Hypervisor, XCP-ng and Magrana Server.
+        - text: is a Xen Project toolstack for an enterprise-ready virtualization platforms based on the Xen Hypervisor. XAPI adds further management functionality to Xen and adds many integrations for cloud, storage, and networking solutions. XAPI is used by XenServer (formerly Citrix Hypervisor), XCP-ng and Magrana Server.
       - listitem:
         - strong: "The project also hosts a number of Unikernel technologies:"
         - text: Unikraft, which is an SDK to build Unikernel bases; Mirage OS which is a Ocaml based Unikernel.
