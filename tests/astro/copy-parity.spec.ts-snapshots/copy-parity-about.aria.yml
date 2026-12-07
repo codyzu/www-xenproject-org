@@ -7,9 +7,9 @@
     - /url: /contribute/get-started
   - link "Read the governance":
     - /url: /about/governance
-  - figure "Contributors at a Xen Project Developer and Design Summit.":
-    - img "Group photo of Xen Project contributors at a Xen Project Developer and Design Summit, standing in front of a stage with Xen Project banners."
-    - text: Contributors at a Xen Project Developer and Design Summit.
+  - figure "Contributors at Xen Summit 2026, hosted by Renesas near Munich, September 2026.":
+    - img "Group photo of Xen Project contributors at Xen Summit 2026, standing and kneeling in two rows in an open courtyard between Xen Project Summit banners."
+    - text: Contributors at Xen Summit 2026, hosted by Renesas near Munich, September 2026.
   - paragraph: What we build
   - heading "One hypervisor, and the projects built around it." [level=2]
   - article:

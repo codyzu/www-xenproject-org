@@ -9,7 +9,7 @@ import Heading from '../../components/primitives/Heading.astro';
 import Section from '../../components/primitives/Section.astro';
 import Stack from '../../components/primitives/Stack.astro';
 import Text from '../../components/primitives/Text.astro';
-import groupPhoto from '../../assets/photos/xen-community-group-photo.png';
+import groupPhoto from '../../assets/photos/xen-summit-2026-group.jpg';
 import {memberLogos} from '../../data/member-logos';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -90,13 +90,23 @@ const milestones = [
       {label: 'Get started', href: '/contribute/get-started/'},
       {label: 'Read the governance', href: '/about/governance/', variant: 'secondary'},
     ]}
-    layout="balanced"
-  >
-    <figure slot="media" class="group-photo">
-      <Image src={groupPhoto} alt="Group photo of Xen Project contributors at a Xen Project Developer and Design Summit, standing in front of a stage with Xen Project banners." widths={[640, 960, 1280]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" />
-      <figcaption>Contributors at a Xen Project Developer and Design Summit.</figcaption>
-    </figure>
-  </Hero>
+  />
+
+  <Section id="community" surface="0" spacing="technical">
+    <Container>
+      <figure class="group-photo">
+        <Image
+          src={groupPhoto}
+          alt="Group photo of Xen Project contributors at Xen Summit 2026, standing and kneeling in two rows in an open courtyard between Xen Project Summit banners."
+          widths={[640, 960, 1280, 1920, 2560]}
+          sizes="(min-width: 1440px) 1360px, calc(100vw - 2rem)"
+          fetchpriority="high"
+          loading="eager"
+        />
+        <figcaption>Contributors at Xen Summit 2026, hosted by Renesas near Munich, September 2026.</figcaption>
+      </figure>
+    </Container>
+  </Section>
 
   <FeatureGrid
     id="technologies"
@@ -188,7 +198,10 @@ const milestones = [
 </BaseLayout>
 <style>
   .group-photo { margin: 0; display: grid; gap: .75rem; }
-  .group-photo :global(img) { width: 100%; height: auto; border-radius: var(--xp-radius-lg, 1rem); border: 1px solid var(--xp-border-muted); }
+  .group-photo :global(img) { display: block; width: 100%; height: auto; border-radius: var(--xp-radius-lg, 1rem); border: 1px solid var(--xp-border-muted); }
+  @media (max-width: 40rem) {
+    .group-photo :global(img) { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 45%; }
+  }
   .group-photo figcaption { color: var(--xp-text-muted); font-size: .8125rem; }
   .two-column { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; align-items: start; }
   .two-column a { color: var(--xp-accent-primary); text-underline-offset: .25em; }
