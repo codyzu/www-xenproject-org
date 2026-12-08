@@ -114,17 +114,21 @@ const strengths = [
   },
 ];
 
-const latency = [
-  {guest: 'FreeRTOS', without: '10.98 µs', with: '4.37 µs'},
-  {guest: 'Linux RT', without: '15.4 µs', with: '6.5 µs'},
-  {guest: 'Xen Test Framework', without: '21.24 µs', with: '4.41 µs'},
+const realTimeTalk = 'https://www.youtube.com/watch?v=jYtbnaq-X18';
+
+const latency: Array<{configuration: string; linux: string; freertos?: string; best?: 'linux' | 'freertos'}> = [
+  {configuration: 'Baseline with no load', linux: '5 µs (bare metal)', freertos: '1 µs'},
+  {configuration: 'Noisy neighbour, no isolation', linux: '21 µs', freertos: '3 µs'},
+  {configuration: 'With cache allocation (CAT)', linux: '16 µs'},
+  {configuration: 'With cache coloring', linux: '14 µs', freertos: '1 µs', best: 'freertos'},
+  {configuration: 'With cache coloring and MBA', linux: '5 µs', best: 'linux'},
 ];
 
 const realTimeControls = [
-  'Fixed partitions with dom0less or Hyperlaunch boot',
-  'A dedicated core per real-time vCPU with the null scheduler',
-  'Cache isolation with LLC coloring or cache allocation (CAT)',
-  'Memory bandwidth caps on Dom0 with MBA',
+  'A dedicated core per real-time vCPU, with the null scheduler and 1:1 pinning',
+  'Cache isolation with cache coloring or cache allocation (CAT)',
+  'Memory bandwidth caps on the noisy domain with MBA',
+  'Deep C-states, frequency scaling, and idle halting turned off',
 ];
 
 const deployments = [
@@ -220,22 +224,27 @@ const related = [
       <div class="two-column">
         <Stack gap="4">
           <Text size="eyebrow" tone="muted">Measured real-time</Text>
-          <Heading size="heading-l">Under 7 µs interrupt latency, with the GPU under AI load.</Heading>
-          <Text>AMD measured worst-case interrupt latency over 12 hours on AMD Ryzen AI Embedded, with Dom0 running cache and memory-bandwidth stress. With Xen's real-time controls enabled, every guest stayed under 7 µs, including while an AI workload kept the GPU fully busy.</Text>
+          <Heading size="heading-l">Bare-metal interrupt latency, next to a noisy neighbour.</Heading>
+          <Text>On an AMD x86 Zen 5 platform, AMD engineers measured a Linux RT guest on Xen at 5 µs worst-case interrupt latency. That matches Linux RT on bare metal with no load, even though Dom0 ran maximum memory and cache stress on the other 11 cores. A FreeRTOS guest reached 1 µs.</Text>
+          <Text>The target was every cycle under 7 µs. The best configuration was validated in runs of 12, 24, and 48 hours.</Text>
           <ul class="control-list">
             {realTimeControls.map(control => <li>{control}</li>)}
           </ul>
-          <Text size="caption" tone="muted">Measured by Luca Miccio (AMD). Latency depends on the hardware, configuration, and workload, so measure on your own target.</Text>
+          <Text size="caption" tone="muted">Source: <a href={realTimeTalk}>Robots Among Us: a Least-Privilege Xen Architecture for Safe Humanoid Robots<span aria-hidden="true"> ↗</span></a>, by Stefano Stabellini and Jason Andryuk with measurements by Luca Miccio (AMD), Xen Summit 2026. The tests used a real-time configuration of Xen 4.21 with cache coloring ported to x86. Latency depends on the hardware, configuration, and workload, so measure on your own target.</Text>
         </Stack>
         <Card as="div">
           <table class="latency-table">
-            <caption>Worst-case interrupt latency over 12 hours, with Dom0 under cache and memory-bandwidth stress</caption>
+            <caption>Worst-case interrupt latency of a real-time guest on Xen, with Dom0 running maximum memory and cache stress</caption>
             <thead>
-              <tr><th scope="col">Guest</th><th scope="col">No isolation</th><th scope="col">Xen isolation</th></tr>
+              <tr><th scope="col">Configuration</th><th scope="col">Linux RT guest</th><th scope="col">FreeRTOS guest</th></tr>
             </thead>
             <tbody>
               {latency.map(row => (
-                <tr><th scope="row">{row.guest}</th><td>{row.without}</td><td class="latency-good">{row.with}</td></tr>
+                <tr>
+                  <th scope="row">{row.configuration}</th>
+                  <td class:list={{'latency-good': row.best === 'linux'}}>{row.linux}</td>
+                  <td class:list={{'latency-good': row.best === 'freertos', 'latency-none': !row.freertos}}>{row.freertos ?? 'Not reported'}</td>
+                </tr>
               ))}
             </tbody>
           </table>
@@ -343,6 +352,7 @@ const related = [
   .latency-table tbody th { color: var(--xp-text-primary); font-weight: 600; }
   .latency-table td { color: var(--xp-text-secondary); font-variant-numeric: tabular-nums; }
   .latency-table .latency-good { color: var(--xp-accent-primary); font-weight: 700; }
+  .latency-table .latency-none { color: var(--xp-text-muted); }
   .link-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .link-columns ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; font-size: .9375rem; }
   @media (max-width: 767px) {
