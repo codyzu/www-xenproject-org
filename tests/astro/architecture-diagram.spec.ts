@@ -112,6 +112,14 @@ test.describe('Interactive Xen architecture', () => {
       await expect(diagram.locator('[data-view="conventional"]')).toBeVisible();
       await expect(diagram.locator('[data-view="disaggregated"]')).toBeVisible();
       await expect(diagram.locator('[data-view="dom0less"]')).toBeVisible();
+      // Each view carries a heading and its I/O path as text, for readers without the drawing.
+      const headings = {conventional: 'Conventional deployment', disaggregated: 'Deployment with a driver domain', dom0less: 'Dom0less deployment'};
+      for (const [view, heading] of Object.entries(headings)) {
+        const section = diagram.locator(`[data-view="${view}"]`);
+        await expect(section.getByRole('heading', {level: 3, name: heading, exact: true})).toBeVisible();
+        await expect(section.locator('.io-steps li')).toHaveCount(3);
+      }
+      await expect(diagram.locator('[data-view="disaggregated"] .io-steps')).toContainText('Dom0 is not on this path');
       for (const id of ['dom0', 'guest', 'io', 'driver', 'boot', 'xen', 'hardware']) {
         const view = id === 'driver' ? 'disaggregated' : id === 'boot' ? 'dom0less' : 'conventional';
         // The I/O path is reached from the legend, outside the per-view diagrams.
