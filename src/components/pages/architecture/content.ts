@@ -104,19 +104,37 @@ export const architectureViews = [
   {
     id: 'conventional',
     title: 'Conventional',
+    heading: 'Conventional deployment',
     summary: 'Dom0 combines management with device services. Guest I/O passes through a backend in Dom0.',
+    steps: [
+      'The guest’s network frontend places a request in memory it shares with the backend through a grant table, and signals the backend over an event channel.',
+      'The network backend in Dom0 picks up the request and passes it to Dom0’s network device driver.',
+      'The driver in Dom0 sends the request to the physical network device.',
+    ],
     components: ['dom0', 'guest', 'io', 'xen', 'hardware'],
   },
   {
     id: 'disaggregated',
     title: 'Driver domains',
+    heading: 'Deployment with a driver domain',
     summary: 'Management stays in Dom0. A separate driver domain serves the guest’s network I/O.',
+    steps: [
+      'The guest’s network frontend places a request in memory it shares with the backend through a grant table, and signals the backend over an event channel.',
+      'The network backend in the driver domain picks up the request and passes it to that domain’s network device driver.',
+      'The driver in the driver domain sends the request to the physical network device, which is assigned to the driver domain. Dom0 is not on this path.',
+    ],
     components: ['dom0', 'guest', 'io', 'driver', 'xen', 'hardware'],
   },
   {
     id: 'dom0less',
     title: 'Dom0less',
+    heading: 'Dom0less deployment',
     summary: 'Xen starts each domain at boot and assigns devices directly. A control domain is optional.',
+    steps: [
+      'Xen creates the Linux domain and the real-time domain at boot from its boot configuration, without waiting for Dom0.',
+      'Each domain is assigned the device it needs: the network device to the Linux domain, another device to the real-time domain.',
+      'Each domain’s own driver accesses its assigned device directly. No backend in another domain is involved.',
+    ],
     components: ['boot', 'io', 'dom0', 'xen', 'hardware'],
   },
 ] as const;

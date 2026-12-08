@@ -17,10 +17,20 @@ import {architectureComponents, architectureViews} from './content';
   <div class="explorer-body">
     <div class="visual">
       {architectureViews.map((view, index) => (
-        <section data-view={view.id} id={`view-${view.id}`} aria-label={`${view.title} deployment`}>
-          <div class="view-caption"><span>{String(index + 1).padStart(2, '0')} /</span><p>{view.summary}</p></div>
+        <section data-view={view.id} id={`view-${view.id}`} aria-labelledby={`view-title-${view.id}`}>
+          <div class="view-caption">
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')} /</span>
+            <div>
+              <h3 class="view-title" id={`view-title-${view.id}`}>{view.heading}</h3>
+              <p>{view.summary}</p>
+            </div>
+          </div>
           <Scene mode={view.id} />
           <Scene mode={view.id} compact />
+          <div class="io-steps">
+            <h4>{view.id === 'dom0less' ? 'How each domain reaches its device' : 'How guest network I/O reaches the device'}</h4>
+            <ol>{view.steps.map(step => <li>{step}</li>)}</ol>
+          </div>
           {view.id === 'disaggregated' && <p class="configuration-note">¹ This example separates a network driver and backend. Other device services may remain in Dom0.</p>}
         </section>
       ))}
@@ -102,6 +112,10 @@ import {architectureComponents, architectureViews} from './content';
   .view-caption { display: flex; align-items: baseline; gap: .75rem; margin: 0 .5rem 1.5rem; color: var(--xp-text-secondary); font-size: .875rem; }
   .view-caption span { color: var(--xp-accent-primary); font-family: var(--xp-font-mono); white-space: nowrap; }
   .view-caption p { margin: 0; }
+  .view-title { margin: 0 0 .25rem; font-size: 1rem; }
+  .io-steps { margin: 1.25rem .5rem 0; padding-top: 1rem; border-top: 1px solid var(--xp-border-muted); color: var(--xp-text-secondary); font-size: .875rem; line-height: 1.6; }
+  .io-steps h4 { margin: 0 0 .5rem; font-family: var(--xp-font-mono); font-size: .6875rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--xp-accent-primary); }
+  .io-steps ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .35rem; }
   .legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem .5rem; color: var(--xp-text-secondary); font-size: .75rem; }
   .legend span { display: inline-flex; align-items: center; gap: .5rem; }
   .legend i { width: 1.2rem; height: .8rem; border: 1px solid var(--xp-text-muted); border-radius: 2px; }
