@@ -91,34 +91,47 @@
     - link "Explore Xen CI":
       - /url: /contribute/ci
   - paragraph: Measured real-time
-  - heading "Under 7 µs interrupt latency, with the GPU under AI load." [level=2]
-  - paragraph: AMD measured worst-case interrupt latency over 12 hours on AMD Ryzen AI Embedded, with Dom0 running cache and memory-bandwidth stress. With Xen's real-time controls enabled, every guest stayed under 7 µs, including while an AI workload kept the GPU fully busy.
+  - heading "Bare-metal interrupt latency, next to a noisy neighbour." [level=2]
+  - paragraph: On an AMD x86 Zen 5 platform, AMD engineers measured a Linux RT guest on Xen at 5 µs worst-case interrupt latency. That matches Linux RT on bare metal with no load, even though Dom0 ran maximum memory and cache stress on the other 11 cores. A FreeRTOS guest reached 1 µs.
+  - paragraph: The target was every cycle under 7 µs. The best configuration was validated in runs of 12, 24, and 48 hours.
   - list:
-    - listitem: Fixed partitions with dom0less or Hyperlaunch boot
-    - listitem: A dedicated core per real-time vCPU with the null scheduler
-    - listitem: Cache isolation with LLC coloring or cache allocation (CAT)
-    - listitem: Memory bandwidth caps on Dom0 with MBA
-  - paragraph: Measured by Luca Miccio (AMD). Latency depends on the hardware, configuration, and workload, so measure on your own target.
-  - table "Worst-case interrupt latency over 12 hours, with Dom0 under cache and memory-bandwidth stress":
-    - caption: Worst-case interrupt latency over 12 hours, with Dom0 under cache and memory-bandwidth stress
+    - listitem: A dedicated core per real-time vCPU, with the null scheduler and 1:1 pinning
+    - listitem: Cache isolation with cache coloring or cache allocation (CAT)
+    - listitem: Memory bandwidth caps on the noisy domain with MBA
+    - listitem: Deep C-states, frequency scaling, and idle halting turned off
+  - paragraph:
+    - text: "Source:"
+    - 'link "Robots Among Us: a Least-Privilege Xen Architecture for Safe Humanoid Robots"':
+      - /url: https://www.youtube.com/watch?v=jYtbnaq-X18
+    - text: ", by Stefano Stabellini and Jason Andryuk with measurements by Luca Miccio (AMD), Xen Summit 2026. The tests used a real-time configuration of Xen 4.21 with cache coloring ported to x86. Latency depends on the hardware, configuration, and workload, so measure on your own target."
+  - table "Worst-case interrupt latency of a real-time guest on Xen, with Dom0 running maximum memory and cache stress":
+    - caption: Worst-case interrupt latency of a real-time guest on Xen, with Dom0 running maximum memory and cache stress
     - rowgroup:
-      - row "Guest No isolation Xen isolation":
-        - columnheader "Guest"
-        - columnheader "No isolation"
-        - columnheader "Xen isolation"
+      - row "Configuration Linux RT guest FreeRTOS guest":
+        - columnheader "Configuration"
+        - columnheader "Linux RT guest"
+        - columnheader "FreeRTOS guest"
     - rowgroup:
-      - row "FreeRTOS 10.98 µs 4.37 µs":
-        - rowheader "FreeRTOS"
-        - cell "10.98 µs"
-        - cell "4.37 µs"
-      - row "Linux RT 15.4 µs 6.5 µs":
-        - rowheader "Linux RT"
-        - cell "15.4 µs"
-        - cell "6.5 µs"
-      - row "Xen Test Framework 21.24 µs 4.41 µs":
-        - rowheader "Xen Test Framework"
-        - cell "21.24 µs"
-        - cell "4.41 µs"
+      - row "Baseline with no load 5 µs (bare metal) 1 µs":
+        - rowheader "Baseline with no load"
+        - cell "5 µs (bare metal)"
+        - cell "1 µs"
+      - row "Noisy neighbour, no isolation 21 µs 3 µs":
+        - rowheader "Noisy neighbour, no isolation"
+        - cell "21 µs"
+        - cell "3 µs"
+      - row "With cache allocation (CAT) 16 µs Not reported":
+        - rowheader "With cache allocation (CAT)"
+        - cell "16 µs"
+        - cell "Not reported"
+      - row "With cache coloring 14 µs 1 µs":
+        - rowheader "With cache coloring"
+        - cell "14 µs"
+        - cell "1 µs"
+      - row "With cache coloring and MBA 5 µs Not reported":
+        - rowheader "With cache coloring and MBA"
+        - cell "5 µs"
+        - cell "Not reported"
   - paragraph: Where Xen runs
   - heading "One hypervisor, very different systems." [level=2]
   - paragraph: "Xen is the base layer of products and projects with different priorities: uptime and management at scale, strict isolation on a desktop, or timing guarantees on a shared chip."
