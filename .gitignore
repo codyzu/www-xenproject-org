@@ -15,6 +15,7 @@ screenshots/
 .env
 .env.local
 .env.*.local
+.claude/settings.local.json
 thumbs.db
 
 _untracked
