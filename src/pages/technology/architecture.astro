@@ -42,8 +42,8 @@ const related = [
   </Section>
   <Section id="deployment-models" surface="1" spacing="technical">
     <Container>
-      <Stack gap="8">
-        <Stack gap="3" class="uno-max-w-[54rem]">
+      <Stack gap="7">
+        <Stack gap="4" class="uno-max-w-[54rem]">
           <Text size="eyebrow" tone="muted">Deployment models</Text>
           <Heading size="heading-xl">The boundaries stay explicit. The deployment can change.</Heading>
           <Text>Dom0 with built-in drivers is one way to compose a Xen system. Which domains exist, and what each one is trusted to do, is a deployment choice. These building blocks move responsibilities out of the control domain or remove it entirely. Availability depends on the architecture, release, and configuration, so check the <a href={references[1].href}>feature support matrix</a> for a specific platform.</Text>
@@ -115,6 +115,9 @@ const related = [
 <style>
   :global(.architecture-intro) { padding-bottom: 2.5rem; border-top: 0; }
   :global(.architecture-diagram) { padding-top: 0; border-top: 0; }
+  :global(section.architecture-diagram) { padding-bottom: clamp(3rem, 5vw, 4rem); }
+  /* Keep multi-line section headings from leaving one word on the last line. */
+  :global(#deployment-models h2), .two-column :global(h2) { text-wrap: balance; }
   .two-column { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; }
   .two-column a, .text-link, .link-columns a { color: var(--xp-accent-primary); text-underline-offset: .25em; }
   .text-link { font-size: .875rem; }
