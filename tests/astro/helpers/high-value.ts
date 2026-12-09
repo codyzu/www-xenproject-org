@@ -247,8 +247,14 @@ export async function settlePage(page: Page) {
       new Promise<void>(resolve => globalThis.setTimeout(resolve, milliseconds));
 
     await Promise.race([document.fonts.ready, delay(5_000)]);
+    // Lazy images below the viewport do not load until they are scrolled near,
+    // so waiting for them only burns the timeouts below. Every image that can
+    // load (including all hero media used by screenshots) is still awaited.
+    const images = [...document.images].filter(image =>
+      image.complete || image.loading !== 'lazy' || image.getBoundingClientRect().top < globalThis.innerHeight);
+
     await Promise.race([
-      Promise.all([...document.images].map(async image => {
+      Promise.all(images.map(async image => {
         if (!image.complete) {
           await new Promise<void>(resolve => {
             const timeout = globalThis.setTimeout(resolve, 3_000);
@@ -260,6 +266,11 @@ export async function settlePage(page: Page) {
             image.addEventListener('load', finish, {once: true});
             image.addEventListener('error', finish, {once: true});
           });
+        }
+
+        // decode() never settles for an image that has not loaded.
+        if (!image.complete) {
+          return;
         }
 
         try {
