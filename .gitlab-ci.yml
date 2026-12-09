@@ -27,23 +27,67 @@ variables:
   # Shallow clones are sufficient for the Astro build and validation jobs.
   GIT_DEPTH: 1
 
-test:
+# Reusable npm cache shared by every Node job.
+.npm-cache: &npm-cache
+  key: npm-cache-$CI_COMMIT_REF_SLUG
+  fallback_keys:
+    - npm-cache-$CI_DEFAULT_BRANCH
+    - npm-cache-default
+  paths:
+    - .npm/
+
+# Astro stores optimized images in node_modules/.astro/assets/, which npm ci
+# deletes. Persist them in .cache/astro-assets/ so unchanged images are reused
+# instead of re-encoded (the hero illustrations alone cost ~18s of AVIF work).
+# Entries are content-addressed, so a hit yields the same bytes as a fresh
+# encode.
+.astro-assets-cache: &astro-assets-cache
+  key: astro-assets-$CI_COMMIT_REF_SLUG
+  fallback_keys:
+    - astro-assets-$CI_DEFAULT_BRANCH
+  paths:
+    - .cache/astro-assets/
+
+.astro-assets-restore: &astro-assets-restore
+  - mkdir -p .cache/astro-assets node_modules/.astro
+  - ln -sfn ../../.cache/astro-assets node_modules/.astro/assets
+  - echo "Restored $(ls .cache/astro-assets | wc -l) cached Astro image entries."
+
+# Cache file names match the emitted dist/_astro/ names. Drop entries this
+# build did not emit so the cache does not grow without bound.
+.astro-assets-prune: &astro-assets-prune
+  - |
+    for entry in .cache/astro-assets/*; do
+      [ -e "$entry" ] || continue
+      # Remote images keep a .json metadata sidecar beside the cached file.
+      [ -e "dist/_astro/$(basename "$entry" .json)" ] || rm -f "$entry"
+    done
+
+# Lint, typecheck, docs and unit tests do not need the built site, so they run
+# in parallel with the build instead of in front of it.
+check:
   stage: build
   script:
     - node --version
     - npm ci --cache .npm --prefer-offline
     - npm run check
+  cache:
+    - *npm-cache
+
+test:
+  stage: build
+  script:
+    - node --version
+    - npm ci --cache .npm --prefer-offline
+    - *astro-assets-restore
     - npm run build
     - npm run check:dist
+    - *astro-assets-prune
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "merge_request_event"
   cache:
-    - key: npm-cache-$CI_COMMIT_REF_SLUG
-      fallback_keys:
-        - npm-cache-$CI_DEFAULT_BRANCH
-        - npm-cache-default
-      paths:
-        - .npm/
+    - *npm-cache
+    - *astro-assets-cache
 
 # Build the production artifact once. It is deployed to beta for validation,
 # exercised by Playwright, and promoted unchanged to production.
@@ -54,7 +98,7 @@ deploy:
   script:
     - node --version
     - npm ci --cache .npm --prefer-offline
-    - npm run check
+    - *astro-assets-restore
     - |
       if [ "$SEARCH_GHOST_SOURCE" = "fixture" ]; then
         echo "WARNING: Protected Ghost variables are unavailable to this fork merge request; using synthetic Blog search records."
@@ -64,6 +108,7 @@ deploy:
       fi
     - npm run build
     - npm run check:dist
+    - *astro-assets-prune
     # Preserve the public/ archive root expected by the beta deployment hook.
     - mkdir .deployment-artifact
     - mv dist .deployment-artifact/public
@@ -85,12 +130,8 @@ deploy:
       variables:
         SEARCH_GHOST_SOURCE: live
   cache:
-    - key: npm-cache-$CI_COMMIT_REF_SLUG
-      fallback_keys:
-        - npm-cache-$CI_DEFAULT_BRANCH
-        - npm-cache-default
-      paths:
-        - .npm/
+    - *npm-cache
+    - *astro-assets-cache
 
 # Run the focused browser suite against the exact artifact produced above.
 # The image version must match @playwright/test in package.json.
@@ -122,12 +163,7 @@ playwright:high-value:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   cache:
-    - key: npm-cache-$CI_COMMIT_REF_SLUG
-      fallback_keys:
-        - npm-cache-$CI_DEFAULT_BRANCH
-        - npm-cache-default
-      paths:
-        - .npm/
+    - *npm-cache
 
 # The production host downloads the artifact exposed by this job after a merge
 # to the default branch. Re-publish the archive built above without modifying
@@ -144,6 +180,9 @@ publish:
     - job: deploy
       artifacts: true
     - job: playwright:high-value
+      artifacts: false
+    # Lint and typecheck run beside the build; production still waits for them.
+    - job: check
       artifacts: false
   script:
     - test -f site.tar.gz
