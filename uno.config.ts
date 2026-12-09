@@ -80,7 +80,14 @@ export default defineConfig({
       // make variant-group parsing extremely expensive. Their original source
       // files are scanned above, so exclude the redundant generated modules.
       // https://unocss.dev/guide/extracting#extracting-from-build-tools-pipeline
-      exclude: [/\?astro&type=script/],
+      //
+      // Setting `exclude` replaces UnoCSS's defaults, and the `.js` include
+      // above also matches dependencies, so exclude node_modules explicitly.
+      // Without this, three.js, react-dom, h3-js, zod, and friends add about
+      // 20k junk tokens that UnoCSS must match against every rule and
+      // variant, plus a variant-group transform over each bundled dependency.
+      // That cost about 3.5s per build and produced no CSS.
+      exclude: [/\?astro&type=script/, /[\\/]node_modules[\\/]/],
     },
   },
   theme: {
