@@ -1,4 +1,6 @@
 // Uno.config.js
+import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
 import {
   defineConfig,
   presetWind3,
@@ -9,6 +11,22 @@ import {
   type Rule,
 } from 'unocss';
 import {clsx} from 'clsx';
+
+const require = createRequire(import.meta.url);
+
+// Register the installed Iconify JSON packages explicitly. Without this,
+// preset-icons resolves every collection-name candidate on disk for each
+// `i-*` token (for example `fa6`, then `fa6-solid`), which cost about 0.6s
+// per build. Collections are still read lazily, on first use.
+type IconCollections = NonNullable<NonNullable<Parameters<typeof presetIcons>[0]>['collections']>;
+type IconifyJson = Exclude<Awaited<ReturnType<Extract<IconCollections[string], () => unknown>>>, undefined>;
+const iconCollectionNames = ['bi', 'carbon', 'fa6-solid', 'file-icons', 'lineicons', 'logos', 'mdi', 'simple-icons'];
+const iconCollections: IconCollections = Object.fromEntries(
+  iconCollectionNames.map((name) => [
+    name,
+    async () => JSON.parse(await readFile(require.resolve(`@iconify-json/${name}/icons.json`), 'utf8')) as IconifyJson,
+  ]),
+);
 
 export default defineConfig({
   presets: [
@@ -62,6 +80,7 @@ export default defineConfig({
       },
     }),
     presetIcons({
+      collections: iconCollections,
       extraProperties: {
         display: 'inline-block',
         'vertical-align': 'middle',
