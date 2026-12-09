@@ -76,6 +76,23 @@ const ghostHeaderFooterAssets = {
   },
 };
 
+// The prerender bundle only runs at build time to render the static HTML and
+// is deleted afterwards, so its size does not matter. Rollup's tree-shaking
+// cost grows steeply with the nesting depth of Astro's compiled slot render
+// callbacks, and our large composed pages (design system, embedded and
+// automotive, homepage, safety, use cases) made it take about 20s of the
+// prerender build. Skipping it there leaves the rendered HTML unchanged.
+// Client bundles keep normal tree-shaking. Astro owns
+// `vite.environments.prerender.build`, so this has to be a Vite plugin hook.
+const skipPrerenderTreeshake = {
+  name: 'skip-prerender-treeshake',
+  configEnvironment(name) {
+    if (name === 'prerender') {
+      return {build: {rollupOptions: {treeshake: false}}};
+    }
+  },
+};
+
 export default defineConfig({
   integrations: [
     astroExpressiveCode(),
@@ -87,6 +104,6 @@ export default defineConfig({
   ],
   site,
   vite: {
-    plugins: [unoCSS()],
+    plugins: [unoCSS(), skipPrerenderTreeshake],
   },
 });
