@@ -24,7 +24,9 @@ Both Playwright jobs start as soon as `deploy` finishes and run in parallel.
 
 ## Deployment hook constraints
 
-The hosting servers deploy from a GitLab pipeline webhook, not from a CI job:
+The hosting servers deploy from a GitLab pipeline webhook, not from a CI job
+([Deployment hook](deployment-hook.md) has the details and a reconstructed
+copy of the script):
 
 - The hook acts only when the **whole pipeline** succeeds. Any failing job,
   including `check` and either Playwright job, blocks both beta and production.

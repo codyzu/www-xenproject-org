@@ -23,6 +23,8 @@ Start with the guide that matches the work you are doing.
 
 - [CI pipeline and test performance](ci.md): job layout, deployment hook
   constraints, and why builds and browser tests are tuned the way they are.
+- [Deployment hook](deployment-hook.md): how the hosting servers deploy beta
+  and production from pipeline webhooks, with a reconstructed copy of the script.
 - [Download data](downloads.md)
 - [Unified search](search.md)
 - [Screenshot review](screenshots.md)
