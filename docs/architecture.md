@@ -54,6 +54,9 @@ redirect, social, sitemap, and RSS URLs. CI uses live download data and live
 Ghost search content when protected credentials are available; fork merge
 requests use the synthetic Ghost fixture.
 
+See [CI pipeline and test performance](ci.md) for the job layout, the
+deployment hook's constraints on job names, and the build and test tuning.
+
 ## Ghost header and footer
 
 The Ghost blog consumes `/headerfooter.html` as a stable integration boundary.

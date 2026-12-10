@@ -1,0 +1,116 @@
+# CI pipeline and test performance
+
+This page explains how `.gitlab-ci.yml` is laid out, what the deployment hook
+depends on, and why the build and browser tests are tuned the way they are.
+Read it before changing CI jobs, the Playwright configuration, or the
+performance settings in `astro.config.mjs` and `uno.config.ts`.
+
+## Pipeline layout
+
+Merge request and `main` pipelines run on GitLab SaaS runners
+(`saas-linux-small-amd64`: 2 vCPUs, 8 GB).
+
+| Job | Runs | Purpose |
+| --- | --- | --- |
+| `check` | every pipeline | Lint, typecheck, documentation links, and unit tests. Runs beside the build. |
+| `deploy` | `main` and merge requests | Builds the site and packages `site.tar.gz`. Despite its name, it does not deploy anything. |
+| `test` | branch pushes without a merge request | Builds and validates the site without packaging it. |
+| `playwright:high-value` | `main` and merge requests | Responsive, navigation, and homepage browser tests against the `deploy` artifact. |
+| `playwright:search` | `main` and merge requests | Re-indexes the artifact with synthetic Ghost records and runs the search tests. |
+| `publish` | `main` | Re-exposes the tested `site.tar.gz` unchanged for production. |
+
+Both Playwright jobs start as soon as `deploy` finishes and run in parallel.
+`publish` waits for `deploy`, `check`, and both Playwright jobs.
+
+## Deployment hook constraints
+
+The hosting servers deploy from a GitLab pipeline webhook, not from a CI job:
+
+- The hook acts only when the **whole pipeline** succeeds. Any failing job,
+  including `check` and either Playwright job, blocks both beta and production.
+- Merge request pipelines and `main` deploy beta from the `site.tar.gz`
+  artifact of the job named `deploy`. `main` also deploys production from the
+  job named `publish`.
+- The hook selects jobs **by name only**. The stage does not matter.
+
+So when changing CI:
+
+- Keep exactly one job named `deploy` and one named `publish`, each with
+  `site.tar.gz` (containing a top-level `public/` directory) as an artifact.
+  Never use `parallel:` on them: GitLab would rename them (`deploy 1/2`).
+- Renaming `deploy` needs a coordinated change to the hook script.
+- New jobs may be added freely. They gate deployment automatically.
+- `allow_failure` or manual jobs change what "pipeline succeeded" means.
+  Consider the hook before adding one.
+
+## Build performance
+
+- **Image cache.** Astro stores optimized images in
+  `node_modules/.astro/assets/`, which `npm ci` deletes. CI persists them in
+  `.cache/astro-assets/` and prunes entries the build did not emit. A cache
+  miss re-encodes all images (about 40 seconds on SaaS runners); a hit takes
+  about 1 second. Entries are content-addressed, so a hit yields the same
+  bytes as a fresh encode.
+- **No tree-shaking in the prerender bundle.** `astro.config.mjs` disables
+  Rollup tree-shaking for the build-time-only prerender environment. Deeply
+  nested composed pages made tree-shaking cost about 20 seconds. Client
+  bundles keep normal tree-shaking.
+- **UnoCSS extraction** (`uno.config.ts`):
+  - `node_modules` is excluded from the extraction pipeline.
+  - Icon collections are registered explicitly.
+  - A blocklist skips tokens that contain none of `uno-`, `xen-`, or `i-`.
+    **A new utility, rule, or shortcut without one of these prefixes is
+    silently ignored.** Extend the blocklist pattern when adding one.
+
+## Browser test performance
+
+### Two workers in CI
+
+`playwright.astro.config.ts` runs two workers in CI. On a benchmark pinned to
+two CPUs, the high-value job dropped from 3m30s to 2m11s with identical
+results. Each test uses its own browser context. CI keeps two retries as a
+backstop for timing-sensitive screenshots.
+
+### Waiting for images
+
+`settlePage` in `tests/astro/helpers/high-value.ts` skips lazy images below the
+viewport that have not loaded, and only decodes images that have. Lazy images
+below the fold never start loading, so waiting for them cost about 5 seconds
+per page load. Every image that can load, including all hero media captured by
+screenshots, is still awaited.
+
+### WebKit emulates an iPhone
+
+The `webkit-mobile` project uses the iPhone 13 device profile, which renders at
+a 3x device scale factor. Headless WebKit paints in software, and the visually
+rich pages (the homepage and the safety page) render at roughly one frame
+per second at that scale. Widening the viewport makes it much worse: a
+1440-pixel viewport becomes a 4320-pixel-wide surface. Playwright waits for
+animation frames before most actions, so these tests spend most of their time
+waiting.
+
+That is why:
+
+- `homepage-latest.spec.ts` runs its tablet and desktop widths only in
+  `chromium-desktop`. WebKit keeps the narrow mobile case, the only width that
+  matches a real iPhone.
+- `search.spec.ts` starts on `/about/governance/`, a light page with the same
+  shared header and search dialog, instead of the homepage.
+
+When adding WebKit tests, stay at phone widths and prefer light pages unless
+the test is specifically about a heavy page.
+
+## Measure before tuning
+
+Compare per-job and per-step timings in the GitLab job logs (each script
+command is timestamped). A reference point for the changes above:
+
+| | Before | After |
+| --- | --- | --- |
+| Merge request pipeline | 11m03s | 7m11s (including a 2m15s image pull) |
+| `npm run build` in `deploy` | 89s | 23s (warm image cache) |
+| High-value tests | 4m36s | 2.2 min |
+
+These figures predate the WebKit and two-worker changes. The Playwright Docker
+image pull varies between about 25 seconds and over 2 minutes per job and is
+now one of the largest remaining costs.
