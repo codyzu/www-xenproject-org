@@ -591,15 +591,15 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
       color var(--xp-motion-fast) var(--xp-ease-standard);
   }
 
+  /*
+   * Only keyboard-visible focus highlights an item: a click (and closing the
+   * menu, which returns focus to the item) also focuses it, and :focus-within
+   * left it highlighted after the pointer had moved away.
+   */
   .xp-nav-item:hover .xp-nav-trigger,
-  .xp-nav-item:focus-within .xp-nav-trigger,
+  .xp-nav-item:has(:focus-visible) .xp-nav-trigger,
   .xp-nav-item[data-nav-open] .xp-nav-trigger {
     background: var(--xp-surface-2);
-  }
-
-  .xp-nav-item:hover .xp-nav-trigger,
-  .xp-nav-item:focus-within .xp-nav-trigger,
-  .xp-nav-item[data-nav-open] .xp-nav-trigger {
     color: var(--xp-text-primary);
   }
 

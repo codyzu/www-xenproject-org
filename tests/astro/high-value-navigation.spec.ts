@@ -130,6 +130,16 @@ test.describe('@high-value primary navigation', () => {
     await page.waitForTimeout(200);
     await expect(projects).toHaveAttribute('aria-expanded', 'false');
 
+    // Clicking an item that hover opened closes it; the focus left on the
+    // item must not keep it highlighted once the pointer moves away.
+    const restingTriggerBackground = await technology.evaluate(element => getComputedStyle(element).backgroundColor);
+    await technology.hover();
+    await expect(technology).toHaveAttribute('aria-expanded', 'true');
+    await technology.click();
+    await expect(technology).toHaveAttribute('aria-expanded', 'false');
+    await page.mouse.move(20, 500);
+    await expect(technology).toHaveCSS('background-color', restingTriggerBackground);
+
     await technology.focus();
     await page.keyboard.press('Enter');
     await expect(technology).toHaveAttribute('aria-expanded', 'true');
