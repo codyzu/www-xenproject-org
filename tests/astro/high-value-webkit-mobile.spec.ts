@@ -17,6 +17,10 @@ const mobileProfile: ViewportProfile = {
 test.describe('High-value mobile WebKit pages', {tag: '@high-value'}, () => {
   for (const pageContract of highValuePages) {
     test(`${pageContract.name} on mobile WebKit`, async ({page}, testInfo) => {
+      // The homepage is the most expensive page for WebKit to paint at iPhone
+      // DPR 3, and it also exercises the mobile menu. With two CI workers on a
+      // 2 vCPU runner it can exceed the 30s default (see docs/ci.md).
+      if (pageContract.name === 'homepage') test.slow();
       await page.emulateMedia({reducedMotion: 'reduce'});
       const runtime = monitorPageRuntime(page, String(testInfo.project.use.baseURL));
       await assertHighValuePage(page, pageContract, mobileProfile);

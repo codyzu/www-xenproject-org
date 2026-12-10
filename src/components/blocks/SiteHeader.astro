@@ -308,6 +308,10 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
     document.documentElement.setAttribute('data-nav-transition', '');
     const transition = document.startViewTransition(updatePanel);
     activeNavTransition = transition;
+    // `ready` rejects with "Transition was skipped" when a quick follow-up
+    // interaction calls skipTransition() before the animation starts. The
+    // panel update still runs, so the rejection is expected and safe to ignore.
+    transition.ready.catch(() => {});
     void transition.finished.then(
       () => clearNavTransition(transition),
       () => clearNavTransition(transition),
