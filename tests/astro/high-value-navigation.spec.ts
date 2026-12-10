@@ -9,6 +9,9 @@ import {
 test.describe('@high-value primary navigation', () => {
   test('desktop supports hover and keyboard navigation', async ({ page }, testInfo) => {
     const runtime = monitorPageRuntime(page, testInfo.project.use.baseURL as string);
+    // Time flows normally; the pointer checks below pause it so their result
+    // does not depend on how fast the machine replays the mouse path.
+    await page.clock.install();
 
     const response = await page.goto('/');
     expect(response?.ok()).toBe(true);
@@ -25,6 +28,46 @@ test.describe('@high-value primary navigation', () => {
     await technology.hover();
     await expect(technology).toHaveAttribute('aria-expanded', 'true');
     await expect(technologyPopover).toBeVisible();
+
+    // The panel's hover area starts where the item row ends, so there is no
+    // strip between them where the pointer leaves the menu and it closes.
+    const gapBelowItems = await sharedPopover.evaluate(popover => {
+      const itemRow = document.querySelector('.xp-nav-list')?.getBoundingClientRect();
+      return popover.getBoundingClientRect().top - (itemRow?.bottom ?? Number.NaN);
+    });
+    expect(gapBelowItems).toBeCloseTo(0, 0);
+
+    // Resting just below the item, where the old panel left an empty strip,
+    // must keep the menu open for longer than its close delay.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+    const technologyBox = await technology.boundingBox();
+    expect(technologyBox).not.toBeNull();
+    const startX = (technologyBox?.x ?? 0) + (technologyBox?.width ?? 0) / 2;
+    const startY = (technologyBox?.y ?? 0) + (technologyBox?.height ?? 0) + 10;
+    await page.mouse.move(startX, startY);
+    await page.clock.runFor(400);
+    await expect(technology).toHaveAttribute('aria-expanded', 'true');
+
+    // A shallow diagonal to the far side of the panel crosses sibling items
+    // and must neither close the menu nor switch it to another section.
+    await sharedPopover.evaluate(popover => {
+      popover.addEventListener('toggle', event => {
+        if ((event as ToggleEvent).newState === 'closed') popover.dataset.testClosed = 'true';
+      });
+    });
+    const panelBox = await sharedPopover.boundingBox();
+    expect(panelBox).not.toBeNull();
+    await page.mouse.move(startX, (technologyBox?.y ?? 0) + (technologyBox?.height ?? 0) / 2);
+    await page.mouse.move(
+      (panelBox?.x ?? 0) + (panelBox?.width ?? 0) - 40,
+      (panelBox?.y ?? 0) + 60,
+      { steps: 20 },
+    );
+    await page.clock.runFor(1000);
+    await expect(technology).toHaveAttribute('aria-expanded', 'true');
+    await expect(projects).toHaveAttribute('aria-expanded', 'false');
+    await expect(sharedPopover).not.toHaveAttribute('data-test-closed');
+    await page.clock.resume();
 
     await technologyPopover.hover();
     await page.waitForTimeout(200);

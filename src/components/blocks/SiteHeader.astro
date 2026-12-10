@@ -54,7 +54,7 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
       </a>
 
       <nav class="xp-primary-nav uno-hidden lg:uno-block" aria-label="Primary navigation">
-        <ul class="uno-m-0 uno-flex uno-list-none uno-items-center uno-gap-1 uno-p-0">
+        <ul class="xp-nav-list uno-m-0 uno-flex uno-list-none uno-items-center uno-gap-1 uno-p-0">
           {visibleNavigationItems.map((item, index) => (
             <li class="xp-nav-item uno-relative" data-nav-item data-popover-id={popoverId(index)}>
               <button
@@ -73,62 +73,64 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
             </li>
           ))}
         </ul>
-        <div popover="manual" data-nav-popover class="xp-nav-popover xen-layered-popover uno-m-0 uno-w-[min(64rem,calc(100vw-2rem))] uno-p-0 uno-text-xp-text-primary">
-          {visibleNavigationItems.map((item, index) => (
-            hasPopover(item) && (
-              <div id={popoverId(index)} data-nav-panel hidden>
-                <div class="uno-grid uno-gap-6 uno-p-6 lg:uno-grid-cols-[minmax(14rem,0.8fr)_minmax(0,2fr)]">
-                  <div class="xen-popover-intro">
-                    <a
-                      href={item.href}
-                      target={item.target}
-                      rel={linkRel(item)}
-                      class="xen-popover-title"
-                      aria-current={isActiveLink(item) ? 'page' : undefined}
-                    >
-                      {item.name} overview
-                    </a>
-                    {item.description && (
-                      <p class="xen-popover-description">{item.description}</p>
-                    )}
-                    {typeof item.cta === 'object' && (
-                      <div class="xen-popover-cta">
-                        <Button href={item.cta.href} target={item.cta.target} rel={linkRel(item.cta)} class="xen-popover-cta-button">{item.cta.name}</Button>
-                      </div>
-                    )}
-                  </div>
-                  <div class="uno-grid uno-gap-5 md:uno-grid-cols-2 xl:uno-grid-cols-3">
-                    {item.groups?.map(group => (
-                      <section class="uno-min-w-0" aria-labelledby={`${popoverId(index)}-${group.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}`}>
-                        <h2 id={`${popoverId(index)}-${group.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}`} class="xen-popover-heading">
-                          <span class:list={[groupIcon(group.name), 'xen-popover-heading-icon']} aria-hidden="true"></span>
-                          <span>{group.name}</span>
-                        </h2>
-                        <ul class="uno-m-0 uno-list-none uno-p-0">
-                          {group.links.filter(shouldDisplayInHeader).map(link => (
-                            <li>
-                              <a
-                                href={link.href}
-                                target={link.target}
-                                rel={linkRel(link)}
-                                class:list={[
-                                  'xen-popover-link',
-                                  isActiveLink(link) && 'uno-bg-xp-surface-2 uno-text-xp-text-primary',
-                                ]}
-                                aria-current={isActiveLink(link) ? 'page' : undefined}
-                              >
-                                {link.name}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    ))}
+        <div popover="manual" data-nav-popover class="xp-nav-popover uno-m-0 uno-w-[min(64rem,calc(100vw-2rem))] uno-overflow-visible uno-border-0 uno-bg-transparent uno-p-0 uno-pt-5.5 uno-text-xp-text-primary">
+          <div class="xp-nav-card xen-layered-popover">
+            {visibleNavigationItems.map((item, index) => (
+              hasPopover(item) && (
+                <div id={popoverId(index)} data-nav-panel hidden>
+                  <div class="uno-grid uno-gap-6 uno-p-6 lg:uno-grid-cols-[minmax(14rem,0.8fr)_minmax(0,2fr)]">
+                    <div class="xen-popover-intro">
+                      <a
+                        href={item.href}
+                        target={item.target}
+                        rel={linkRel(item)}
+                        class="xen-popover-title"
+                        aria-current={isActiveLink(item) ? 'page' : undefined}
+                      >
+                        {item.name} overview
+                      </a>
+                      {item.description && (
+                        <p class="xen-popover-description">{item.description}</p>
+                      )}
+                      {typeof item.cta === 'object' && (
+                        <div class="xen-popover-cta">
+                          <Button href={item.cta.href} target={item.cta.target} rel={linkRel(item.cta)} class="xen-popover-cta-button">{item.cta.name}</Button>
+                        </div>
+                      )}
+                    </div>
+                    <div class="uno-grid uno-gap-5 md:uno-grid-cols-2 xl:uno-grid-cols-3">
+                      {item.groups?.map(group => (
+                        <section class="uno-min-w-0" aria-labelledby={`${popoverId(index)}-${group.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}`}>
+                          <h2 id={`${popoverId(index)}-${group.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}`} class="xen-popover-heading">
+                            <span class:list={[groupIcon(group.name), 'xen-popover-heading-icon']} aria-hidden="true"></span>
+                            <span>{group.name}</span>
+                          </h2>
+                          <ul class="uno-m-0 uno-list-none uno-p-0">
+                            {group.links.filter(shouldDisplayInHeader).map(link => (
+                              <li>
+                                <a
+                                  href={link.href}
+                                  target={link.target}
+                                  rel={linkRel(link)}
+                                  class:list={[
+                                    'xen-popover-link',
+                                    isActiveLink(link) && 'uno-bg-xp-surface-2 uno-text-xp-text-primary',
+                                  ]}
+                                  aria-current={isActiveLink(link) ? 'page' : undefined}
+                                >
+                                  {link.name}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )
-          ))}
+              )
+            ))}
+          </div>
         </div>
       </nav>
 
@@ -247,7 +249,11 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
 
 <script>
   const hoverQuery = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)');
-  const closeDelay = 150;
+  // Grace period before the menu closes once the pointer leaves it.
+  const closeDelay = 300;
+  // While a panel is open, a sibling item only takes over once the pointer
+  // settles on it, so a diagonal path down to the panel can cross siblings.
+  const switchDelay = 150;
   const navItems = [...document.querySelectorAll<HTMLElement>('[data-nav-item]')];
   const navPopover = document.querySelector<HTMLElement>('[data-nav-popover]');
   const reduceMotionQuery = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -256,6 +262,7 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
   const returnFocusTargets = new WeakMap<HTMLElement, HTMLElement>();
   let activeItem: HTMLElement | undefined;
   let activeNavTransition: ViewTransition | undefined;
+  let pendingSwitch: ReturnType<typeof setTimeout> | undefined;
   let lockedScrollY = 0;
   let isPageScrollLocked = false;
 
@@ -318,8 +325,14 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
     );
   };
 
+  const cancelSwitch = () => {
+    globalThis.clearTimeout(pendingSwitch);
+    pendingSwitch = undefined;
+  };
+
   const closeItem = (item: HTMLElement, options: {returnFocus?: boolean} = {}) => {
     const {trigger} = getParts(item);
+    cancelSwitch();
 
     if (activeItem !== item || !isOpen()) {
       setExpanded(item, false);
@@ -344,6 +357,7 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
     const {panel} = getParts(item);
     if (!panel || !navPopover) return;
 
+    cancelSwitch();
     const previousItem = activeItem;
     if (previousItem && previousItem !== item) {
       cancelClose(previousItem);
@@ -382,20 +396,46 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
     const {panel, trigger} = getParts(item);
     if (!panel || !trigger) continue;
 
-    const openForHover = () => {
+    let lastPointerY = 0;
+
+    const switchAfterDelay = () => {
+      cancelSwitch();
+      pendingSwitch = globalThis.setTimeout(() => {
+        pendingSwitch = undefined;
+        openItem(item);
+      }, switchDelay);
+    };
+
+    const openForHover = (event: PointerEvent) => {
       if (!hoverQuery?.matches) return;
       if (item.dataset.navHoverSuppressed === 'true') return;
-      cancelClose(item);
-      openItem(item);
+      if (activeItem) cancelClose(activeItem);
+      lastPointerY = event.clientY;
+
+      if (activeItem && activeItem !== item && isOpen()) {
+        switchAfterDelay();
+      } else {
+        openItem(item);
+      }
+    };
+
+    // A pointer still moving down is on its way into the open panel, not
+    // choosing this item, so restart the switch delay instead of switching.
+    const postponeSwitchWhileHeadingDown = (event: PointerEvent) => {
+      if (pendingSwitch === undefined) return;
+      if (event.clientY > lastPointerY) switchAfterDelay();
+      lastPointerY = event.clientY;
     };
 
     const closeForHover = () => {
       if (!hoverQuery?.matches) return;
       delete item.dataset.navHoverSuppressed;
-      scheduleClose(item);
+      cancelSwitch();
+      if (activeItem) scheduleClose(activeItem);
     };
 
     item.addEventListener('pointerenter', openForHover);
+    item.addEventListener('pointermove', postponeSwitchWhileHeadingDown);
     item.addEventListener('pointerleave', closeForHover);
 
     trigger.addEventListener('click', () => {
@@ -420,6 +460,7 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
   }
 
   navPopover?.addEventListener('pointerenter', () => {
+    cancelSwitch();
     if (activeItem) cancelClose(activeItem);
   });
   navPopover?.addEventListener('pointerleave', () => {
@@ -570,27 +611,60 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
     transform: rotate(180deg);
   }
 
+  /*
+   * The popover is the hover area; the visible card is .xp-nav-card inside it.
+   * Its top edge sits exactly on the bottom of the item row and its transparent
+   * top padding bridges the space down to the card, so the pointer never
+   * crosses a gap that belongs to neither the items nor the panel.
+   */
+  .xp-nav-list {
+    anchor-name: --xp-nav-list;
+  }
+
   .xp-nav-popover {
-    border-radius: var(--xp-radius-lg);
-    inset: 4.75rem auto auto 50%;
+    /*
+     * Fallback for browsers without anchor positioning: the item row
+     * (uno-min-h-11, 2.75rem) is centred in the header row (uno-min-h-18,
+     * 4.5rem), so its bottom edge is at the average of the two heights.
+     */
+    inset: calc((4.5rem + 2.75rem) / 2) auto auto 50%;
     opacity: 0;
     transform: translateX(-50%);
     transition:
       opacity var(--xp-motion-fast) var(--xp-ease-standard),
-      transform var(--xp-motion-fast) var(--xp-ease-standard),
       overlay var(--xp-motion-fast) allow-discrete,
       display var(--xp-motion-fast) allow-discrete;
   }
 
+  @supports (anchor-name: --xp-nav-list) {
+    .xp-nav-popover {
+      top: anchor(--xp-nav-list bottom);
+    }
+  }
+
   .xp-nav-popover:popover-open {
     opacity: 1;
-    transform: translateX(-50%) translateY(0.25rem);
   }
 
   @starting-style {
     .xp-nav-popover:popover-open {
       opacity: 0;
-      transform: translateX(-50%) translateY(-0.25rem);
+    }
+  }
+
+  /* The card slides; the hover area stays put so it never overlaps the items. */
+  .xp-nav-card {
+    transform: translateY(-0.25rem);
+    transition: transform var(--xp-motion-fast) var(--xp-ease-standard);
+  }
+
+  .xp-nav-popover:popover-open .xp-nav-card {
+    transform: none;
+  }
+
+  @starting-style {
+    .xp-nav-popover:popover-open .xp-nav-card {
+      transform: translateY(-0.5rem);
     }
   }
 
@@ -602,7 +676,7 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
     view-transition-name: none;
   }
 
-  :global(html[data-nav-transition]) .xp-nav-popover {
+  :global(html[data-nav-transition]) .xp-nav-card {
     view-transition-name: xp-nav-popover;
   }
 
@@ -633,6 +707,7 @@ const groupIcon = (name: string) => groupIconByName[name] ?? 'i-carbon-data-vis-
     .xp-nav-trigger,
     .xp-nav-chevron,
     .xp-nav-popover,
+    .xp-nav-card,
     .xp-search-trigger {
       transition: none;
     }
