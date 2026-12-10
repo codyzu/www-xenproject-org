@@ -98,6 +98,9 @@ That is why:
   matches a real iPhone.
 - `search.spec.ts` starts on `/about/governance/`, a light page with the same
   shared header and search dialog, instead of the homepage.
+- The `homepage on mobile WebKit` high-value test is marked `test.slow()`
+  (90s instead of 30s). It took 32s once on `main` while sharing the runner's
+  two CPUs with a Chromium worker, and passed in 19s on retry.
 
 When adding WebKit tests, stay at phone widths and prefer light pages unless
 the test is specifically about a heavy page.
