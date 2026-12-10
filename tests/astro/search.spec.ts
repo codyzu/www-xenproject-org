@@ -1,5 +1,11 @@
 import {expect, test} from '@playwright/test';
 
+// The search dialog lives in the shared site header, so these tests start on a
+// light prose page. The homepage paints very slowly in emulated iPhone WebKit
+// (3x device scale), which made every WebKit search test pay for it; see
+// docs/ci.md.
+const searchStartPath = '/about/governance/';
+
 test.describe('unified Pagefind search', () => {
   test.skip(process.env.SEARCH_FIXTURE_TEST !== '1', 'Run with npm run test:e2e or npm run test:e2e:search');
 
@@ -8,7 +14,7 @@ test.describe('unified Pagefind search', () => {
       body: '<!doctype html><title>Synthetic Ghost destination</title>',
       contentType: 'text/html',
     }));
-    await page.goto('/');
+    await page.goto(searchStartPath);
   });
 
   test('opens from the desktop header and searches Astro and Ghost records', async ({page}) => {
@@ -160,7 +166,7 @@ test.describe('unified Pagefind search', () => {
     await input.press('Enter');
     await expect(page).toHaveURL(/\/blog\/pvh-live-migration-lab\/$/);
 
-    await page.goto('/');
+    await page.goto(searchStartPath);
     await trigger.click();
     await page.getByRole('searchbox', {name: 'Search Xen Project'}).press('Escape');
     await expect(page.getByRole('dialog', {name: 'Search the site'})).not.toBeVisible();

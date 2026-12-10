@@ -8,7 +8,14 @@ const viewports = [
 
 test.describe('homepage latest project momentum', () => {
   for (const viewport of viewports) {
-    test(`stays compact and overflow-free at ${viewport.name}`, async ({page}) => {
+    test(`stays compact and overflow-free at ${viewport.name}`, async ({page}, testInfo) => {
+      // The webkit-mobile project emulates an iPhone (3x device scale). Widening
+      // it to tablet or desktop matches no real device and makes WebKit paint a
+      // very large surface in software; Chromium covers those widths. See docs/ci.md.
+      test.skip(
+        testInfo.project.name === 'webkit-mobile' && viewport.name !== 'narrow mobile',
+        'Tablet and desktop widths are covered by chromium-desktop.',
+      );
       const ghostRequests: string[] = [];
       page.on('request', (request) => {
         if (request.url().includes('/ghost/api/content/')) ghostRequests.push(request.url());

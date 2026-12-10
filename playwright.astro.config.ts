@@ -13,7 +13,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // GitLab SaaS runners have 2 vCPUs. Two workers cut the high-value job by
+  // ~37% on a 2-CPU benchmark with identical results; see docs/ci.md.
+  workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI
     ? [
         ['html', {open: 'never'}],
