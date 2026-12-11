@@ -1,0 +1,6 @@
+/*
+ * Self-hosted design-system fonts (weight axis only).
+ * Inter and JetBrains Mono are SIL OFL 1.1; licenses: public/fonts/licenses/.
+ */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';

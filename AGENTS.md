@@ -66,6 +66,13 @@ runs the full browser suite. Focused `test:e2e:*` commands reuse an existing
 configuration on `http://127.0.0.1:4321`. Stop any other local server on that
 port before running browser tests.
 
+Screenshot baselines exist only for Linux (`*-linux.png`) and are generated
+in CI's Playwright Docker image, not on the host: after `npm run build:test`,
+check them with `npm run test:e2e:snapshots` and regenerate them with
+`npm run test:e2e:snapshots:update` (see `docs/ci.md#visual-baselines`). On
+macOS, `npm run test:e2e` skips screenshot comparisons. New screenshot specs
+import `test` from `tests/astro/helpers/external-requests.ts`.
+
 Known acceptable noise:
 
 - `npm run build` may print Sass deprecation warnings from the existing

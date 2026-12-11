@@ -105,6 +105,59 @@ That is why:
 When adding WebKit tests, stay at phone widths and prefer light pages unless
 the test is specifically about a heavy page.
 
+## Visual baselines
+
+Screenshot baselines exist only for Linux (`*-linux.png`), generated in the
+Playwright Docker image that CI uses. On other platforms, such as macOS,
+`npm run test:e2e` still runs every functional assertion but skips screenshot
+comparisons (`ignoreSnapshots` in `playwright.astro.config.ts`). Copy-parity
+ARIA snapshots are platform independent and have their own `copy-parity`
+project, so they are always compared.
+
+Screenshots must render the same in CI, in a cloud session, and on a
+developer's machine. Three things make that true:
+
+- **One renderer.** Baselines come from CI's image
+  (`mcr.microsoft.com/playwright:v<version>-noble`, the version taken from
+  the pinned `@playwright/test`), always as `linux/amd64` like CI's runners.
+  Installed system fonts, font rendering settings, and CPU architecture vary
+  between machines; the image does not.
+- **Self-hosted fonts.** Inter and JetBrains Mono ship with the site (see the
+  [design system](design-system.md)). A Google Fonts outage or an upstream
+  font update can no longer change a screenshot.
+- **No external hosts.** Screenshot specs import `test` from
+  `tests/astro/helpers/external-requests.ts`, and `createProfilePage`
+  applies the same isolation. Requests to other origins get a blank image
+  (for images) or a network error (for everything else), so third-party
+  images and embeds render identically whether or not the machine can reach
+  them. Use that `test` in any new spec that takes screenshots.
+
+To check or regenerate the baselines, from any machine with Docker, build the
+fixture artifact and then run the suite in the image:
+
+```sh
+npm run build:test
+npm run test:e2e:snapshots          # check
+npm run test:e2e:snapshots:update   # rewrite changed baselines
+```
+
+Like the other focused commands, these test the existing `dist/`; the built
+site is static files, so it can come from any machine. They run every
+browser test except copy parity and search. Extra arguments go to
+Playwright, for example
+`npm run test:e2e:snapshots:update -- tests/astro/matrix.spec.ts`.
+Test dependencies (Playwright, axe, `astro preview`) contain native binaries,
+so they are installed inside the container, in a Docker volume; a macOS
+`node_modules` is never used. Review the changed PNGs before committing them.
+
+On Apple Silicon, the amd64 image runs through Rosetta: enable it in Docker
+Desktop, or start Colima with `colima start --vm-type vz --vz-rosetta`.
+`PLAYWRIGHT_DOCKER_PLATFORM=linux/arm64` runs the native image instead, which
+is faster but may not match CI pixel for pixel.
+
+When bumping `@playwright/test`, update the `.playwright` job image in
+`.gitlab-ci.yml` to the same version and regenerate the baselines.
+
 ## Measure before tuning
 
 Compare per-job and per-step timings in the GitLab job logs (each script

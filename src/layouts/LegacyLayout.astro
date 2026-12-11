@@ -4,6 +4,9 @@ import Header from '../components/legacy/Header.astro';
 import SearchDialog from '../components/search/SearchDialog.astro';
 import {siteMetadata} from '../data/site';
 import {normalizeSearchTitle, promotedIntentsForUrl, searchAliasesForPage, sectionForPath} from '../data/search';
+// Shared components on legacy pages (such as the search dialog) use the
+// design-system fonts.
+import '../styles/foundation/fonts.css';
 import 'uno.css';
 import '../styles/legacy.scss';
 import '../styles/expressive-code.css';

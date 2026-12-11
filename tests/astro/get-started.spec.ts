@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 
 test.describe('Get started page', () => {
   test('renders the introductory YouTube video at the full media-column width and 16:9', async ({page}) => {

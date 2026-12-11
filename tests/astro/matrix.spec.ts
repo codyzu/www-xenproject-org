@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 
 test.describe('Astro spike Matrix page', () => {
   test('renders the MDX Matrix resource page', async ({page}) => {

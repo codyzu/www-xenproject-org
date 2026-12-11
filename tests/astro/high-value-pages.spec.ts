@@ -1,8 +1,9 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 import type {Page} from '@playwright/test';
+import {settlePage} from './helpers/high-value';
 
 const ensureSnapshotFonts = async (page: Page) => {
-  const fonts = ['400 16px Inter', '400 16px "JetBrains Mono"'];
+  const fonts = ['400 16px "Inter Variable"', '400 16px "JetBrains Mono Variable"'];
 
   for (let attempt = 0; attempt < 2; attempt++) {
     const loaded = await page.evaluate(async fontDescriptors => {
@@ -122,7 +123,9 @@ test.describe('Astro spike high-value page guardrails', () => {
 
       if (pageContract.screenshot) {
         if (pageContract.name === 'downloads') await ensureSnapshotFonts(page);
-        await page.evaluate(async () => document.fonts.ready);
+        // Waits for fonts and every image that can load, such as the About
+        // page's eager group photo, which otherwise races the screenshot.
+        await settlePage(page);
         await expect(page).toHaveScreenshot(pageContract.screenshot, {
           fullPage: true,
           // Third-party player content varies; protect the recap layout independently.

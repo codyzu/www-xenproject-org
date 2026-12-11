@@ -151,7 +151,7 @@ function CustomXaxisTick(props: any) {
   return (
     <g transform={`translate(${x},${y})`}>
       <a
-        href={`https://gitlab.com/xen-project/hardware/xen/-/pipelines/${payload.value}`}
+        href={`https://gitlab.com/xen-project/hardware/xen/-/pipelines/${String(payload.value).replace(/^#/, '')}`}
         target="_blank"
         rel="noopener noreferrer"
         className="uno-text-action-text uno-font-mono"
