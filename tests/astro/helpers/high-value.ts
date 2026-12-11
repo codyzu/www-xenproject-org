@@ -104,13 +104,13 @@ export const highValuePages: HighValuePageContract[] = [
   {
     name: 'cloud',
     path: '/resources/use-cases/',
-    title: 'Cloud & Infrastructure | Xen Project',
-    heading: 'Open virtualization for cloud and infrastructure platforms.',
-    keyHeading: 'Capabilities for owning the platform boundary',
+    title: 'Use cases: who uses Xen | Xen Project',
+    heading: 'Who uses Xen, and for what.',
+    keyHeading: 'Where Xen is used today.',
     finalCta: '#final-cta',
     heroActions: [
-      {label: 'Explore the hypervisor', href: '/projects/hypervisor/'},
-      {label: 'Explore XCP-ng', href: '/projects/xcp-ng/'},
+      {label: 'Browse use cases', href: '#use-cases'},
+      {label: 'Go to Cloud & Infrastructure', href: '#cloud-and-infrastructure'},
     ],
     finalActions: [
       {label: 'Explore architecture', href: '/technology/architecture/'},

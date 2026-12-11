@@ -67,10 +67,10 @@ const highValuePages = [
     screenshot: 'downloads-page.png',
   },
   {
-    name: 'cloud infrastructure',
+    name: 'use cases',
     path: '/resources/use-cases/',
-    title: /Cloud & Infrastructure/i,
-    heading: /Open virtualization for cloud and infrastructure platforms/i,
+    title: /Use cases: who uses Xen/i,
+    heading: /^Who uses Xen, and for what\.$/i,
     screenshot: undefined,
   },
   {

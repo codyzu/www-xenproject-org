@@ -148,7 +148,7 @@
           - /url: /projects/xapi
       - listitem:
         - link "Cloud and infrastructure":
-          - /url: /resources/use-cases
+          - /url: /resources/use-cases#cloud-and-infrastructure
   - article:
     - paragraph: Security-focused desktops
     - heading "Isolation you can see" [level=3]

@@ -20,12 +20,22 @@ import {
   cloudInfrastructureEcosystemLayersDiagram,
   cloudInfrastructurePlatformLayersDiagram,
 } from '../../data/cloud-infrastructure-platform-layers';
+import {adoptersByCategory} from '../../data/adopters';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const title = 'Cloud & Infrastructure';
-const description = 'Open virtualization for cloud and infrastructure platforms that need guest isolation, hardware ownership, open governance, and long-lived platform control.';
+const title = 'Use cases: who uses Xen';
+const description = 'Who uses the Xen hypervisor, and for what: Qubes OS, XenServer, XCP-ng, Automotive Grade Linux, Honda, MirageOS, Unikraft and early Amazon EC2, with sources, followed by Xen for cloud and infrastructure platforms.';
 const keywords = [
   'Xen Project',
+  'Xen use cases',
+  'who uses Xen',
+  'Qubes OS',
+  'XenServer',
+  'XCP-ng',
+  'MirageOS',
+  'Unikraft',
+  'Automotive Grade Linux',
+  'Amazon EC2',
   'cloud infrastructure',
   'open source virtualization',
   'hypervisor',
@@ -34,7 +44,6 @@ const keywords = [
   'hosting providers',
   'enterprise virtualization',
   'XAPI',
-  'XCP-ng',
 ];
 
 const infrastructureContexts = [
@@ -328,7 +337,84 @@ const resources = [
 <BaseLayout title={title} description={description} keywords={keywords} publicShell bodyClass="xp-solution-cloud-infrastructure">
   <Hero
     id="hero"
-    eyebrow="Solution Area"
+    eyebrow="Use cases"
+    title="Who uses Xen, and for what."
+    description="Xen is an open source type-1 hypervisor. It is the base of the Qubes OS secure desktop, the XenServer and XCP-ng server virtualization platforms, and the MirageOS and Unikraft unikernel projects. On Arm chips, it isolates operating systems in automotive reference platforms and demonstrations from Automotive Grade Linux and Honda, and Amazon EC2's early instance generations ran on Xen."
+    actions={[
+      {label: 'Browse use cases', href: '#use-cases'},
+      {label: 'Go to Cloud & Infrastructure', href: '#cloud-and-infrastructure', variant: 'secondary'},
+    ]}
+  >
+    <Surface slot="media" tone="2" border="strong" padding="lg" radius="lg" shadow="md" class="uno-w-full">
+      <Stack gap="4">
+        <Text size="eyebrow" tone="accent-primary">Use cases on this page</Text>
+        <ul class="use-case-index">
+          {adoptersByCategory.map(category => (
+            <li>
+              <a href={`#use-case-${category.id}`}>{category.title}</a>
+              {category.adopters.length > 0 && (
+                <Text as="span" size="caption" class="uno-block">{category.adopters.map(adopter => adopter.name).join(', ')}</Text>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Stack>
+    </Surface>
+  </Hero>
+
+  <Section id="use-cases">
+    <Container>
+      <Stack gap="8">
+        <Stack gap="3" class="uno-max-w-[54rem]">
+          <Text size="eyebrow" tone="muted">By use case</Text>
+          <Heading size="heading-xl">Where Xen is used today.</Heading>
+          <Text>Each entry says what the project, product or organization uses Xen for, with a public source for the claim.</Text>
+        </Stack>
+        <Grid columns="2" gap="5">
+          {adoptersByCategory.map(category => (
+            <div id={`use-case-${category.id}`} class="uno-min-w-0">
+            <Card class="uno-h-full">
+              <Stack gap="5">
+                <Stack gap="3">
+                  <Heading as="h3" size="heading-m">{category.title}</Heading>
+                  <Text size="caption">{category.summary}</Text>
+                </Stack>
+                {category.adopters.length > 0 && (
+                  <ul class="adopter-list">
+                    {category.adopters.map(adopter => (
+                      <li>
+                        <Stack gap="2">
+                          <Heading as="h4" size="card">{adopter.name}</Heading>
+                          <Text size="caption">{adopter.usage}</Text>
+                          <ul class="inline-links" aria-label={`Sources for ${adopter.name}`}>
+                            {adopter.sources.map(source => (
+                              <li><a href={source.href}>{source.label}<span aria-hidden="true">{source.href.startsWith('/') ? ' →' : ' ↗'}</span></a></li>
+                            ))}
+                          </ul>
+                        </Stack>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ul class="inline-links">
+                  {category.links.map(link => (
+                    <li><a href={link.href}>{link.label}<span aria-hidden="true"> →</span></a></li>
+                  ))}
+                </ul>
+              </Stack>
+            </Card>
+            </div>
+          ))}
+        </Grid>
+      </Stack>
+    </Container>
+  </Section>
+
+  <section id="cloud-and-infrastructure" aria-label="Cloud and infrastructure">
+  <Hero
+    id="cloud-overview"
+    eyebrow="Cloud & Infrastructure"
+    headingLevel="h2"
     title="Open virtualization for cloud and infrastructure platforms."
     description="Open infrastructure starts with an open virtualization layer. Xen gives operators an inspectable hypervisor for guest isolation, hardware ownership, control domains, and long-term platform sustainability."
     actions={[
@@ -557,6 +643,7 @@ const resources = [
     ]}
     align="center"
   />
+  </section>
 </BaseLayout>
 
 <style>
@@ -568,6 +655,49 @@ const resources = [
     :global(.xp-solution-cloud-infrastructure .xp-cloud-ecosystem-layout) {
       grid-template-columns: minmax(0, 1fr) minmax(36rem, 0.9fr);
     }
+  }
+
+  .use-case-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .use-case-index a {
+    color: var(--xp-text-primary);
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+  }
+
+  .adopter-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .adopter-list > li {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--xp-border-muted);
+  }
+
+  .adopter-list a,
+  .inline-links a {
+    color: var(--xp-accent-primary);
+    text-underline-offset: 0.25em;
+  }
+
+  .inline-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.875rem;
   }
 
   .xp-role-group {

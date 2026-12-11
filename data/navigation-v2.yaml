@@ -15,9 +15,11 @@
         - name: Embedded & Automotive
           href: /projects/embedded-and-automotive/
         - name: Cloud & Infrastructure
-          href: /resources/use-cases/
+          href: /resources/use-cases/#cloud-and-infrastructure
         - name: Safety-critical systems
           href: /technology/safety/
+        - name: All use cases
+          href: /resources/use-cases/
   cta:
     name: Explore technology
     href: /technology/
@@ -121,7 +123,7 @@
       links:
         - name: Downloads
           href: /resources/downloads/
-        - name: Cloud & Infrastructure
+        - name: Use cases
           href: /resources/use-cases/
         - name: Documentation
           href: https://wiki.xenproject.org/

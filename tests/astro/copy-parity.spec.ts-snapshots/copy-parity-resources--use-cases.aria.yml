@@ -1,323 +1,490 @@
 - main:
-  - paragraph: Solution Area
-  - heading "Open virtualization for cloud and infrastructure platforms." [level=1]
-  - paragraph: Open infrastructure starts with an open virtualization layer. Xen gives operators an inspectable hypervisor for guest isolation, hardware ownership, control domains, and long-term platform sustainability.
-  - link "Explore the hypervisor":
-    - /url: /projects/hypervisor
-  - link "Explore XCP-ng":
-    - /url: /projects/xcp-ng
-  - figure "Infrastructure layers":
-    - paragraph: Infrastructure layers
-    - paragraph: Services
-    - paragraph: Cloud workloads
-    - paragraph: Infrastructure workloads remain subject to operator-owned control and lifecycle decisions.
+  - paragraph: Use cases
+  - heading "Who uses Xen, and for what." [level=1]
+  - paragraph: Xen is an open source type-1 hypervisor. It is the base of the Qubes OS secure desktop, the XenServer and XCP-ng server virtualization platforms, and the MirageOS and Unikraft unikernel projects. On Arm chips, it isolates operating systems in automotive reference platforms and demonstrations from Automotive Grade Linux and Honda, and Amazon EC2's early instance generations ran on Xen.
+  - link "Browse use cases":
+    - /url: /#use-cases
+  - link "Go to Cloud & Infrastructure":
+    - /url: /#cloud-and-infrastructure
+  - paragraph: Use cases on this page
+  - list:
+    - listitem:
+      - link "Security isolation":
+        - /url: /#use-case-security-isolation
+      - text: Qubes OS
+    - listitem:
+      - link "Server virtualization and VMware alternatives":
+        - /url: /#use-case-server-virtualization
+      - text: XenServer, XCP-ng
+    - listitem:
+      - link "Cloud and hosting":
+        - /url: /#use-case-cloud
+      - text: Amazon EC2
+    - listitem:
+      - link "Embedded and automotive":
+        - /url: /#use-case-embedded-automotive
+      - text: Automotive Grade Linux, Honda
+    - listitem:
+      - link "Safety-critical systems":
+        - /url: /#use-case-safety
+    - listitem:
+      - link "Unikernels":
+        - /url: /#use-case-unikernels
+      - text: MirageOS, Unikraft
+  - paragraph: By use case
+  - heading "Where Xen is used today." [level=2]
+  - paragraph: Each entry says what the project, product or organization uses Xen for, with a public source for the claim.
+  - article:
+    - heading "Security isolation" [level=3]
+    - paragraph: Xen keeps applications, device drivers and I/O emulation in separate domains, so a compromised component can reach less of the system.
     - list:
-      - listitem: Web services
-      - listitem: Databases
-      - listitem: AI workers
-      - listitem: Network functions
-    - paragraph: Guests
-    - paragraph: Virtual machines
-    - paragraph: Diverse guest systems keep tenant, service, appliance, and build lifecycles distinct.
+      - listitem:
+        - heading "Qubes OS" [level=4]
+        - paragraph: Qubes OS is a security-focused desktop operating system that compartmentalizes user and system activities into separate Xen domains, and moves network and USB drivers into driver domains of their own.
+        - list "Sources for Qubes OS":
+          - listitem:
+            - link "Qubes OS & Xen Project case study (PDF)":
+              - /url: /pdf/Qubes-OS-and-Xen-Project.pdf
+          - listitem:
+            - link "Qubes OS introduction":
+              - /url: https://www.qubes-os.org/intro/
     - list:
-      - listitem: Linux VM
-      - listitem: Windows VM
-      - listitem: Appliance VM
-      - listitem: Build agents
-    - paragraph: Virtualization boundary
-    - paragraph: Xen hypervisor
-    - paragraph: Guest isolation, scheduling, device ownership, and control domains stay explicit.
-    - paragraph: Owned infrastructure
-    - paragraph: Hardware
-    - paragraph: Compute, memory, storage, networking, and accelerators remain operator-owned decisions.
+      - listitem:
+        - link "Explore isolation and security":
+          - /url: /technology/isolation-and-security
+  - article:
+    - heading "Server virtualization and VMware alternatives" [level=3]
+    - paragraph: Complete virtualization platforms package the Xen hypervisor with the XAPI toolstack and management tools for running pools of servers.
     - list:
-      - listitem: Compute
-      - listitem: Storage
-      - listitem: Networking
-      - listitem: Accelerators
-    - paragraph: Xen gives infrastructure teams a visible boundary between cloud workloads, virtual machines, the hypervisor, and owned hardware.
-  - paragraph: Infrastructure ownership
-  - heading "Modern infrastructure still depends on a well-defined virtualization layer." [level=2]
-  - paragraph: Public clouds, private clouds, hosting providers, edge sites, enterprise estates, and research clusters all need a place where hardware, guests, tenants, and operators can be reasoned about separately.
+      - listitem:
+        - heading "XenServer" [level=4]
+        - paragraph: XenServer, formerly Citrix Hypervisor, is a commercial server virtualization platform based on the Xen Project hypervisor, with the XAPI toolstack running in its control domain.
+        - list "Sources for XenServer":
+          - listitem:
+            - link "XenServer technical overview":
+              - /url: https://docs.xenserver.com/us/en/xenserver/8/technical-overview.html
+          - listitem:
+            - link "About XenServer 8.4":
+              - /url: https://docs.xenserver.com/us/en/xenserver/8/overview.html
+      - listitem:
+        - heading "XCP-ng" [level=4]:
+          - link "XCP-ng":
+            - /url: /projects/xcp-ng
+        - paragraph: XCP-ng is an open source virtualization platform built around the Xen hypervisor and managed with Xen Orchestra. It started as a friendly fork of XenServer.
+        - list "Sources for XCP-ng":
+          - listitem:
+            - link "XCP-ng documentation":
+              - /url: https://docs.xcp-ng.org/
+          - listitem:
+            - link "About XCP-ng":
+              - /url: https://docs.xcp-ng.org/project/about/
+    - list:
+      - listitem:
+        - link "Explore XCP-ng":
+          - /url: /projects/xcp-ng
+      - listitem:
+        - link "Explore XAPI":
+          - /url: /projects/xapi
   - article:
-    - heading "Multi-tenant infrastructure" [level=3]
-    - paragraph: Keep tenant, service, and operator responsibilities visible on shared estates.
+    - heading "Cloud and hosting" [level=3]
+    - paragraph: Xen ran the early generations of Amazon EC2. The Cloud & Infrastructure section below covers what Xen offers cloud, hosting and infrastructure platforms today.
+    - list:
+      - listitem:
+        - heading "Amazon EC2" [level=4]
+        - paragraph: Amazon EC2 launched in beta in 2006, and its early instance generations ran on Xen with a Linux control domain. Starting with the C5 instance type in 2017, new instance types moved to the AWS Nitro System, and the EC2 documentation still lists older families such as M4, C4 and R4 as Xen-based.
+        - list "Sources for Amazon EC2":
+          - listitem:
+            - link "The Security Design of the AWS Nitro System (PDF)":
+              - /url: https://docs.aws.amazon.com/pdfs/whitepapers/latest/security-design-of-aws-nitro-system/security-design-of-aws-nitro-system.pdf
+          - listitem:
+            - 'link "Amazon EC2 instance types: hypervisor type"':
+              - /url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+    - list:
+      - listitem:
+        - link "Go to Cloud & Infrastructure":
+          - /url: /#cloud-and-infrastructure
   - article:
-    - heading "Private and public cloud" [level=3]
-    - paragraph: Choose a foundation teams can inspect, govern, and sustain in the open.
+    - heading "Embedded and automotive" [level=3]
+    - paragraph: On Arm systems-on-chip, Xen runs Linux, Android and real-time operating systems side by side, each in its own domain.
+    - list:
+      - listitem:
+        - heading "Automotive Grade Linux" [level=4]:
+          - link "Automotive Grade Linux":
+            - /url: /projects/embedded-and-automotive
+        - paragraph: The AGL SoDeV reference platform for software-defined vehicles, announced in December 2025, integrates the Xen hypervisor with the AGL Unified Code Base, Zephyr, VirtIO and Linux containers.
+        - list "Sources for Automotive Grade Linux":
+          - listitem:
+            - link "AGL SoDeV announcement":
+              - /url: https://www.automotivelinux.org/announcements/sodev/
+      - listitem:
+        - heading "Honda" [level=4]:
+          - link "Honda":
+            - /url: /projects/embedded-and-automotive
+        - paragraph: In May 2026, Honda demonstrated its Android Automotive infotainment system, AGL instrument cluster software and a Zephyr ASIL domain running side by side under Xen on one Renesas R-Car V4H, then ran the same infotainment code unmodified on the R-Car X5H.
+        - list "Sources for Honda":
+          - listitem:
+            - 'link "AGL: Honda’s chief architect on SDV"':
+              - /url: https://www.automotivelinux.org/blog/hondas-chief-architect-on-sdv-it-is-impossible-to-achieve-it-alone/
+    - list:
+      - listitem:
+        - link "Explore embedded and automotive":
+          - /url: /projects/embedded-and-automotive
   - article:
-    - heading "Hosting and edge platforms" [level=3]
-    - paragraph: Keep lifecycle, hardware, network, and guest ownership choices explicit.
+    - heading "Safety-critical systems" [level=3]
+    - paragraph: The Xen Safety Committee coordinates certification-oriented engineering, such as shared requirements, tests, tooling and evidence, that integrators can use when they build a safety case for a complete system.
+    - list:
+      - listitem:
+        - link "Explore safety engineering":
+          - /url: /technology/safety
   - article:
-    - heading "Long-lived estates" [level=3]
-    - paragraph: Evaluate a foundation for platforms that evolve over years.
-  - paragraph: Why a dedicated hypervisor?
-  - heading "A focused layer for isolation, ownership, and platform control." [level=2]
-  - paragraph: Xen gives operators a hypervisor layer for guest isolation, hardware ownership, and platform control without treating one guest operating system as the whole platform.
-  - article:
-    - heading "A visible boundary" [level=3]
-    - paragraph: Xen gives operators an explicit place to reason about isolation and control.
-  - article:
-    - heading "Control domains" [level=3]
-    - paragraph: Hardware-facing control and management responsibilities stay part of the platform architecture.
-  - article:
-    - heading "Inspectable architecture" [level=3]
-    - paragraph: Source, governance, development process, and project infrastructure are public evaluation inputs.
-  - article:
-    - paragraph: Xen in the datacenter
-    - heading "Infrastructure demand is feeding upstream Xen." [level=2]
-    - paragraph: At Xen Summit 2025, Olivier Lambert of Vates explained how shifts in the virtualization market are driving new adoption of Xen-based infrastructure and creating more resources for upstream Xen development.
-    - paragraph: Olivier Lambert, Vates
-    - paragraph: Xen Summit 2025
-    - paragraph: "Xen & XCP-ng in the Datacenter: State of the Union"
-    - link "Watch the full talk":
-      - /url: https://www.youtube.com/watch?v=1K8fs6nq78Q
-    - 'button "Play 1:04 clip: Infrastructure demand is feeding upstream Xen."': Play clip
-    - text: 1:04
-  - paragraph: Technical capabilities
-  - heading "Capabilities for owning the platform boundary" [level=2]
-  - paragraph: Evaluate Xen and surrounding tooling for hardware ownership, guest lifecycle, and operational control.
-  - article:
-    - heading "PCI passthrough" [level=3]
-    - paragraph: Assign selected devices directly to guests when infrastructure design requires clear hardware ownership.
-    - link "Review isolation resources":
-      - /url: /technology/isolation-and-security
-  - article:
-    - heading "SR-IOV" [level=3]
-    - paragraph: Support I/O designs that expose virtual functions while keeping ownership visible.
-    - link "Explore architecture":
-      - /url: /technology/architecture
-  - article:
-    - heading "NUMA awareness" [level=3]
-    - paragraph: Treat placement and resource locality as platform design choices.
+    - heading "Unikernels" [level=3]
+    - paragraph: Unikernel projects compile an application together with only the operating system code it needs into a small virtual machine that runs on Xen.
+    - list:
+      - listitem:
+        - heading "MirageOS" [level=4]:
+          - link "MirageOS":
+            - /url: /projects/mirage-os
+        - paragraph: MirageOS compiles OCaml applications into specialized unikernels that run directly on Xen hypervisor interfaces.
+        - list "Sources for MirageOS":
+          - listitem:
+            - link "Overview of MirageOS":
+              - /url: https://mirage.io/docs/overview-of-mirage
+      - listitem:
+        - heading "Unikraft" [level=4]:
+          - link "Unikraft":
+            - /url: /projects/unikraft
+        - paragraph: Unikraft builds unikernels that run as virtual machines on Xen or on KVM.
+        - list "Sources for Unikraft":
+          - listitem:
+            - 'link "Unikraft: supported platforms"':
+              - /url: https://unikraft.org/docs/concepts/virtualization
+    - list:
+      - listitem:
+        - link "Explore MirageOS":
+          - /url: /projects/mirage-os
+      - listitem:
+        - link "Explore Unikraft":
+          - /url: /projects/unikraft
+  - region "Cloud and infrastructure":
+    - paragraph: Cloud & Infrastructure
+    - heading "Open virtualization for cloud and infrastructure platforms." [level=2]
+    - paragraph: Open infrastructure starts with an open virtualization layer. Xen gives operators an inspectable hypervisor for guest isolation, hardware ownership, control domains, and long-term platform sustainability.
     - link "Explore the hypervisor":
       - /url: /projects/hypervisor
-  - article:
-    - heading "VM migration through platform tooling" [level=3]
-    - paragraph: XAPI-based systems document VM migration and pool capabilities.
-    - link "Explore XAPI":
-      - /url: /projects/xapi
-  - article:
-    - heading "Control domains" [level=3]
-    - paragraph: Represent management, device, and platform-control responsibilities explicitly.
-    - link "Explore architecture":
-      - /url: /technology/architecture
-  - article:
-    - heading "Hardware virtualization support" [level=3]
-    - paragraph: Run guest systems on hardware virtualization features while preserving platform control.
-    - link "Explore the hypervisor":
-      - /url: /projects/hypervisor
-  - article:
-    - heading "Flexible scheduling" [level=3]
-    - paragraph: Treat CPU allocation and scheduling policy as infrastructure design concerns.
-    - link "Explore architecture":
-      - /url: /technology/architecture
-  - article:
-    - heading "Guest isolation" [level=3]
-    - paragraph: Separate guests from each other and from hardware-facing responsibilities.
-    - link "Review isolation resources":
-      - /url: /technology/isolation-and-security
-  - article:
-    - heading "Scalable VM management" [level=3]
-    - paragraph: Use XAPI and XCP-ng for APIs, host pools, and VM lifecycle operations above Xen.
     - link "Explore XCP-ng":
       - /url: /projects/xcp-ng
-  - paragraph: Where Xen fits
-  - heading "A virtualization foundation for operators and platform builders." [level=2]
-  - paragraph: Xen fits where teams need to keep guests, infrastructure hardware, and management responsibilities under a visible platform model.
-  - paragraph: Public cloud foundations
-  - paragraph: Private cloud
-  - paragraph: Enterprise virtualization
-  - paragraph: Hosting providers
-  - paragraph: Edge infrastructure
-  - paragraph: Research and lab infrastructure
-  - paragraph: Network appliances
-  - paragraph: Open Xen infrastructure ecosystem
-  - heading "A Xen-centered ecosystem for infrastructure platforms." [level=2]
-  - paragraph: Xen is the open foundation. XAPI is the Xen Project toolstack and management layer for Xen-based platforms. XCP-ng packages Xen and XAPI into a complete open platform, while commercial offerings and services can build on the same foundation.
-  - figure "Xen-centered ecosystem":
-    - paragraph: Xen-centered ecosystem
-    - paragraph: Built on Xen
-    - paragraph: Platforms and services
-    - paragraph: XCP-ng, operations tooling, and commercial services occupy distinct roles above one foundation.
-    - list:
-      - listitem: XCP-ng
-      - listitem: Operations tooling
-      - listitem: Commercial services
-    - paragraph: Xen Project tooling
-    - paragraph: XAPI management toolstack
-    - paragraph: XAPI manages VM lifecycle, pools, and migration for Xen-based platforms.
-    - list:
-      - listitem: VM lifecycle
-      - listitem: Pools
-      - listitem: Migration
-    - paragraph: Virtualization foundation
-    - paragraph: Xen hypervisor
-    - paragraph: Xen provides the open hypervisor boundary the ecosystem builds on.
-    - list:
-      - listitem: Isolation
-      - listitem: Scheduling
-      - listitem: Device ownership
-    - paragraph: Infrastructure estate
-    - paragraph: Hardware
-    - paragraph: Servers, storage, networks, and accelerators remain operator-owned inputs.
-    - list:
-      - listitem: CPU
-      - listitem: Memory
-      - listitem: I/O
-    - paragraph: Infrastructure platforms can build above XAPI while Xen remains the open foundation on owned hardware.
-  - article:
-    - text: Foundation
-    - heading "Xen Hypervisor" [level=3]
-    - paragraph: The open foundation that defines the boundary between guests, control domains, and hardware.
+    - figure "Infrastructure layers":
+      - paragraph: Infrastructure layers
+      - paragraph: Services
+      - paragraph: Cloud workloads
+      - paragraph: Infrastructure workloads remain subject to operator-owned control and lifecycle decisions.
+      - list:
+        - listitem: Web services
+        - listitem: Databases
+        - listitem: AI workers
+        - listitem: Network functions
+      - paragraph: Guests
+      - paragraph: Virtual machines
+      - paragraph: Diverse guest systems keep tenant, service, appliance, and build lifecycles distinct.
+      - list:
+        - listitem: Linux VM
+        - listitem: Windows VM
+        - listitem: Appliance VM
+        - listitem: Build agents
+      - paragraph: Virtualization boundary
+      - paragraph: Xen hypervisor
+      - paragraph: Guest isolation, scheduling, device ownership, and control domains stay explicit.
+      - paragraph: Owned infrastructure
+      - paragraph: Hardware
+      - paragraph: Compute, memory, storage, networking, and accelerators remain operator-owned decisions.
+      - list:
+        - listitem: Compute
+        - listitem: Storage
+        - listitem: Networking
+        - listitem: Accelerators
+      - paragraph: Xen gives infrastructure teams a visible boundary between cloud workloads, virtual machines, the hypervisor, and owned hardware.
+    - paragraph: Infrastructure ownership
+    - heading "Modern infrastructure still depends on a well-defined virtualization layer." [level=2]
+    - paragraph: Public clouds, private clouds, hosting providers, edge sites, enterprise estates, and research clusters all need a place where hardware, guests, tenants, and operators can be reasoned about separately.
+    - article:
+      - heading "Multi-tenant infrastructure" [level=3]
+      - paragraph: Keep tenant, service, and operator responsibilities visible on shared estates.
+    - article:
+      - heading "Private and public cloud" [level=3]
+      - paragraph: Choose a foundation teams can inspect, govern, and sustain in the open.
+    - article:
+      - heading "Hosting and edge platforms" [level=3]
+      - paragraph: Keep lifecycle, hardware, network, and guest ownership choices explicit.
+    - article:
+      - heading "Long-lived estates" [level=3]
+      - paragraph: Evaluate a foundation for platforms that evolve over years.
+    - paragraph: Why a dedicated hypervisor?
+    - heading "A focused layer for isolation, ownership, and platform control." [level=2]
+    - paragraph: Xen gives operators a hypervisor layer for guest isolation, hardware ownership, and platform control without treating one guest operating system as the whole platform.
+    - article:
+      - heading "A visible boundary" [level=3]
+      - paragraph: Xen gives operators an explicit place to reason about isolation and control.
+    - article:
+      - heading "Control domains" [level=3]
+      - paragraph: Hardware-facing control and management responsibilities stay part of the platform architecture.
+    - article:
+      - heading "Inspectable architecture" [level=3]
+      - paragraph: Source, governance, development process, and project infrastructure are public evaluation inputs.
+    - article:
+      - paragraph: Xen in the datacenter
+      - heading "Infrastructure demand is feeding upstream Xen." [level=2]
+      - paragraph: At Xen Summit 2025, Olivier Lambert of Vates explained how shifts in the virtualization market are driving new adoption of Xen-based infrastructure and creating more resources for upstream Xen development.
+      - paragraph: Olivier Lambert, Vates
+      - paragraph: Xen Summit 2025
+      - paragraph: "Xen & XCP-ng in the Datacenter: State of the Union"
+      - link "Watch the full talk":
+        - /url: https://www.youtube.com/watch?v=1K8fs6nq78Q
+      - 'button "Play 1:04 clip: Infrastructure demand is feeding upstream Xen."': Play clip
+      - text: 1:04
+    - paragraph: Technical capabilities
+    - heading "Capabilities for owning the platform boundary" [level=2]
+    - paragraph: Evaluate Xen and surrounding tooling for hardware ownership, guest lifecycle, and operational control.
+    - article:
+      - heading "PCI passthrough" [level=3]
+      - paragraph: Assign selected devices directly to guests when infrastructure design requires clear hardware ownership.
+      - link "Review isolation resources":
+        - /url: /technology/isolation-and-security
+    - article:
+      - heading "SR-IOV" [level=3]
+      - paragraph: Support I/O designs that expose virtual functions while keeping ownership visible.
+      - link "Explore architecture":
+        - /url: /technology/architecture
+    - article:
+      - heading "NUMA awareness" [level=3]
+      - paragraph: Treat placement and resource locality as platform design choices.
+      - link "Explore the hypervisor":
+        - /url: /projects/hypervisor
+    - article:
+      - heading "VM migration through platform tooling" [level=3]
+      - paragraph: XAPI-based systems document VM migration and pool capabilities.
+      - link "Explore XAPI":
+        - /url: /projects/xapi
+    - article:
+      - heading "Control domains" [level=3]
+      - paragraph: Represent management, device, and platform-control responsibilities explicitly.
+      - link "Explore architecture":
+        - /url: /technology/architecture
+    - article:
+      - heading "Hardware virtualization support" [level=3]
+      - paragraph: Run guest systems on hardware virtualization features while preserving platform control.
+      - link "Explore the hypervisor":
+        - /url: /projects/hypervisor
+    - article:
+      - heading "Flexible scheduling" [level=3]
+      - paragraph: Treat CPU allocation and scheduling policy as infrastructure design concerns.
+      - link "Explore architecture":
+        - /url: /technology/architecture
+    - article:
+      - heading "Guest isolation" [level=3]
+      - paragraph: Separate guests from each other and from hardware-facing responsibilities.
+      - link "Review isolation resources":
+        - /url: /technology/isolation-and-security
+    - article:
+      - heading "Scalable VM management" [level=3]
+      - paragraph: Use XAPI and XCP-ng for APIs, host pools, and VM lifecycle operations above Xen.
+      - link "Explore XCP-ng":
+        - /url: /projects/xcp-ng
+    - paragraph: Where Xen fits
+    - heading "A virtualization foundation for operators and platform builders." [level=2]
+    - paragraph: Xen fits where teams need to keep guests, infrastructure hardware, and management responsibilities under a visible platform model.
+    - paragraph: Public cloud foundations
+    - paragraph: Private cloud
+    - paragraph: Enterprise virtualization
+    - paragraph: Hosting providers
+    - paragraph: Edge infrastructure
+    - paragraph: Research and lab infrastructure
+    - paragraph: Network appliances
+    - paragraph: Open Xen infrastructure ecosystem
+    - heading "A Xen-centered ecosystem for infrastructure platforms." [level=2]
+    - paragraph: Xen is the open foundation. XAPI is the Xen Project toolstack and management layer for Xen-based platforms. XCP-ng packages Xen and XAPI into a complete open platform, while commercial offerings and services can build on the same foundation.
+    - figure "Xen-centered ecosystem":
+      - paragraph: Xen-centered ecosystem
+      - paragraph: Built on Xen
+      - paragraph: Platforms and services
+      - paragraph: XCP-ng, operations tooling, and commercial services occupy distinct roles above one foundation.
+      - list:
+        - listitem: XCP-ng
+        - listitem: Operations tooling
+        - listitem: Commercial services
+      - paragraph: Xen Project tooling
+      - paragraph: XAPI management toolstack
+      - paragraph: XAPI manages VM lifecycle, pools, and migration for Xen-based platforms.
+      - list:
+        - listitem: VM lifecycle
+        - listitem: Pools
+        - listitem: Migration
+      - paragraph: Virtualization foundation
+      - paragraph: Xen hypervisor
+      - paragraph: Xen provides the open hypervisor boundary the ecosystem builds on.
+      - list:
+        - listitem: Isolation
+        - listitem: Scheduling
+        - listitem: Device ownership
+      - paragraph: Infrastructure estate
+      - paragraph: Hardware
+      - paragraph: Servers, storage, networks, and accelerators remain operator-owned inputs.
+      - list:
+        - listitem: CPU
+        - listitem: Memory
+        - listitem: I/O
+      - paragraph: Infrastructure platforms can build above XAPI while Xen remains the open foundation on owned hardware.
+    - article:
+      - text: Foundation
+      - heading "Xen Hypervisor" [level=3]
+      - paragraph: The open foundation that defines the boundary between guests, control domains, and hardware.
+      - link "Explore the hypervisor":
+        - /url: /projects/hypervisor
+    - article:
+      - text: Xen Project toolstack
+      - heading "XAPI" [level=3]
+      - paragraph: A management layer and toolstack for Xen-based platforms.
+      - link "Explore XAPI":
+        - /url: /projects/xapi
+    - article:
+      - text: Complete platform
+      - heading "XCP-ng" [level=3]
+      - paragraph: A complete open virtualization platform built on Xen and XAPI.
+      - link "Explore XCP-ng":
+        - /url: /projects/xcp-ng
+    - article:
+      - text: Support options
+      - heading "Commercial ecosystem" [level=3]
+      - paragraph: Products and services from ecosystem members can build on the same open foundation.
+      - link "View members":
+        - /url: /about/project-members
+    - paragraph: Why architects choose Xen
+    - heading "Evaluation starts with ownership, openness, and maintainability." [level=2]
+    - paragraph: Infrastructure teams need a project model they can inspect, sustain, and build around.
+    - article:
+      - heading "Infrastructure ownership" [level=3]
+      - paragraph: Operators can evaluate guests, management domains, and owned hardware together.
+    - article:
+      - heading "Open governance" [level=3]
+      - paragraph: Public governance and contribution paths reduce single-vendor dependency.
+      - link "Read governance":
+        - /url: /about/governance
+    - article:
+      - heading "Inspectable source" [level=3]
+      - paragraph: Review source, releases, and public engineering activity before depending on the foundation.
+      - link "View downloads":
+        - /url: /resources/downloads
+    - article:
+      - heading "Security response process" [level=3]
+      - paragraph: Security reporting and response expectations are documented for users, vendors, and contributors.
+      - link "Review security policy":
+        - /url: /about/security-policy
+    - article:
+      - heading "Long-lived maintainability" [level=3]
+      - paragraph: An open project model supports long review and update cycles.
+    - article:
+      - heading "Member-funded ecosystem" [level=3]
+      - paragraph: Membership helps sustain shared infrastructure, events, trademarks, and coordination.
+      - link "Become a member":
+        - /url: /about/become-a-member
+    - paragraph: Open governance and project health
+    - heading "A project process infrastructure teams can inspect." [level=2]
+    - paragraph: Governance, security handling, CI resources, releases, and contribution paths are public evaluation inputs.
+    - article:
+      - heading "Linux Foundation stewardship" [level=3]
+      - paragraph: Xen is organized as a Linux Foundation project with visible governance.
+      - link "Read governance":
+        - /url: /about/governance
+    - article:
+      - heading "Public CI resources" [level=3]
+      - paragraph: Testing resources and CI status make project infrastructure visible.
+      - link "View CI resources":
+        - /url: /contribute/ci
+    - article:
+      - heading "Releases and downloads" [level=3]
+      - paragraph: Release artifacts and download links support evaluation and development.
+      - link "View downloads":
+        - /url: /resources/downloads
+    - article:
+      - heading "Documentation and contribution" [level=3]
+      - paragraph: Documentation, mailing lists, and contribution paths are available for deeper review.
+      - link "Start contributing":
+        - /url: /contribute/get-started
+    - paragraph: Related resources
+    - heading "Follow the evaluation path from architecture to participation." [level=2]
+    - paragraph: Use these project, technology, documentation, and membership entry points to continue evaluating Xen.
+    - article:
+      - heading "Hypervisor" [level=3]
+      - paragraph: Start with the core Xen hypervisor project.
+      - link "Explore the hypervisor":
+        - /url: /projects/hypervisor
+    - article:
+      - heading "XAPI" [level=3]
+      - paragraph: Explore the Xen Project management toolstack.
+      - link "Explore XAPI":
+        - /url: /projects/xapi
+    - article:
+      - heading "XCP-ng" [level=3]
+      - paragraph: Review the complete open platform built on Xen and XAPI.
+      - link "Explore XCP-ng":
+        - /url: /projects/xcp-ng
+    - article:
+      - heading "Downloads" [level=3]
+      - paragraph: Find Xen releases for evaluation and development.
+      - link "View downloads":
+        - /url: /resources/downloads
+    - article:
+      - heading "Documentation and wiki" [level=3]
+      - paragraph: Use the project wiki for deeper technical documentation.
+      - link "Open wiki":
+        - /url: https://wiki.xenproject.org/
+    - article:
+      - heading "Architecture" [level=3]
+      - paragraph: See how Xen fits between hardware, guests, and control.
+      - link "Explore architecture":
+        - /url: /technology/architecture
+    - article:
+      - heading "Isolation & security" [level=3]
+      - paragraph: Review isolation and security resources for Xen-based platforms.
+      - link "Review isolation resources":
+        - /url: /technology/isolation-and-security
+    - article:
+      - heading "Governance" [level=3]
+      - paragraph: Understand the project model, roles, and governance process.
+      - link "Read governance":
+        - /url: /about/governance
+    - article:
+      - heading "Become a member" [level=3]
+      - paragraph: Support shared project infrastructure and ecosystem coordination.
+      - link "Explore membership":
+        - /url: /about/become-a-member
+    - paragraph: Next step
+    - heading "Evaluate the boundary, then choose the platform path." [level=2]
+    - paragraph: Start with Xen architecture, review XCP-ng for a complete platform path, or join the public project work.
     - link "Explore the hypervisor":
       - /url: /projects/hypervisor
-  - article:
-    - text: Xen Project toolstack
-    - heading "XAPI" [level=3]
-    - paragraph: A management layer and toolstack for Xen-based platforms.
-    - link "Explore XAPI":
-      - /url: /projects/xapi
-  - article:
-    - text: Complete platform
-    - heading "XCP-ng" [level=3]
-    - paragraph: A complete open virtualization platform built on Xen and XAPI.
     - link "Explore XCP-ng":
       - /url: /projects/xcp-ng
-  - article:
-    - text: Support options
-    - heading "Commercial ecosystem" [level=3]
-    - paragraph: Products and services from ecosystem members can build on the same open foundation.
-    - link "View members":
-      - /url: /about/project-members
-  - paragraph: Why architects choose Xen
-  - heading "Evaluation starts with ownership, openness, and maintainability." [level=2]
-  - paragraph: Infrastructure teams need a project model they can inspect, sustain, and build around.
-  - article:
-    - heading "Infrastructure ownership" [level=3]
-    - paragraph: Operators can evaluate guests, management domains, and owned hardware together.
-  - article:
-    - heading "Open governance" [level=3]
-    - paragraph: Public governance and contribution paths reduce single-vendor dependency.
-    - link "Read governance":
-      - /url: /about/governance
-  - article:
-    - heading "Inspectable source" [level=3]
-    - paragraph: Review source, releases, and public engineering activity before depending on the foundation.
-    - link "View downloads":
-      - /url: /resources/downloads
-  - article:
-    - heading "Security response process" [level=3]
-    - paragraph: Security reporting and response expectations are documented for users, vendors, and contributors.
-    - link "Review security policy":
-      - /url: /about/security-policy
-  - article:
-    - heading "Long-lived maintainability" [level=3]
-    - paragraph: An open project model supports long review and update cycles.
-  - article:
-    - heading "Member-funded ecosystem" [level=3]
-    - paragraph: Membership helps sustain shared infrastructure, events, trademarks, and coordination.
+    - complementary:
+      - heading "Built in the open" [level=2]
+      - paragraph: Xen is open source, free to use, governed in public, and sustained by a member-funded ecosystem.
+      - link "Read governance":
+        - /url: /about/governance
+    - complementary:
+      - heading "Contribute to the infrastructure foundation" [level=2]
+      - paragraph: Engineers and organizations can evaluate, contribute to, and support the project through public paths.
+      - link "Start contributing":
+        - /url: /contribute/get-started
+    - paragraph: Infrastructure ownership
+    - heading "Build infrastructure on a virtualization boundary you can inspect." [level=2]
+    - paragraph: Use architecture resources, XCP-ng, documentation, contribution paths, and membership to evaluate and support the open foundation.
+    - link "Explore architecture":
+      - /url: /technology/architecture
+    - link "Explore XCP-ng":
+      - /url: /projects/xcp-ng
+    - link "Start contributing":
+      - /url: /contribute/get-started
     - link "Become a member":
       - /url: /about/become-a-member
-  - paragraph: Open governance and project health
-  - heading "A project process infrastructure teams can inspect." [level=2]
-  - paragraph: Governance, security handling, CI resources, releases, and contribution paths are public evaluation inputs.
-  - article:
-    - heading "Linux Foundation stewardship" [level=3]
-    - paragraph: Xen is organized as a Linux Foundation project with visible governance.
-    - link "Read governance":
-      - /url: /about/governance
-  - article:
-    - heading "Public CI resources" [level=3]
-    - paragraph: Testing resources and CI status make project infrastructure visible.
-    - link "View CI resources":
-      - /url: /contribute/ci
-  - article:
-    - heading "Releases and downloads" [level=3]
-    - paragraph: Release artifacts and download links support evaluation and development.
-    - link "View downloads":
-      - /url: /resources/downloads
-  - article:
-    - heading "Documentation and contribution" [level=3]
-    - paragraph: Documentation, mailing lists, and contribution paths are available for deeper review.
-    - link "Start contributing":
-      - /url: /contribute/get-started
-  - paragraph: Related resources
-  - heading "Follow the evaluation path from architecture to participation." [level=2]
-  - paragraph: Use these project, technology, documentation, and membership entry points to continue evaluating Xen.
-  - article:
-    - heading "Hypervisor" [level=3]
-    - paragraph: Start with the core Xen hypervisor project.
-    - link "Explore the hypervisor":
-      - /url: /projects/hypervisor
-  - article:
-    - heading "XAPI" [level=3]
-    - paragraph: Explore the Xen Project management toolstack.
-    - link "Explore XAPI":
-      - /url: /projects/xapi
-  - article:
-    - heading "XCP-ng" [level=3]
-    - paragraph: Review the complete open platform built on Xen and XAPI.
-    - link "Explore XCP-ng":
-      - /url: /projects/xcp-ng
-  - article:
-    - heading "Downloads" [level=3]
-    - paragraph: Find Xen releases for evaluation and development.
-    - link "View downloads":
-      - /url: /resources/downloads
-  - article:
-    - heading "Documentation and wiki" [level=3]
-    - paragraph: Use the project wiki for deeper technical documentation.
-    - link "Open wiki":
-      - /url: https://wiki.xenproject.org/
-  - article:
-    - heading "Architecture" [level=3]
-    - paragraph: See how Xen fits between hardware, guests, and control.
-    - link "Explore architecture":
-      - /url: /technology/architecture
-  - article:
-    - heading "Isolation & security" [level=3]
-    - paragraph: Review isolation and security resources for Xen-based platforms.
-    - link "Review isolation resources":
-      - /url: /technology/isolation-and-security
-  - article:
-    - heading "Governance" [level=3]
-    - paragraph: Understand the project model, roles, and governance process.
-    - link "Read governance":
-      - /url: /about/governance
-  - article:
-    - heading "Become a member" [level=3]
-    - paragraph: Support shared project infrastructure and ecosystem coordination.
-    - link "Explore membership":
-      - /url: /about/become-a-member
-  - paragraph: Next step
-  - heading "Evaluate the boundary, then choose the platform path." [level=2]
-  - paragraph: Start with Xen architecture, review XCP-ng for a complete platform path, or join the public project work.
-  - link "Explore the hypervisor":
-    - /url: /projects/hypervisor
-  - link "Explore XCP-ng":
-    - /url: /projects/xcp-ng
-  - complementary:
-    - heading "Built in the open" [level=2]
-    - paragraph: Xen is open source, free to use, governed in public, and sustained by a member-funded ecosystem.
-    - link "Read governance":
-      - /url: /about/governance
-  - complementary:
-    - heading "Contribute to the infrastructure foundation" [level=2]
-    - paragraph: Engineers and organizations can evaluate, contribute to, and support the project through public paths.
-    - link "Start contributing":
-      - /url: /contribute/get-started
-  - paragraph: Infrastructure ownership
-  - heading "Build infrastructure on a virtualization boundary you can inspect." [level=2]
-  - paragraph: Use architecture resources, XCP-ng, documentation, contribution paths, and membership to evaluate and support the open foundation.
-  - link "Explore architecture":
-    - /url: /technology/architecture
-  - link "Explore XCP-ng":
-    - /url: /projects/xcp-ng
-  - link "Start contributing":
-    - /url: /contribute/get-started
-  - link "Become a member":
-    - /url: /about/become-a-member
   - region "Was this page helpful?":
     - paragraph: Was this page helpful?
     - group "Was this page helpful?":
