@@ -1,18 +1,15 @@
 import {expect, test} from './helpers/external-requests';
 import type {Page} from '@playwright/test';
+import {settlePage} from './helpers/high-value';
 
 const ensureSnapshotFonts = async (page: Page) => {
-  // Astro's <Font> component gives each self-hosted family a hashed name, so
-  // read the primary family from the design tokens instead of naming it.
-  const tokens = ['--xp-font-sans', '--xp-font-mono'];
+  const fonts = ['400 16px "Inter Variable"', '400 16px "JetBrains Mono Variable"'];
 
   for (let attempt = 0; attempt < 2; attempt++) {
-    const loaded = await page.evaluate(async fontTokens => {
-      const styles = getComputedStyle(document.documentElement);
-      const families = fontTokens.map(token => styles.getPropertyValue(token).split(',')[0].trim());
-      const fontFaces = await Promise.all(families.map(async family => document.fonts.load(`400 16px ${family}`)));
-      return families.every(Boolean) && fontFaces.every(faces => faces.length > 0);
-    }, tokens);
+    const loaded = await page.evaluate(async fontDescriptors => {
+      const fontFaces = await Promise.all(fontDescriptors.map(async descriptor => document.fonts.load(descriptor)));
+      return fontFaces.every(faces => faces.length > 0);
+    }, fonts);
     if (loaded) return;
     await page.reload({waitUntil: 'load'});
   }
@@ -126,7 +123,9 @@ test.describe('Astro spike high-value page guardrails', () => {
 
       if (pageContract.screenshot) {
         if (pageContract.name === 'downloads') await ensureSnapshotFonts(page);
-        await page.evaluate(async () => document.fonts.ready);
+        // Waits for fonts and every image that can load, such as the About
+        // page's eager group photo, which otherwise races the screenshot.
+        await settlePage(page);
         await expect(page).toHaveScreenshot(pageContract.screenshot, {
           fullPage: true,
           // Third-party player content varies; protect the recap layout independently.

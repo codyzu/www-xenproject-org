@@ -95,10 +95,8 @@ export default defineConfig({
     },
   },
   theme: {
-    // Redesign font utilities (`uno-font-sans`, `uno-font-mono`). BaseLayout
-    // self-hosts the font files through Astro's <Font> component, configured
-    // in astro.config.mjs. Astro gives each family a hashed name, so always go
-    // through these tokens rather than naming Inter or JetBrains Mono directly.
+    // Redesign font utilities (`uno-font-sans`, `uno-font-mono`), defined by
+    // the design tokens. BaseLayout loads the font files.
     fontFamily: {
       sans: 'var(--xp-font-sans)',
       mono: 'var(--xp-font-mono)',

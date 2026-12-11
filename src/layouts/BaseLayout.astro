@@ -1,11 +1,11 @@
 ---
-import {Font} from 'astro:assets';
 import {siteMetadata} from '../data/site';
 import PageFeedback from '../components/blocks/PageFeedback.astro';
 import SiteFooter from '../components/blocks/SiteFooter.astro';
 import SiteHeader from '../components/blocks/SiteHeader.astro';
 import SearchDialog from '../components/search/SearchDialog.astro';
 import {normalizeSearchTitle, promotedIntentsForUrl, searchAliasesForPage, sectionForPath} from '../data/search';
+import '../styles/foundation/fonts.css';
 import 'uno.css';
 import '../styles/foundation/base.css';
 import '../styles/expressive-code.css';
@@ -69,8 +69,6 @@ const shouldShowFeedback = publicShell && showFeedback !== false;
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <Font cssVariable="--font-inter" />
-    <Font cssVariable="--font-jetbrains-mono" />
     <title>{pageTitle}</title>
     <meta name="description" content={resolvedDescription} data-pagefind-meta="description[content]" />
     <meta content={title} data-pagefind-meta="title[content]" />

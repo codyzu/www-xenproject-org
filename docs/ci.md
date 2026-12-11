@@ -128,18 +128,22 @@ developer's machine. Three things make that true:
   images and embeds render identically whether or not the machine can reach
   them. Use that `test` in any new spec that takes screenshots.
 
-To check or regenerate the Linux baselines, from any machine with Docker:
+To check or regenerate the Linux baselines, from any machine with Docker,
+build the fixture artifact and then run the suite in the image:
 
 ```sh
+npm run build:test
 npm run test:e2e:linux          # check
 npm run test:e2e:linux:update   # rewrite changed Linux baselines
 ```
 
-Both build the fixture artifact inside the container, validate it, and run
-every browser test except copy parity and search. Extra arguments go to
+Like the other focused commands, these test the existing `dist/`; the built
+site is static files, so it can come from any machine. They run every
+browser test except copy parity and search. Extra arguments go to
 Playwright, for example `npm run test:e2e:linux:update -- tests/astro/matrix.spec.ts`.
-Dependencies are installed in a Docker volume, so a macOS `node_modules` is
-never used. Review the changed PNGs before committing them.
+Test dependencies (Playwright, axe, `astro preview`) contain native binaries,
+so they are installed inside the container, in a Docker volume; a macOS
+`node_modules` is never used. Review the changed PNGs before committing them.
 
 Darwin baselines are still updated on a Mac with
 `npm run test:e2e:snapshots:update`.

@@ -6,21 +6,29 @@
  *   node scripts/astro/docker-e2e.ts test [playwright args...]
  *   node scripts/astro/docker-e2e.ts update [playwright args...]
  *
- * The container builds the deterministic fixture artifact (`build:test`),
- * validates it, and runs every non-copy-parity, non-search test. `update`
+ * Like the other focused e2e commands, it tests the existing dist/: build it
+ * first with `npm run build:test` (the deterministic fixture artifact). The
+ * container runs every non-copy-parity, non-search test against it. `update`
  * rewrites only the Linux baselines that changed; darwin baselines are never
  * touched because Playwright names baselines after the platform.
  *
- * Dependencies are installed inside the container into a named volume, so the
- * host's node_modules (possibly macOS binaries) is never used or modified.
+ * The built site is plain static files, so it does not matter where it was
+ * built. The test dependencies are a different matter: Playwright, axe, and
+ * `astro preview` (which serves dist/) include native binaries, so they are
+ * installed inside the container into a named volume. The host's
+ * node_modules (possibly macOS binaries) is never used or modified.
  */
 import {spawnSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import process from 'node:process';
 
 const [mode, ...playwrightArgs] = process.argv.slice(2);
 if (mode !== 'test' && mode !== 'update') {
   throw new Error('Usage: node scripts/astro/docker-e2e.ts <test|update> [playwright args...]');
+}
+
+if (!existsSync('dist/index.html')) {
+  throw new Error('No dist/ to test. Build the fixture artifact first: npm run build:test');
 }
 
 const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as {devDependencies: Record<string, string>};
@@ -49,11 +57,9 @@ const hostOwner = process.getuid && process.getuid() !== 0 ? `${process.getuid()
 const script = [
   'set -e',
   'npm ci --prefer-offline --no-audit --no-fund',
-  'npm run build:test',
-  'npm run check:dist',
   'status=0',
   `PLAYWRIGHT_SKIP_SEARCH=1 PLAYWRIGHT_START_SERVER=1 ${playwrightCommand} || status=$?`,
-  ...(hostOwner ? [`chown -R ${hostOwner} dist .cache tests`] : []),
+  ...(hostOwner ? [`chown -R ${hostOwner} tests`] : []),
   'exit $status',
 ].join('\n');
 

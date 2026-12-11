@@ -43,10 +43,9 @@ below reuse the existing `dist/` and never rebuild it:
 - `test:e2e:copy:update`: intentional copy-parity snapshot updates.
 - `test:e2e:snapshots:update`: intentional non-copy browser snapshot updates
   for the current platform (darwin baselines on a Mac).
-- `test:e2e:linux` and `test:e2e:linux:update`: build the fixture artifact
-  and run the non-copy, non-search browser suite inside CI's Playwright
-  Docker image, checking or rewriting the Linux baselines. Unlike the other
-  focused commands they rebuild `dist/`. See
+- `test:e2e:linux` and `test:e2e:linux:update`: run the non-copy, non-search
+  browser suite against the existing `dist/` inside CI's Playwright Docker
+  image, checking or rewriting the Linux baselines. See
   [Visual baselines](ci.md#visual-baselines).
 - `test:staging` and `test:staging:homepage`: remote beta-site checks; neither
   uses `dist/`.

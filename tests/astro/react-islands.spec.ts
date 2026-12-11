@@ -10,9 +10,15 @@ test.describe('React island migration guardrails', () => {
     await expect(island).toBeVisible();
     await expect(island.getByRole('heading', {name: 'Last pipeline'})).toBeVisible();
     await expect(island.getByText('Last pipeline run:')).toBeVisible();
-    await expect(island.getByRole('link', {name: '#123456', exact: true})).toHaveAttribute(
+    // The pipeline trends chart also links #123456 once Recharts has drawn its
+    // axis, so scope to the last-pipeline summary.
+    await expect(island.locator('#last-pipeline').getByRole('link', {name: '#123456', exact: true})).toHaveAttribute(
       'href',
-      /gitlab\.com\/xen-project\/hardware\/xen\/-\/pipelines\/123456/,
+      /gitlab\.com\/xen-project\/hardware\/xen\/-\/pipelines\/123456$/,
+    );
+    await expect(island.locator('#pipeline-trends').getByRole('link', {name: '#123456', exact: true})).toHaveAttribute(
+      'href',
+      /gitlab\.com\/xen-project\/hardware\/xen\/-\/pipelines\/123456$/,
     );
     await expect(island.getByRole('heading', {name: 'Test filters'})).toBeVisible();
     await expect(island.getByRole('heading', {name: 'Global test status'})).toBeVisible();

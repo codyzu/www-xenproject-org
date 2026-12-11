@@ -7,7 +7,7 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import astroExpressiveCode from 'astro-expressive-code';
-import {defineConfig, fontProviders} from 'astro/config';
+import {defineConfig} from 'astro/config';
 import yaml from 'js-yaml';
 import unoCSS from 'unocss/vite';
 
@@ -93,37 +93,6 @@ const skipPrerenderTreeshake = {
   },
 };
 
-// Inter and JetBrains Mono are self-hosted from their Fontsource npm packages so
-// pages never depend on Google Fonts and every renderer, including the
-// Playwright Docker image used for visual baselines, draws the same glyphs.
-// The `wght` builds are the same files Google Fonts served (Inter 4.001 and
-// JetBrains Mono 2.211, weight axis only). The unicode ranges are read from
-// the package CSS so each subset stays an on-demand download. Both fonts are
-// SIL OFL 1.1; see public/fonts/licenses/.
-const fontsourceVariants = (packageName, cssFile) => {
-  const packageUrl = new URL(`node_modules/${packageName}/`, import.meta.url);
-  const css = readFileSync(new URL(cssFile, packageUrl), 'utf8');
-  const variants = [...css.matchAll(/@font-face\s*{([^}]+)}/g)].map(([, block]) => {
-    const source = /url\(\.\/([^)]+)\)/.exec(block)?.[1];
-    const unicodeRange = /unicode-range:\s*([^;]+);/.exec(block)?.[1];
-    if (!source || !unicodeRange) {
-      throw new Error(`Unexpected @font-face block in ${packageName}/${cssFile}.`);
-    }
-
-    return {
-      src: [`./node_modules/${packageName}/${source}`],
-      weight: /font-weight:\s*([^;]+);/.exec(block)?.[1].trim(),
-      style: 'normal',
-      unicodeRange: unicodeRange.split(',').map((range) => range.trim()),
-    };
-  });
-  if (variants.length === 0) {
-    throw new Error(`No @font-face rules found in ${packageName}/${cssFile}.`);
-  }
-
-  return variants;
-};
-
 export default defineConfig({
   integrations: [
     astroExpressiveCode(),
@@ -132,22 +101,6 @@ export default defineConfig({
     sitemap({filter: isPublicSitemapPage}),
     headerFooterOutput,
     ghostHeaderFooterAssets,
-  ],
-  fonts: [
-    {
-      provider: fontProviders.local(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      fallbacks: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-      options: {variants: fontsourceVariants('@fontsource-variable/inter', 'wght.css')},
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-jetbrains-mono',
-      fallbacks: ['SFMono-Regular', 'Consolas', 'Liberation Mono', 'monospace'],
-      options: {variants: fontsourceVariants('@fontsource-variable/jetbrains-mono', 'wght.css')},
-    },
   ],
   site,
   vite: {
