@@ -1,16 +1,16 @@
 /*
  * Run the browser suite inside the Playwright Docker image that CI uses, so
- * Linux visual baselines can be checked or regenerated from any machine with
+ * screenshot baselines can be checked or regenerated from any machine with
  * Docker: a Mac, a Linux workstation, or a cloud agent session.
  *
- *   node scripts/astro/docker-e2e.ts test [playwright args...]
- *   node scripts/astro/docker-e2e.ts update [playwright args...]
+ *   npm run test:e2e:snapshots [-- playwright args...]
+ *   npm run test:e2e:snapshots:update [-- playwright args...]
  *
  * Like the other focused e2e commands, it tests the existing dist/: build it
  * first with `npm run build:test` (the deterministic fixture artifact). The
  * container runs every non-copy-parity, non-search test against it. `update`
- * rewrites only the Linux baselines that changed; darwin baselines are never
- * touched because Playwright names baselines after the platform.
+ * rewrites the screenshot baselines that changed. Baselines exist only for
+ * Linux: other platforms skip screenshot comparisons when run natively.
  *
  * The built site is plain static files, so it does not matter where it was
  * built. The test dependencies are a different matter: Playwright, axe, and
@@ -63,10 +63,18 @@ const script = [
   'exit $status',
 ].join('\n');
 
+// CI runs on amd64. Apple Silicon machines would otherwise pull the arm64
+// image, whose Chromium can render slightly differently; Docker Desktop and
+// Colima (`colima start --vm-type vz --vz-rosetta`) run amd64 containers
+// through Rosetta.
+const platform = process.env.PLAYWRIGHT_DOCKER_PLATFORM ?? 'linux/amd64';
+
 const dockerArgs = [
   'run',
   '--rm',
   '--init',
+  '--platform',
+  platform,
   // Chromium needs more shared memory than Docker's 64 MB default.
   '--ipc=host',
   '--volume',

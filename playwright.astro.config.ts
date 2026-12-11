@@ -6,6 +6,20 @@ const baseUrl = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${serverPor
 const shouldStartServer = process.env.PLAYWRIGHT_START_SERVER === '1';
 const shouldStartDevServer = process.env.PLAYWRIGHT_DEV_SERVER === '1';
 const shouldSkipSearch = process.env.PLAYWRIGHT_SKIP_SEARCH === '1';
+// Screenshot baselines exist only for Linux, generated in CI's Playwright
+// Docker image (npm run test:e2e:snapshots). Elsewhere, such as on macOS, the
+// functional assertions still run and screenshot comparisons are skipped.
+// ignoreSnapshots also skips ARIA snapshots, which are platform independent,
+// so copy parity has its own project that always compares.
+const ignoreScreenshots = process.platform !== 'linux';
+const copyParitySpecs = /[\\/]copy-parity(?:-guardrails)?\.spec\.ts$/;
+const desktopChrome = {
+  ...devices['Desktop Chrome'],
+  viewport: {
+    width: 1440,
+    height: 1200,
+  },
+};
 
 export default defineConfig({
   testDir: './tests/astro',
@@ -56,22 +70,25 @@ export default defineConfig({
   }),
   projects: [
     {
+      name: 'copy-parity',
+      testMatch: copyParitySpecs,
+      use: desktopChrome,
+    },
+    {
       name: 'chromium-desktop',
-      testIgnore: shouldSkipSearch
-        ? [/high-value-webkit-mobile\.spec\.ts/, /[\\/]search\.spec\.ts$/]
-        : /high-value-webkit-mobile\.spec\.ts/,
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: {
-          width: 1440,
-          height: 1200,
-        },
-      },
+      testIgnore: [
+        copyParitySpecs,
+        /high-value-webkit-mobile\.spec\.ts/,
+        ...(shouldSkipSearch ? [/[\\/]search\.spec\.ts$/] : []),
+      ],
+      ignoreSnapshots: ignoreScreenshots,
+      use: desktopChrome,
     },
     {
       name: 'webkit-mobile',
       testMatch: /(high-value-webkit-mobile|homepage-latest|search)\.spec\.ts/,
       ...(shouldSkipSearch && {testIgnore: /[\\/]search\.spec\.ts$/}),
+      ignoreSnapshots: ignoreScreenshots,
       use: {
         ...devices['iPhone 13'],
         reducedMotion: 'reduce',
