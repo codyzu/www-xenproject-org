@@ -30,6 +30,7 @@ import {
   homepageNewsBadge,
   selectHomepageNews,
 } from '../data/homepage-news';
+import {featuredAdopters} from '../data/adopters';
 import {memberLogos} from '../data/member-logos';
 import {projects} from '../data/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -207,7 +208,7 @@ try {
           </Stack>
           <Cluster>
             <Button href="/projects/hypervisor/">Explore the hypervisor</Button>
-            <Button href="/resources/use-cases/" variant="text">Explore cloud infrastructure</Button>
+            <Button href="/resources/use-cases/#cloud-and-infrastructure" variant="text">Explore cloud infrastructure</Button>
           </Cluster>
         </Stack>
         <Surface tone="2" border="strong" radius="lg" shadow="md" padding="lg">
@@ -269,6 +270,28 @@ try {
     columns="3"
     features={projectFeatures}
   />
+
+  <Section id="who-uses-xen" spacing="technical">
+    <Container>
+      <Stack gap="6">
+        <Stack gap="3" class="uno-max-w-xp-content">
+          <Text size="eyebrow" tone="muted">Who uses Xen</Text>
+          <Heading size="heading-xl">Products and projects built on Xen.</Heading>
+        </Stack>
+        <Grid columns="2" gap="5">
+          {featuredAdopters.map(adopter => (
+            <Card>
+              <Stack gap="3">
+                <Heading as="h3" size="heading-m">{adopter.name}</Heading>
+                <Text size="caption">{adopter.usage}</Text>
+              </Stack>
+            </Card>
+          ))}
+        </Grid>
+        <Button href="/resources/use-cases/" variant="text" class="uno-self-start">See who uses Xen</Button>
+      </Stack>
+    </Container>
+  </Section>
 
   <Section id="automotive-momentum" surface="1">
     <Container>

@@ -85,7 +85,7 @@
   - link "Explore the hypervisor":
     - /url: /projects/hypervisor
   - link "Explore cloud infrastructure":
-    - /url: /resources/use-cases
+    - /url: /resources/use-cases#cloud-and-infrastructure
   - complementary:
     - heading "A focused virtualization layer" [level=2]
     - paragraph: The hypervisor project page is the best place to start for architecture details, related resources, and project scope.
@@ -138,6 +138,16 @@
     - paragraph: XCP-ng (Xen Cloud Platform – new generation) is a turnkey virtualization platform built on the Xen Project Hypervisor and using the Xen API (XAPI). It is typically managed with Xen Orchestra, an agentless, multi-cluster web interface that provides management, monitoring, and backup capabilities.
     - link "Explore XCP-ng":
       - /url: /projects/xcp-ng
+  - paragraph: Who uses Xen
+  - heading "Products and projects built on Xen." [level=2]
+  - article:
+    - heading "Qubes OS" [level=3]
+    - paragraph: Qubes OS is a security-focused desktop operating system that compartmentalizes user and system activities into separate Xen domains, and moves network and USB drivers into driver domains of their own.
+  - article:
+    - heading "XenServer" [level=3]
+    - paragraph: XenServer, formerly Citrix Hypervisor, is a commercial server virtualization platform based on the Xen Project hypervisor, with the XAPI toolstack running in its control domain.
+  - link "See who uses Xen":
+    - /url: /resources/use-cases
   - article:
     - paragraph: Xen in automotive
     - heading "A major year for Xen in automotive" [level=2]

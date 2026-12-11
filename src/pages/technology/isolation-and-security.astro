@@ -1,9 +1,20 @@
 ---
 import CTA from '../../components/blocks/CTA.astro';
+import Container from '../../components/primitives/Container.astro';
+import Heading from '../../components/primitives/Heading.astro';
+import Section from '../../components/primitives/Section.astro';
+import Stack from '../../components/primitives/Stack.astro';
+import Text from '../../components/primitives/Text.astro';
+import {adopters} from '../../data/adopters';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'Isolation and Security';
-const description = 'A starting point for Xen isolation and security resources.';
+const description = 'A starting point for Xen isolation and security resources, with Qubes OS as an example of compartmentalizing a desktop operating system with Xen domains.';
+
+const qubes = adopters.find(adopter => adopter.id === 'qubes-os');
+if (!qubes) {
+  throw new Error('The Qubes OS entry is missing from src/data/adopters.ts.');
+}
 ---
 
 <BaseLayout title={title} description={description} publicShell>
@@ -16,4 +27,38 @@ const description = 'A starting point for Xen isolation and security resources.'
       {label: 'Explore HVMI', href: '/projects/hvmi/', variant: 'secondary'},
     ]}
   />
+
+  <Section id="qubes-os" surface="1" spacing="technical">
+    <Container>
+      <Stack gap="4" class="uno-max-w-[54rem]">
+        <Text size="eyebrow" tone="muted">Example: a compartmentalized desktop</Text>
+        <Heading size="heading-l">Qubes OS runs desktop activities in separate Xen domains.</Heading>
+        <Text>{qubes.usage}</Text>
+        <Text>Keeping each activity and each driver in its own domain limits what a compromised browser or device driver can reach.</Text>
+        <ul class="inline-links" aria-label="Sources for Qubes OS">
+          {qubes.sources.map(source => (
+            <li><a href={source.href}>{source.label}<span aria-hidden="true">{source.href.startsWith('/') ? ' →' : ' ↗'}</span></a></li>
+          ))}
+          <li><a href="/resources/use-cases/">See who uses Xen<span aria-hidden="true"> →</span></a></li>
+        </ul>
+      </Stack>
+    </Container>
+  </Section>
 </BaseLayout>
+
+<style>
+  .inline-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .inline-links a {
+    color: var(--xp-accent-primary);
+    text-underline-offset: 0.25em;
+  }
+</style>

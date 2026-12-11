@@ -43,6 +43,18 @@
   - link "Visit XenServer":
     - /url: https://www.xenserver.com/
     - img "XenServer"
+  - heading "Members by name" [level=3]
+  - list:
+    - listitem: AMD Semiconductor and computing platforms.
+    - listitem: ARM Processor architecture and semiconductor IP.
+    - listitem: AWS Cloud infrastructure and services.
+    - listitem: Boeing Aerospace platforms and engineering.
+    - listitem: EPAM Digital platform and software engineering.
+    - listitem: Ford Motor Company Automotive platforms and mobility.
+    - listitem: Honda Automotive and mobility technology.
+    - listitem: Renesas Embedded and automotive semiconductors.
+    - listitem: Vates Open source virtualization platforms.
+    - listitem: XenServer Virtualization platform engineering.
   - paragraph: What support enables
   - heading "Member support keeps shared responsibilities visible and funded." [level=2]
   - article:

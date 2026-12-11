@@ -76,6 +76,21 @@ const supportAreas = [
     description="Organizations providing sustained support for the project."
     logos={memberLogos}
   />
+  <Section id="member-list" spacing="technical">
+    <Container>
+      <Stack gap="5">
+        <Heading as="h3" size="heading-m">Members by name</Heading>
+        <ul class="member-list uno-grid uno-grid-cols-1 uno-gap-4 md:uno-grid-cols-3">
+          {memberOrganizations.map(member => (
+            <li>
+              <Text as="span" tone="primary" class="uno-block uno-font-semibold">{member.name}</Text>
+              <Text as="span" size="caption" class="uno-block">{member.summary}</Text>
+            </li>
+          ))}
+        </ul>
+      </Stack>
+    </Container>
+  </Section>
 
   <FeatureGrid
     id="what-support-enables"
@@ -121,3 +136,11 @@ const supportAreas = [
     ]}
   />
 </BaseLayout>
+
+<style>
+  .member-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>
