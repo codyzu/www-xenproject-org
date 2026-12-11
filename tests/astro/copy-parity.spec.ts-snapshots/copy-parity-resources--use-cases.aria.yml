@@ -67,9 +67,7 @@
             - link "About XenServer 8.4":
               - /url: https://docs.xenserver.com/us/en/xenserver/8/overview.html
       - listitem:
-        - heading "XCP-ng" [level=4]:
-          - link "XCP-ng":
-            - /url: /projects/xcp-ng
+        - heading "XCP-ng" [level=4]
         - paragraph: XCP-ng is an open source virtualization platform built around the Xen hypervisor and managed with Xen Orchestra. It started as a friendly fork of XenServer.
         - list "Sources for XCP-ng":
           - listitem:
@@ -108,18 +106,14 @@
     - paragraph: On Arm systems-on-chip, Xen runs Linux, Android and real-time operating systems side by side, each in its own domain.
     - list:
       - listitem:
-        - heading "Automotive Grade Linux" [level=4]:
-          - link "Automotive Grade Linux":
-            - /url: /projects/embedded-and-automotive
+        - heading "Automotive Grade Linux" [level=4]
         - paragraph: The AGL SoDeV reference platform for software-defined vehicles, announced in December 2025, integrates the Xen hypervisor with the AGL Unified Code Base, Zephyr, VirtIO and Linux containers.
         - list "Sources for Automotive Grade Linux":
           - listitem:
             - link "AGL SoDeV announcement":
               - /url: https://www.automotivelinux.org/announcements/sodev/
       - listitem:
-        - heading "Honda" [level=4]:
-          - link "Honda":
-            - /url: /projects/embedded-and-automotive
+        - heading "Honda" [level=4]
         - paragraph: In May 2026, Honda demonstrated its Android Automotive infotainment system, AGL instrument cluster software and a Zephyr ASIL domain running side by side under Xen on one Renesas R-Car V4H, then ran the same infotainment code unmodified on the R-Car X5H.
         - list "Sources for Honda":
           - listitem:
@@ -141,18 +135,14 @@
     - paragraph: Unikernel projects compile an application together with only the operating system code it needs into a small virtual machine that runs on Xen.
     - list:
       - listitem:
-        - heading "MirageOS" [level=4]:
-          - link "MirageOS":
-            - /url: /projects/mirage-os
+        - heading "MirageOS" [level=4]
         - paragraph: MirageOS compiles OCaml applications into specialized unikernels that run directly on Xen hypervisor interfaces.
         - list "Sources for MirageOS":
           - listitem:
             - link "Overview of MirageOS":
               - /url: https://mirage.io/docs/overview-of-mirage
       - listitem:
-        - heading "Unikraft" [level=4]:
-          - link "Unikraft":
-            - /url: /projects/unikraft
+        - heading "Unikraft" [level=4]
         - paragraph: Unikraft builds unikernels that run as virtual machines on Xen or on KVM.
         - list "Sources for Unikraft":
           - listitem:
