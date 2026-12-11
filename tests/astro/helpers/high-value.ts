@@ -105,7 +105,7 @@ export const highValuePages: HighValuePageContract[] = [
     name: 'cloud',
     path: '/resources/use-cases/',
     title: 'Use cases: who uses Xen | Xen Project',
-    heading: 'Who uses Xen, and for what.',
+    heading: 'Who uses Xen',
     keyHeading: 'Where Xen is used today.',
     finalCta: '#final-cta',
     heroActions: [

@@ -70,7 +70,7 @@ const highValuePages = [
     name: 'use cases',
     path: '/resources/use-cases/',
     title: /Use cases: who uses Xen/i,
-    heading: /^Who uses Xen, and for what\.$/i,
+    heading: /^Who uses Xen$/i,
     screenshot: undefined,
   },
   {

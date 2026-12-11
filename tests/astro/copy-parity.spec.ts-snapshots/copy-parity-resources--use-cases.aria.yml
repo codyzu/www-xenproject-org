@@ -1,6 +1,6 @@
 - main:
   - paragraph: Use cases
-  - heading "Who uses Xen, and for what." [level=1]
+  - heading "Who uses Xen" [level=1]
   - paragraph: Xen is an open source type-1 hypervisor. It is the base of the Qubes OS secure desktop, the XenServer and XCP-ng server virtualization platforms, and the MirageOS and Unikraft unikernel projects. On Arm chips, it isolates operating systems in automotive reference platforms and demonstrations from Automotive Grade Linux and Honda, and Amazon EC2's early instance generations ran on Xen.
   - link "Browse use cases":
     - /url: /#use-cases
