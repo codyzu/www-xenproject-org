@@ -175,6 +175,37 @@ playwright:search:
     # Re-index the copied artifact with synthetic records for deterministic search UI coverage.
     - npm run test:e2e:search
 
+# BENCHMARK ONLY (branch bench/full-e2e-ci, never merged): time a job that
+# builds the fixture artifact and runs the complete browser suite, including
+# every screenshot test, as a candidate for running on merge requests.
+playwright:full-benchmark:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.60.0-noble
+  needs: []
+  script:
+    - node --version
+    - nproc
+    - npm ci --cache .npm --prefer-offline
+    - *astro-assets-restore
+    - npm run build:test
+    - npm run check:dist
+    - *astro-assets-prune
+    - npm run test:e2e:run
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - playwright-report/
+      - tests/astro-results/
+      - junit.xml
+    reports:
+      junit: junit.xml
+  rules:
+    - if: $CI_COMMIT_BRANCH == "bench/full-e2e-ci"
+  cache:
+    - *npm-cache
+    - *astro-assets-cache
+
 # The production host downloads the artifact exposed by this job after a merge
 # to the default branch. Re-publish the archive built above without modifying
 # it so production receives the exact bytes exercised by Playwright.
