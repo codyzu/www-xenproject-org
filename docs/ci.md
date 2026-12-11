@@ -105,6 +105,48 @@ That is why:
 When adding WebKit tests, stay at phone widths and prefer light pages unless
 the test is specifically about a heavy page.
 
+## Visual baselines
+
+Screenshot tests keep one baseline per platform: `*-darwin.png` for local runs
+on macOS and `*-linux.png` for CI and cloud agent sessions. Playwright picks
+the file by platform, so the two never overwrite each other.
+
+Linux baselines must render the same in CI, in a cloud session, and on a
+developer's machine. Three things make that true:
+
+- **One renderer.** Linux baselines come from the Playwright Docker image that
+  CI uses (`mcr.microsoft.com/playwright:v<version>-noble`, the version taken
+  from the pinned `@playwright/test`). Installed system fonts and font
+  rendering settings vary between Linux machines; the image does not.
+- **Self-hosted fonts.** Inter and JetBrains Mono ship with the site (see the
+  [design system](design-system.md)). A Google Fonts outage or an upstream
+  font update can no longer change a screenshot.
+- **No external hosts.** Screenshot specs import `test` from
+  `tests/astro/helpers/external-requests.ts`, and `createProfilePage`
+  applies the same isolation. Requests to other origins get a blank image
+  (for images) or a network error (for everything else), so third-party
+  images and embeds render identically whether or not the machine can reach
+  them. Use that `test` in any new spec that takes screenshots.
+
+To check or regenerate the Linux baselines, from any machine with Docker:
+
+```sh
+npm run test:e2e:linux          # check
+npm run test:e2e:linux:update   # rewrite changed Linux baselines
+```
+
+Both build the fixture artifact inside the container, validate it, and run
+every browser test except copy parity and search. Extra arguments go to
+Playwright, for example `npm run test:e2e:linux:update -- tests/astro/matrix.spec.ts`.
+Dependencies are installed in a Docker volume, so a macOS `node_modules` is
+never used. Review the changed PNGs before committing them.
+
+Darwin baselines are still updated on a Mac with
+`npm run test:e2e:snapshots:update`.
+
+When bumping `@playwright/test`, update the `.playwright` job image in
+`.gitlab-ci.yml` to the same version and regenerate both baseline sets.
+
 ## Measure before tuning
 
 Compare per-job and per-step timings in the GitLab job logs (each script

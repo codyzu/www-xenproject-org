@@ -1,14 +1,18 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 import type {Page} from '@playwright/test';
 
 const ensureSnapshotFonts = async (page: Page) => {
-  const fonts = ['400 16px Inter', '400 16px "JetBrains Mono"'];
+  // Astro's <Font> component gives each self-hosted family a hashed name, so
+  // read the primary family from the design tokens instead of naming it.
+  const tokens = ['--xp-font-sans', '--xp-font-mono'];
 
   for (let attempt = 0; attempt < 2; attempt++) {
-    const loaded = await page.evaluate(async fontDescriptors => {
-      const fontFaces = await Promise.all(fontDescriptors.map(async descriptor => document.fonts.load(descriptor)));
-      return fontFaces.every(faces => faces.length > 0);
-    }, fonts);
+    const loaded = await page.evaluate(async fontTokens => {
+      const styles = getComputedStyle(document.documentElement);
+      const families = fontTokens.map(token => styles.getPropertyValue(token).split(',')[0].trim());
+      const fontFaces = await Promise.all(families.map(async family => document.fonts.load(`400 16px ${family}`)));
+      return families.every(Boolean) && fontFaces.every(faces => faces.length > 0);
+    }, tokens);
     if (loaded) return;
     await page.reload({waitUntil: 'load'});
   }

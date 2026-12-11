@@ -2,6 +2,7 @@ import process from 'node:process';
 import AxeBuilder from '@axe-core/playwright';
 import {expect, type Browser, type BrowserContext, type BrowserContextOptions, type Locator, type Page} from '@playwright/test';
 import {memberOrganizations} from '../../../src/data/member-logos';
+import {isolateFromExternalHosts} from './external-requests';
 
 type ActionContract = {
   href: string;
@@ -236,6 +237,7 @@ export const monitorPageRuntime = (page: Page, baseUrl: string): RuntimeMonitor 
 
 export async function createProfilePage(browser: Browser, baseUrl: string, options: BrowserContextOptions) {
   const context = await browser.newContext({...options, baseURL: baseUrl});
+  await isolateFromExternalHosts(context, baseUrl);
   const page = await context.newPage();
   const runtime = monitorPageRuntime(page, baseUrl);
   return {context, page, runtime};

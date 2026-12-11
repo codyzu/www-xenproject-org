@@ -25,8 +25,9 @@
   --xp-color-warning: #b7791f;
   --xp-color-danger: #c2410c;
 
-  --xp-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --xp-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  /* BaseLayout's <Font> components define these from astro.config.mjs. */
+  --xp-font-sans: var(--font-inter);
+  --xp-font-mono: var(--font-jetbrains-mono);
   --xp-text-base: 1rem;
   --xp-type-display-xl: 4.5rem;
   --xp-type-display-l: 3.75rem;
