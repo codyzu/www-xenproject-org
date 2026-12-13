@@ -70,8 +70,11 @@ Screenshot baselines exist only for Linux (`*-linux.png`) and are generated
 in CI's Playwright Docker image, not on the host: after `npm run build:test`,
 check them with `npm run test:e2e:snapshots` and regenerate them with
 `npm run test:e2e:snapshots:update` (see `docs/ci.md#visual-baselines`). On
-macOS, `npm run test:e2e` skips screenshot comparisons. New screenshot specs
-import `test` from `tests/astro/helpers/external-requests.ts`.
+macOS, `npm run test:e2e` skips screenshot comparisons. CI's
+`playwright:fixture` job compares every screenshot and blocks deploys on a
+mismatch, so commit regenerated baselines with any intentional visual change.
+New screenshot specs import `test` from
+`tests/astro/helpers/external-requests.ts`.
 
 Known acceptable noise:
 

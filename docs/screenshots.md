@@ -2,6 +2,8 @@
 
 `npm run screenshots` captures the core redesigned page family at deterministic desktop, tablet, and mobile viewports.
 
+These captures are for reviewing design changes by eye and are not committed. The screenshot baselines that CI compares are a separate set; see [Visual baselines](ci.md#visual-baselines).
+
 ## Default pages
 
 - Homepage
