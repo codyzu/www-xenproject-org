@@ -46,10 +46,13 @@ failure fails the build; there is no stale production fallback. Astro renders
 the site and `/data/downloads.json`, then the build creates the Pagefind index.
 GitLab packages `dist/` once as a `site.tar.gz` archive with a top-level
 `public/` directory. The beta deployment consumer uses that archive, the
-browser test job extracts and previews it locally, and the default-branch
-`publish` job promotes the unchanged archive to the production deployment
-consumer. This keeps production byte-for-byte identical to the artifact tested
-by Playwright. Both hosts therefore expose production-origin canonical,
+artifact browser test jobs extract and preview it locally, and the
+default-branch `publish` job promotes the unchanged archive to the production
+deployment consumer. This keeps production byte-for-byte identical to the
+artifact tested by Playwright. The remaining browser tests, including every
+screenshot comparison, run against a separate deterministic fixture build
+(`npm run build:test`), because live download and Ghost data would change the
+rendered pages. Both hosts therefore expose production-origin canonical,
 redirect, social, sitemap, and RSS URLs. CI uses live download data and live
 Ghost search content when protected credentials are available; fork merge
 requests use the synthetic Ghost fixture.

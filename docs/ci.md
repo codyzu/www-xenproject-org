@@ -17,10 +17,22 @@ Merge request and `main` pipelines run on GitLab SaaS runners
 | `test` | branch pushes without a merge request | Builds and validates the site without packaging it. |
 | `playwright:high-value` | `main` and merge requests | Responsive, navigation, and homepage browser tests against the `deploy` artifact. |
 | `playwright:search` | `main` and merge requests | Re-indexes the artifact with synthetic Ghost records and runs the search tests. |
+| `playwright:fixture 1/2`, `2/2` | `main` and merge requests | Builds the fixture site (`build:test`) and runs every other browser test, including all screenshots and copy parity, split over two runners. |
 | `publish` | `main` | Re-exposes the tested `site.tar.gz` unchanged for production. |
 
-Both Playwright jobs start as soon as `deploy` finishes and run in parallel.
-`publish` waits for `deploy`, `check`, and both Playwright jobs.
+The two artifact Playwright jobs start as soon as `deploy` finishes and run
+in parallel. `playwright:fixture` needs no upstream job and starts at once.
+`publish` waits for `deploy`, `check`, and every Playwright job.
+
+`playwright:fixture` tests its own fixture build rather than the `deploy`
+artifact because download data and Ghost posts are rendered into the HTML at
+build time, and the screenshot baselines are generated from the fixture
+build. Each shard takes about 3.3 minutes, so both finish before
+`playwright:high-value` (about 4 minutes after the pipeline starts) and add no
+wall time. Benchmarked over three pipelines each: median 239 seconds without
+the job, 240 seconds with it, at the cost of about 6.5 extra runner-minutes
+per pipeline. If the suite grows until a shard finishes last, raise
+`parallel:` rather than moving tests back out of CI.
 
 ## Deployment hook constraints
 
@@ -29,7 +41,7 @@ The hosting servers deploy from a GitLab pipeline webhook, not from a CI job
 copy of the script):
 
 - The hook acts only when the **whole pipeline** succeeds. Any failing job,
-  including `check` and either Playwright job, blocks both beta and production.
+  including `check` and any Playwright job, blocks both beta and production.
 - Merge request pipelines and `main` deploy beta from the `site.tar.gz`
   artifact of the job named `deploy`. `main` also deploys production from the
   job named `publish`.
@@ -146,6 +158,8 @@ site is static files, so it can come from any machine. They run every
 browser test except copy parity and search. Extra arguments go to
 Playwright, for example
 `npm run test:e2e:snapshots:update -- tests/astro/matrix.spec.ts`.
+When `playwright:fixture` fails on a screenshot, its job artifacts hold the
+expected, actual, and diff images under `tests/astro-results/`.
 Test dependencies (Playwright, axe, `astro preview`) contain native binaries,
 so they are installed inside the container, in a Docker volume; a macOS
 `node_modules` is never used. Review the changed PNGs before committing them.
@@ -155,8 +169,9 @@ Desktop, or start Colima with `colima start --vm-type vz --vz-rosetta`.
 `PLAYWRIGHT_DOCKER_PLATFORM=linux/arm64` runs the native image instead, which
 is faster but may not match CI pixel for pixel.
 
-When bumping `@playwright/test`, update the `.playwright` job image in
-`.gitlab-ci.yml` to the same version and regenerate the baselines.
+When bumping `@playwright/test`, update the `.playwright` and
+`playwright:fixture` job images in `.gitlab-ci.yml` to the same version and
+regenerate the baselines.
 
 ## Measure before tuning
 

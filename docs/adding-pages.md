@@ -140,7 +140,10 @@ npm run check:dist
 
 For a redesigned or interaction-heavy page, also run
 `npm run test:e2e` and capture it with
-`npm run screenshots -- /your/route/`.
+`npm run screenshots -- /your/route/`. If the change alters a page covered by
+a screenshot test, or adds one, regenerate the Linux baselines with
+`npm run test:e2e:snapshots:update` (see
+[Visual baselines](ci.md#visual-baselines)); CI fails on any mismatch.
 
 Before review, confirm that the page has one visible `h1`, useful title and
 description metadata, descriptive links and image alternatives, keyboard-safe

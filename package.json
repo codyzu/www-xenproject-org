@@ -24,6 +24,7 @@
     "test:e2e:run": "PLAYWRIGHT_SKIP_SEARCH=1 PLAYWRIGHT_START_SERVER=1 playwright test --config playwright.astro.config.ts && SEARCH_FIXTURE_TEST=1 PLAYWRIGHT_START_SERVER=1 playwright test tests/astro/search.spec.ts --config playwright.astro.config.ts --workers=1",
     "test:e2e:high-value": "PLAYWRIGHT_START_SERVER=1 playwright test tests/astro/high-value-responsive.spec.ts tests/astro/high-value-navigation.spec.ts tests/astro/high-value-webkit-mobile.spec.ts tests/astro/homepage-latest.spec.ts --config playwright.astro.config.ts",
     "test:e2e:search": "GHOST_SEARCH_CACHE_PATH=.cache/ghost-search/test-posts.json npm run search:fixture && GHOST_SEARCH_CACHE_PATH=.cache/ghost-search/test-posts.json SEARCH_RANKING_FIXTURE=1 npm run search:index && SEARCH_FIXTURE_TEST=1 PLAYWRIGHT_START_SERVER=1 playwright test tests/astro/search.spec.ts --config playwright.astro.config.ts --workers=1",
+    "test:e2e:fixture": "PLAYWRIGHT_SKIP_SEARCH=1 PLAYWRIGHT_START_SERVER=1 playwright test --config playwright.astro.config.ts --grep-invert \"high-value-(responsive|navigation|webkit-mobile)\\.spec|homepage-latest\\.spec\"",
     "test:e2e:copy": "PLAYWRIGHT_START_SERVER=1 playwright test tests/astro/copy-parity.spec.ts tests/astro/copy-parity-guardrails.spec.ts --config playwright.astro.config.ts",
     "test:e2e:copy:update": "PLAYWRIGHT_START_SERVER=1 playwright test tests/astro/copy-parity.spec.ts --config playwright.astro.config.ts --update-snapshots=all --update-source-method=overwrite",
     "test:e2e:snapshots": "node scripts/astro/docker-e2e.ts test",
