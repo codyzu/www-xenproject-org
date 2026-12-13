@@ -198,6 +198,70 @@ const assertCanonical = (filePath, $) => {
   }
 };
 
+const assertStructuredData = (filePath, $) => {
+  if (path.basename(filePath) === 'headerfooter.html' || $('meta[http-equiv="refresh" i]').length > 0) {
+    return;
+  }
+
+  const scripts = $('script[type="application/ld+json"]').toArray();
+  const robots = $('meta[name="robots"]').attr('content') ?? '';
+
+  if (/noindex/i.test(robots)) {
+    if (scripts.length > 0) {
+      addError(filePath, 'noindex pages must not render JSON-LD structured data');
+    }
+
+    return;
+  }
+
+  if (scripts.length !== 1) {
+    addError(filePath, `expected exactly one JSON-LD script, found ${scripts.length}`);
+    return;
+  }
+
+  let data;
+  try {
+    data = JSON.parse($(scripts[0]).text());
+  } catch {
+    addError(filePath, 'JSON-LD structured data is not valid JSON');
+    return;
+  }
+
+  const graph = Array.isArray(data?.['@graph']) ? data['@graph'] : [];
+  const nodeOfType = type => graph.find(node => node['@type'] === type);
+  const canonical = $('link[rel="canonical"]').attr('href');
+
+  if (data?.['@context'] !== 'https://schema.org') {
+    addError(filePath, 'JSON-LD must use the https://schema.org context');
+  }
+
+  for (const type of ['Organization', 'WebSite', 'WebPage']) {
+    if (!nodeOfType(type)) {
+      addError(filePath, `JSON-LD is missing the ${type} node`);
+    }
+  }
+
+  if (nodeOfType('WebPage') && nodeOfType('WebPage').url !== canonical) {
+    addError(filePath, 'JSON-LD WebPage url must match the canonical URL');
+  }
+
+  for (const node of graph) {
+    for (const key of ['@id', 'url']) {
+      if (typeof node[key] === 'string' && new URL(node[key]).origin !== expectedSite.origin) {
+        addError(filePath, `JSON-LD ${node['@type']} ${key} must use configured site origin "${expectedSite.origin}"`);
+      }
+    }
+  }
+
+  const breadcrumb = nodeOfType('BreadcrumbList');
+  for (const crumb of breadcrumb?.itemListElement ?? []) {
+    const crumbUrl = new URL(crumb.item);
+    if (crumbUrl.origin === expectedSite.origin && !localPathCandidates(crumbUrl.pathname).some(candidate => fs.existsSync(candidate))) {
+      addError(filePath, `JSON-LD breadcrumb points to a missing page: "${crumb.item}"`);
+    }
+  }
+};
+
 const assertRedirect = (filePath, $) => {
   const refresh = $('meta[http-equiv="refresh" i]').attr('content');
   const script = $('script')
@@ -416,6 +480,43 @@ if (standalone) {
     }
   }
 
+  const robotsPath = path.join(artifactDirectory, 'robots.txt');
+  if (!fs.existsSync(robotsPath)) {
+    errors.push('robots.txt: missing robots output');
+  } else {
+    const robotsTxt = fs.readFileSync(robotsPath, 'utf8');
+    if (!/^User-agent: \*$/m.test(robotsTxt) || /^Disallow: \/$/m.test(robotsTxt)) {
+      errors.push('robots.txt: must allow all crawlers');
+    }
+
+    if (!robotsTxt.includes(`Sitemap: ${new URL('/sitemap-index.xml', expectedSite).toString()}`)) {
+      errors.push(`robots.txt: must point to the sitemap index on "${expectedSite.origin}"`);
+    }
+  }
+
+  const llmsPath = path.join(artifactDirectory, 'llms.txt');
+  if (!fs.existsSync(llmsPath)) {
+    errors.push('llms.txt: missing llms.txt output');
+  } else {
+    const llmsTxt = fs.readFileSync(llmsPath, 'utf8');
+    if (!llmsTxt.startsWith('# Xen Project\n') || !/^> \S/m.test(llmsTxt)) {
+      errors.push('llms.txt: must start with the site title and a summary blockquote');
+    }
+
+    for (const [, href] of llmsTxt.matchAll(/\]\((\S+?)\)/g)) {
+      const url = new URL(href);
+      if (url.origin !== expectedSite.origin || delegatedInternalPaths.some(pattern => pattern.test(url.pathname))) {
+        continue;
+      }
+
+      const target = localPathCandidates(url.pathname).find(candidate => fs.existsSync(candidate) && fs.statSync(candidate).isFile());
+      if (!target) {
+        errors.push(`llms.txt: link points to a missing page: "${href}"`);
+      } else if (target.endsWith('.html') && /<meta http-equiv="refresh"/i.test(fs.readFileSync(target, 'utf8'))) {
+        errors.push(`llms.txt: link points to a redirect instead of its target: "${href}"`);
+      }
+    }
+  }
 }
 
 assertSitemap();
@@ -447,6 +548,7 @@ for (const filePath of htmlFiles) {
   }
 
   assertCanonical(filePath, $);
+  assertStructuredData(filePath, $);
   assertRedirect(filePath, $);
 }
 

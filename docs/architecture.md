@@ -57,6 +57,23 @@ requests use the synthetic Ghost fixture.
 See [CI pipeline and test performance](ci.md) for the job layout, the
 deployment hook's constraints on job names, and the build and test tuning.
 
+## Search and AI discoverability
+
+Every indexable page renders one schema.org JSON-LD graph from
+`src/data/structured-data.ts`. `BaseLayout` and `LegacyLayout` add the
+`Organization`, `WebSite`, and `WebPage` nodes and a `BreadcrumbList` built from
+the shared navigation labels. The trail only includes real pages, so sections
+such as `/projects/` that are redirects are left out. A page can pass extra
+nodes through the layout's `structuredData` prop: the hypervisor page adds a
+`SoftwareApplication` with the latest release from the downloads collection.
+Pages marked `noindex` render no JSON-LD.
+
+Two endpoints sit beside the sitemap and RSS feed. `src/pages/robots.txt.ts`
+allows all crawlers, AI crawlers included, and points to the sitemap index.
+`src/pages/llms.txt.ts` writes an [llms.txt](https://llmstxt.org/) summary
+from `data/navigation-v2.yaml`, so it follows menu changes without edits. Both
+use `SITE_URL`, like the other absolute metadata.
+
 ## Ghost header and footer
 
 The Ghost blog consumes `/headerfooter.html` as a stable integration boundary.
@@ -77,7 +94,7 @@ public pages can move together.
 
 Run the checks documented in the root README. `npm run check:artifact` validates
 the existing `dist/` and enforces routes, RSS, `headerfooter.html`, redirects,
-assets, canonical URLs, and the 404 contract. `npm run check:boundaries` checks
+assets, canonical URLs, JSON-LD, `robots.txt`, `llms.txt`, and the 404 contract. `npm run check:boundaries` checks
 source-level design-system isolation; `npm run check:dist` runs both without
 rebuilding. Use `npm run test:e2e` to build and test one deterministic browser
 artifact end to end.

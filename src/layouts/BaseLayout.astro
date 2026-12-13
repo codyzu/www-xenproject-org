@@ -1,5 +1,6 @@
 ---
 import {siteMetadata} from '../data/site';
+import {pageStructuredData, serializeStructuredData, type StructuredDataNode} from '../data/structured-data';
 import PageFeedback from '../components/blocks/PageFeedback.astro';
 import SiteFooter from '../components/blocks/SiteFooter.astro';
 import SiteHeader from '../components/blocks/SiteHeader.astro';
@@ -21,6 +22,7 @@ type Props = {
   bodyClass?: string;
   publicShell?: boolean;
   showFeedback?: boolean;
+  structuredData?: StructuredDataNode[];
 };
 
 const {
@@ -32,6 +34,7 @@ const {
   socialImage,
   image,
   robots = 'index, follow',
+  structuredData = [],
   bodyClass = '',
   publicShell = false,
   showFeedback,
@@ -56,6 +59,17 @@ const searchFilterSpec = [
   ...(promotedIntents.length > 0 ? ['promotedIntent[data-search-promoted-intent]'] : []),
 ].join(', ');
 const shouldIndex = !robots.toLowerCase().includes('noindex') && currentPath !== '/search/';
+const jsonLd = shouldIndex
+  ? serializeStructuredData(pageStructuredData({
+    site: siteUrl,
+    path: currentPath,
+    canonicalUrl: resolvedCanonicalUrl,
+    title,
+    description: resolvedDescription,
+    image: resolvedSocialImage,
+    extraNodes: structuredData,
+  }))
+  : undefined;
 const shouldShowFeedback = publicShell && showFeedback !== false;
 ---
 
@@ -90,6 +104,7 @@ const shouldShowFeedback = publicShell && showFeedback !== false;
     <meta name="twitter:image" content={resolvedSocialImage} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={resolvedCanonicalUrl} data-pagefind-meta="canonical[href]" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body class:list={['xp-site', bodyClass]}>
     {publicShell ? (

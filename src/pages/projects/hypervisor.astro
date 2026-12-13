@@ -16,6 +16,7 @@ import Text from '../../components/primitives/Text.astro';
 import {latestDownloadsFor, sortDownloadGroups, type DownloadGroup} from '../../data/downloads';
 import {hypervisorPlatformLayersDiagram} from '../../data/hypervisor-platform-layers';
 import {memberLogos} from '../../data/member-logos';
+import {organizationId, type StructuredDataNode} from '../../data/structured-data';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'Xen Hypervisor';
@@ -37,6 +38,28 @@ const supportFile = 'https://xenbits.xenproject.org/docs/unstable/SUPPORT.html';
 const downloads = latestDownloadsFor(sortDownloadGroups((await getCollection('downloads')).map(entry => entry.data as DownloadGroup)));
 const latestSeries = downloads.find(group => group.key === 'xen')?.versions[0];
 const latestXen = latestSeries && 'subversions' in latestSeries ? latestSeries.subversions[0]?.name : latestSeries?.name;
+
+const siteUrl = Astro.site ?? new URL('https://beta.xenproject.org');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const structuredData: StructuredDataNode[] = [{
+  '@type': 'SoftwareApplication',
+  '@id': `${pageUrl}#software`,
+  name: 'Xen',
+  alternateName: ['Xen hypervisor', 'Xen Project hypervisor'],
+  description,
+  url: pageUrl,
+  applicationCategory: 'Virtualization',
+  applicationSubCategory: 'Type-1 hypervisor',
+  operatingSystem: 'Bare metal (x86, Arm)',
+  license: 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html',
+  isAccessibleForFree: true,
+  ...(latestXen ? {softwareVersion: latestXen} : {}),
+  downloadUrl: new URL('/resources/downloads/', siteUrl).toString(),
+  softwareHelp: 'https://wiki.xenproject.org/',
+  author: {'@id': organizationId(siteUrl)},
+  publisher: {'@id': organizationId(siteUrl)},
+  sameAs: ['https://en.wikipedia.org/wiki/Xen'],
+}];
 
 const facts = [
   {
@@ -186,7 +209,7 @@ const related = [
   {label: 'Research using Xen', href: '/research/'},
 ];
 ---
-<BaseLayout {title} {description} {keywords} publicShell>
+<BaseLayout {title} {description} {keywords} {structuredData} publicShell>
   <Hero
     id="hero"
     eyebrow="Projects / Hypervisor"

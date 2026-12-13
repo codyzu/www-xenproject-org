@@ -3,6 +3,7 @@ import Footer from '../components/legacy/Footer.astro';
 import Header from '../components/legacy/Header.astro';
 import SearchDialog from '../components/search/SearchDialog.astro';
 import {siteMetadata} from '../data/site';
+import {pageStructuredData, serializeStructuredData, type StructuredDataNode} from '../data/structured-data';
 import {normalizeSearchTitle, promotedIntentsForUrl, searchAliasesForPage, sectionForPath} from '../data/search';
 import 'uno.css';
 import '../styles/legacy.scss';
@@ -21,6 +22,7 @@ type Props = {
   bodyClass?: string;
   flushMain?: boolean;
   overlayHeader?: boolean;
+  structuredData?: StructuredDataNode[];
 };
 
 const {
@@ -33,6 +35,7 @@ const {
   image,
   hasAside = false,
   robots = 'index, follow',
+  structuredData = [],
   bodyClass = '',
   flushMain = false,
   overlayHeader = false,
@@ -55,6 +58,17 @@ const searchFilterSpec = [
   ...(promotedIntents.length > 0 ? ['promotedIntent[data-search-promoted-intent]'] : []),
 ].join(', ');
 const shouldIndex = !robots.toLowerCase().includes('noindex') && currentPath !== '/search/';
+const jsonLd = shouldIndex
+  ? serializeStructuredData(pageStructuredData({
+    site: siteUrl,
+    path: currentPath,
+    canonicalUrl: resolvedCanonicalUrl,
+    title,
+    description: resolvedDescription,
+    image: resolvedSocialImage,
+    extraNodes: structuredData,
+  }))
+  : undefined;
 ---
 
 <!doctype html>
@@ -82,6 +96,7 @@ const shouldIndex = !robots.toLowerCase().includes('noindex') && currentPath !==
     <meta name="twitter:image" content={resolvedSocialImage} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={resolvedCanonicalUrl} data-pagefind-meta="canonical[href]" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <link rel="stylesheet" href="/font-awesomepro/fontawesome.css" />
     <link rel="stylesheet" href="/font-awesomepro/regular.css" />
     <link rel="stylesheet" href="/font-awesomepro/solid.css" />
