@@ -37,6 +37,9 @@ below reuse the existing `dist/` and never rebuild it:
   in parallel; search runs afterward with one worker for deterministic Pagefind
   interaction timing.
 - `test:e2e:high-value`: focused responsive/navigation coverage used in CI.
+- `test:e2e:fixture`: every browser test except search and the high-value
+  specs, against the fixture build. CI's `playwright:fixture` job runs it in two
+  shards (`-- --shard=1/2`).
 - `test:e2e:search`: replaces only the existing Pagefind index with test data,
   then runs search coverage.
 - `test:e2e:copy`: copy-parity suite.

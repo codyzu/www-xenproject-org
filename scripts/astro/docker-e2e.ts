@@ -39,7 +39,7 @@ if (!/^\d+\.\d+\.\d+$/.test(playwrightVersion)) {
   );
 }
 
-// Keep in step with the `.playwright` job image in .gitlab-ci.yml.
+// Keep in step with the Playwright job images in .gitlab-ci.yml.
 const image = `mcr.microsoft.com/playwright:v${playwrightVersion}-noble`;
 const root = process.cwd();
 const quote = (value: string) => `'${value.replaceAll("'", String.raw`'\''`)}'`;
