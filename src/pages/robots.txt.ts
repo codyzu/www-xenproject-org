@@ -9,13 +9,46 @@ import type {APIRoute} from 'astro';
 const ghostPath = '/blog/';
 const ghostDisallowedPaths = ['ghost/', 'p/', 'email/', 'r/', 'webmentions/receive/'];
 
-// Search engines and AI crawlers are welcome on every public page. Pages that
-// must stay out of results carry a robots noindex meta tag instead, which only
-// works when crawlers are allowed to fetch them.
+// Search, AI search and AI training crawlers are all welcome: being in search
+// results and in future training data are both goals of the project (issue #5).
+// The `*` group already covers every crawler; naming the main ones records the
+// decision explicitly. They share one group so every bot gets the same rules,
+// because a bot that matches a named group ignores the `*` group.
+//
+// Tokens were checked against each provider's documentation on 14 December
+// 2026. Control tokens (Google-Extended, Applebot-Extended) are not crawlers:
+// they say whether content fetched by the main crawler may be used for AI.
+// Type tokens by hand: some provider pages use non-breaking hyphens.
+const namedCrawlers = [
+  // OpenAI: https://developers.openai.com/api/docs/bots
+  'OAI-SearchBot', // ChatGPT search
+  'GPTBot', // Training
+  'ChatGPT-User', // Fetches a user asked for
+  // Anthropic: https://support.claude.com/en/articles/8896518
+  'Claude-SearchBot', // Search
+  'ClaudeBot', // Training
+  'Claude-User', // Fetches a user asked for
+  // Google: https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+  'Googlebot', // Search; also covers Googlebot-Image, -Video and -News
+  'Google-Extended', // Control token: Gemini training and grounding
+  // Microsoft: https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0
+  'Bingbot', // Bing search, which also feeds Copilot and ChatGPT search
+  // Apple: https://support.apple.com/en-us/119829
+  'Applebot', // Search
+  'Applebot-Extended', // Control token: training
+  // Perplexity: https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+  'PerplexityBot', // Search
+  'Perplexity-User', // Fetches a user asked for
+  // Common Crawl, a source for many training sets: https://commoncrawl.org/ccbot
+  'CCBot',
+];
+
+// Pages that must stay out of results carry a robots noindex meta tag instead,
+// which only works when crawlers are allowed to fetch them.
 export const GET: APIRoute = ({site}) => {
   const siteUrl = site ?? new URL('https://beta.xenproject.org');
   const body = [
-    'User-agent: *',
+    ...['*', ...namedCrawlers].map((crawler) => `User-agent: ${crawler}`),
     'Allow: /',
     ...ghostDisallowedPaths.map((path) => `Disallow: ${ghostPath}${path}`),
     '',

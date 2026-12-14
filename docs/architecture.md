@@ -76,6 +76,10 @@ Pages marked `noindex` render no JSON-LD.
 
 Two endpoints sit beside the sitemap and RSS feed. `src/pages/robots.txt.ts`
 allows all crawlers, AI crawlers included, and points to the sitemap index.
+It names the main search, AI search and AI training crawlers in the same group
+as `*`, so the decision to allow training (issue #5) is explicit and every bot
+gets the same rules. The source lists each provider's documentation; check it
+again before adding or renaming a token.
 It also lists the Ghost blog's sitemap index, `/blog/sitemap.xml`, and repeats
 Ghost's crawl rules with the `/blog` prefix. Crawlers only read `robots.txt` at
 the site root, so Ghost's own `/blog/robots.txt` has no effect.

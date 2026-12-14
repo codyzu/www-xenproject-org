@@ -489,6 +489,17 @@ if (standalone) {
       errors.push('robots.txt: must allow all crawlers');
     }
 
+    // A look-alike character, such as a non-breaking hyphen pasted from a
+    // provider's page, would silently stop a token from matching.
+    if (/[^\x20-\x7E\n]/.test(robotsTxt)) {
+      errors.push('robots.txt: must contain only printable ASCII');
+    }
+
+    // Named crawlers share the `*` group, so no named group can lose the rules.
+    if (/^(?!User-agent:).+\n+User-agent:/m.test(robotsTxt)) {
+      errors.push('robots.txt: all User-agent lines must form one group');
+    }
+
     for (const sitemapPath of ['/sitemap-index.xml', '/blog/sitemap.xml']) {
       if (!robotsTxt.includes(`Sitemap: ${new URL(sitemapPath, expectedSite).toString()}`)) {
         errors.push(`robots.txt: must point to ${sitemapPath} on "${expectedSite.origin}"`);
