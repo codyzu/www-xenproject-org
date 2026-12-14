@@ -65,7 +65,11 @@ Every indexable page renders one schema.org JSON-LD graph from
 the shared navigation labels. The trail only includes real pages, so sections
 such as `/projects/` that are redirects are left out. A page can pass extra
 nodes through the layout's `structuredData` prop: the hypervisor page adds a
-`SoftwareApplication` with the latest release from the downloads collection.
+`SoftwareApplication` with the latest release from the downloads collection,
+linked to the Xen item on Wikidata
+([Q863957](https://www.wikidata.org/wiki/Q863957)). Wikidata has no separate
+item for the Xen Project as an organization, so the `Organization` node does
+not link to one.
 Pages marked `noindex` render no JSON-LD.
 
 Two endpoints sit beside the sitemap and RSS feed. `src/pages/robots.txt.ts`
