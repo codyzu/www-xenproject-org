@@ -55,7 +55,7 @@ const structuredData: StructuredDataNode[] = [{
   isAccessibleForFree: true,
   ...(latestXen ? {softwareVersion: latestXen} : {}),
   downloadUrl: new URL('/resources/downloads/', siteUrl).toString(),
-  softwareHelp: 'https://wiki.xenproject.org/',
+  softwareHelp: {'@type': 'WebSite', name: 'Xen Project Wiki', url: 'https://wiki.xenproject.org/'},
   author: {'@id': organizationId(siteUrl)},
   publisher: {'@id': organizationId(siteUrl)},
   sameAs: ['https://www.wikidata.org/wiki/Q863957', 'https://en.wikipedia.org/wiki/Xen'],
