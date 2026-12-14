@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 
 test.describe('Astro spike Xen Project branding page', () => {
   test('renders the MDX branding page', async ({page}) => {

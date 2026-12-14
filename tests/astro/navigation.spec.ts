@@ -32,7 +32,7 @@ const menuSections = [
     name: 'Resources',
     href: '/resources/',
     children: [
-      ['Cloud & Infrastructure', '/resources/use-cases/'],
+      ['Use cases', '/resources/use-cases/'],
       ['Xen Summit 2026', '/resources/summit-2026/'],
       ['Academic Research', '/research/'],
       ['Downloads', '/resources/downloads/'],

@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 
 const siteUrl = new URL(process.env.SITE_URL ?? 'https://beta.xenproject.org');
 

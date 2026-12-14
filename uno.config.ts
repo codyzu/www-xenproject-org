@@ -1,15 +1,7 @@
 // Uno.config.js
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
-import {
-  defineConfig,
-  presetWind3,
-  presetIcons,
-  presetTypography,
-  presetWebFonts,
-  transformerVariantGroup,
-  type Rule,
-} from 'unocss';
+import {defineConfig, presetWind3, presetIcons, presetTypography, transformerVariantGroup, type Rule} from 'unocss';
 import {clsx} from 'clsx';
 
 const require = createRequire(import.meta.url);
@@ -63,22 +55,6 @@ export default defineConfig({
         },
       },
     }),
-    // Redesign font utilities. BaseLayout loads the Google Fonts stylesheet
-    // for new pages; this preset maps `uno-font-sans` and `uno-font-mono`.
-    presetWebFonts({
-      provider: 'google',
-      inlineImports: false,
-      fonts: {
-        sans: {
-          name: 'Inter',
-          weights: [400, 500, 600, 700, 800],
-        },
-        mono: {
-          name: 'JetBrains Mono',
-          weights: [400, 500, 600],
-        },
-      },
-    }),
     presetIcons({
       collections: iconCollections,
       extraProperties: {
@@ -119,6 +95,12 @@ export default defineConfig({
     },
   },
   theme: {
+    // Redesign font utilities (`uno-font-sans`, `uno-font-mono`), defined by
+    // the design tokens. BaseLayout loads the font files.
+    fontFamily: {
+      sans: 'var(--xp-font-sans)',
+      mono: 'var(--xp-font-mono)',
+    },
     maxWidth: {
       // Redesign container accessors. Values live in CSS variables so
       // `tokens.css` remains the source of truth.

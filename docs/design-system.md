@@ -86,8 +86,12 @@ pairings rather than inventing opacity-based colors; the token combinations
 are contrast-tested.
 
 Use `Heading.astro` and `Text.astro` for foundation typography. They own scale,
-tone, and safe wrapping. `BaseLayout` loads Inter and JetBrains Mono; preserve
-the utility-facing API if font delivery changes.
+tone, and safe wrapping. `foundation/fonts.css` imports Inter and JetBrains
+Mono from their Fontsource packages (`@fontsource-variable/*`, weight axis
+only), so the files ship with the site and no page loads Google Fonts.
+Reference them through `--xp-font-sans` and `--xp-font-mono` (or
+`uno-font-sans` / `uno-font-mono`). Both fonts are SIL OFL 1.1; their licenses
+are served from `public/fonts/licenses/`.
 
 Design desktop, laptop, tablet, and mobile together. Intermediate widths are
 especially important for diagrams and split layouts. Prefer stable grids,

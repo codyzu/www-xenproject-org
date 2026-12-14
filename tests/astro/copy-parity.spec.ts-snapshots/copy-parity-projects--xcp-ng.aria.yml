@@ -62,6 +62,14 @@
   - paragraph: History
   - heading "Community-driven since 2018." [level=2]
   - paragraph: XCP-ng started in 2018 as a community-driven fork of the open-source XenServer code base. It carries on the idea behind the original Xen Cloud Platform, a complete and freely available virtualization platform built on Xen and XAPI.
+  - paragraph:
+    - text: "Neither XCP-ng nor XenServer is the same thing as Xen. The Xen Project hypervisor is the open source hypervisor underneath both:"
+    - link "XenServer":
+      - /url: https://docs.xenserver.com/us/en/xenserver/8/technical-overview.html
+    - text: ", formerly Citrix Hypervisor, is a commercial server virtualization platform based on it, and"
+    - link "XCP-ng":
+      - /url: https://docs.xcp-ng.org/
+    - text: is an open source platform built around it. Each adds the XAPI toolstack and its own management tools on top.
   - paragraph: Today XCP-ng is developed by a team of engineers at Vates together with community contributors, and is one of the platforms organizations evaluate as an alternative to VMware vSphere.
   - paragraph: Get started
   - heading "From first install to production." [level=2]
@@ -112,7 +120,7 @@
           - /url: /projects/xapi
       - listitem:
         - link "Cloud and infrastructure":
-          - /url: /resources/use-cases
+          - /url: /resources/use-cases#cloud-and-infrastructure
       - listitem:
         - link "Downloads":
           - /url: /resources/downloads

@@ -44,7 +44,7 @@ exceptions:
     route: /resources/use-cases/
     kind: redesigned-page
     scope: full solution-page narrative and section structure
-    reason: The route intentionally replaces the legacy generic use-cases page with the Cloud & Infrastructure solution page while preserving the public URL.
+    reason: The route intentionally replaces the legacy generic use-cases page while preserving the public URL. It opens with a sourced use-cases section (who uses Xen, and for what) and keeps the Cloud & Infrastructure solution page as the #cloud-and-infrastructure section. The legacy copy's unsourced claims are intentionally not restored.
   - id: projects-astro-index
     route: /projects/all-projects/
     kind: redesigned-index

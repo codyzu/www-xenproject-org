@@ -4,6 +4,13 @@ import {expect, test} from '@playwright/test';
 import {copyParitySnapshotName, prepareCopyParitySnapshot} from './helpers/copy-parity';
 
 test.describe('copy-parity guardrails', () => {
+  // These tests prove that a mismatch fails. With --update-snapshots Playwright
+  // records the mismatch as a new baseline instead, so they cannot pass there.
+  test.beforeEach(() => {
+    const {updateSnapshots} = test.info().config;
+    test.skip(updateSnapshots === 'all' || updateSnapshots === 'changed', 'Snapshot updates turn the asserted failures into rewrites.');
+  });
+
   test('a deliberately removed paragraph fails an ARIA snapshot assertion', async ({page}) => {
     await page.setContent('<main><p>The retained paragraph.</p></main>');
 

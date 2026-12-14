@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 
 test.describe('Spring Meetup 2026 past-event page', () => {
   test('renders every sponsor logo with non-zero dimensions', async ({page}) => {

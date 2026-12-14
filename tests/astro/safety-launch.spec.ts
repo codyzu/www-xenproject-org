@@ -1,6 +1,7 @@
 import process from 'node:process';
 import AxeBuilder from '@axe-core/playwright';
-import {expect, type Page, test} from '@playwright/test';
+import type {Page} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 import {settlePage} from './helpers/high-value';
 
 const homepageDescription = 'The Xen Project develops an open source hypervisor for infrastructure, embedded, security-sensitive, and virtualization platforms that need clear separation and long-term control.';
@@ -182,7 +183,6 @@ test.describe('Safety launch integration', () => {
   test('keeps recognition marks legible and captures their responsive treatments', async ({page}, testInfo) => {
     test.setTimeout(60_000);
     await page.addInitScript(() => localStorage.setItem('cookieConsent', 'false'));
-    testInfo.snapshotSuffix = process.platform === 'linux' ? '' : process.platform;
 
     for (const capture of [
       {hash: 'founding-contributors', name: 'founding-contributors-desktop.png', selector: '#founding-contributors', width: 1440, height: 1000},

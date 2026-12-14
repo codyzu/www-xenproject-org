@@ -43,7 +43,7 @@
 - name: Resources
   href: /resources/
   children:
-    - name: Cloud & Infrastructure
+    - name: Use cases
       href: /resources/use-cases/
     - name: Xen Summit 2026
       href: /resources/summit-2026/

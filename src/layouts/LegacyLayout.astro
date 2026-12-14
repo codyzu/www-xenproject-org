@@ -5,6 +5,9 @@ import SearchDialog from '../components/search/SearchDialog.astro';
 import {siteMetadata} from '../data/site';
 import {pageStructuredData, serializeStructuredData, type StructuredDataNode} from '../data/structured-data';
 import {normalizeSearchTitle, promotedIntentsForUrl, searchAliasesForPage, sectionForPath} from '../data/search';
+// Shared components on legacy pages (such as the search dialog) use the
+// design-system fonts.
+import '../styles/foundation/fonts.css';
 import 'uno.css';
 import '../styles/legacy.scss';
 import '../styles/expressive-code.css';

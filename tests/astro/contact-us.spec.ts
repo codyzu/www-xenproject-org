@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './helpers/external-requests';
 
 test.describe('Astro spike contact page', () => {
   test('renders the contact page shell', async ({page}) => {

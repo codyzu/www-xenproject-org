@@ -94,7 +94,7 @@ const references = [
 const related = [
   {label: 'Xen hypervisor', href: '/projects/hypervisor/'},
   {label: 'XAPI toolstack', href: '/projects/xapi/'},
-  {label: 'Cloud and infrastructure', href: '/resources/use-cases/'},
+  {label: 'Cloud and infrastructure', href: '/resources/use-cases/#cloud-and-infrastructure'},
   {label: 'Downloads', href: '/resources/downloads/'},
 ];
 ---
@@ -129,6 +129,7 @@ const related = [
         </Stack>
         <Stack gap="4">
           <Text>XCP-ng started in 2018 as a community-driven fork of the open-source XenServer code base. It carries on the idea behind the original Xen Cloud Platform, a complete and freely available virtualization platform built on Xen and XAPI.</Text>
+          <Text>Neither XCP-ng nor XenServer is the same thing as Xen. The Xen Project hypervisor is the open source hypervisor underneath both: <a href="https://docs.xenserver.com/us/en/xenserver/8/technical-overview.html">XenServer</a>, formerly Citrix Hypervisor, is a commercial server virtualization platform based on it, and <a href="https://docs.xcp-ng.org/">XCP-ng</a> is an open source platform built around it. Each adds the XAPI toolstack and its own management tools on top.</Text>
           <Text>Today XCP-ng is developed by a team of engineers at Vates together with community contributors, and is one of the platforms organizations evaluate as an alternative to VMware vSphere.</Text>
         </Stack>
       </div>
@@ -190,6 +191,7 @@ const related = [
 </BaseLayout>
 <style>
   .two-column { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; align-items: start; }
+  .two-column a { color: var(--xp-accent-primary); text-underline-offset: .25em; }
   .text-link, .link-columns a { color: var(--xp-accent-primary); text-underline-offset: .25em; }
   .text-link { font-size: .875rem; }
   .link-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }

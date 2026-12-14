@@ -40,11 +40,17 @@ below reuse the existing `dist/` and never rebuild it:
   in parallel; search runs afterward with one worker for deterministic Pagefind
   interaction timing.
 - `test:e2e:high-value`: focused responsive/navigation coverage used in CI.
+- `test:e2e:fixture`: every browser test except search and the high-value
+  specs, against the fixture build. CI's `playwright:fixture` job runs it in two
+  shards (`-- --shard=1/2`).
 - `test:e2e:search`: replaces only the existing Pagefind index with test data,
   then runs search coverage.
 - `test:e2e:copy`: copy-parity suite.
 - `test:e2e:copy:update`: intentional copy-parity snapshot updates.
-- `test:e2e:snapshots:update`: intentional non-copy browser snapshot updates.
+- `test:e2e:snapshots` and `test:e2e:snapshots:update`: run the non-copy,
+  non-search browser suite against the existing `dist/` inside CI's
+  Playwright Docker image, checking or rewriting the screenshot baselines.
+  Requires Docker. See [Visual baselines](ci.md#visual-baselines).
 - `test:staging` and `test:staging:homepage`: remote beta-site checks; neither
   uses `dist/`.
 
