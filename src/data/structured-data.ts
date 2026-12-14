@@ -26,6 +26,10 @@ const linuxFoundation = {
   url: 'https://www.linuxfoundation.org/',
 } as const;
 
+// Google wants a square raster logo of at least 112x112 pixels for the
+// Organization, so this uses the touch icon instead of the SVG wordmark.
+const organizationLogo = {path: '/apple-touch-icon.png', width: 180, height: 180} as const;
+
 export const organizationId = (site: URL) => new URL('/#organization', site).toString();
 export const websiteId = (site: URL) => new URL('/#website', site).toString();
 
@@ -34,7 +38,12 @@ const organizationNode = (site: URL): StructuredDataNode => ({
   '@id': organizationId(site),
   name: siteMetadata.title,
   url: new URL('/', site).toString(),
-  logo: new URL(siteMetadata.socialImage, site).toString(),
+  logo: {
+    '@type': 'ImageObject',
+    url: new URL(organizationLogo.path, site).toString(),
+    width: organizationLogo.width,
+    height: organizationLogo.height,
+  },
   description: siteMetadata.description,
   parentOrganization: linuxFoundation,
   sameAs: ['https://gitlab.com/xen-project', 'https://wiki.xenproject.org/'],

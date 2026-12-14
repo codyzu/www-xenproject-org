@@ -241,6 +241,13 @@ const assertStructuredData = (filePath, $) => {
     }
   }
 
+  const logo = nodeOfType('Organization')?.logo;
+  if (nodeOfType('Organization') && (logo?.['@type'] !== 'ImageObject' || !/\.(?:png|jpe?g|webp)$/i.test(logo.url ?? '') || !(logo.width >= 112 && logo.height >= 112))) {
+    addError(filePath, 'JSON-LD Organization logo must be a raster ImageObject of at least 112x112 pixels');
+  } else if (logo && !localPathCandidates(new URL(logo.url).pathname).some(candidate => fs.existsSync(candidate))) {
+    addError(filePath, `JSON-LD Organization logo points to a missing file: "${logo.url}"`);
+  }
+
   if (nodeOfType('WebPage') && nodeOfType('WebPage').url !== canonical) {
     addError(filePath, 'JSON-LD WebPage url must match the canonical URL');
   }

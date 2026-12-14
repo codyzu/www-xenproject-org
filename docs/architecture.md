@@ -75,6 +75,8 @@ linked to the Xen item on Wikidata
 ([Q863957](https://www.wikidata.org/wiki/Q863957)). Wikidata has no separate
 item for the Xen Project as an organization, so the `Organization` node does
 not link to one.
+The `Organization` logo is the square 180x180 `apple-touch-icon.png`, not the
+SVG wordmark, because Google expects a raster logo of at least 112x112 pixels.
 Pages marked `noindex` render no JSON-LD.
 
 Two endpoints sit beside the sitemap and RSS feed. `src/pages/robots.txt.ts`
