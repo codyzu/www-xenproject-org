@@ -1,0 +1,18 @@
+# beta.xenproject.org previews changes before they reach xenproject.org.
+#
+# Phase 1 (now): the beta server sends "X-Robots-Tag: noindex", which removes
+# beta pages from search results. Crawlers only see that header on pages they
+# are allowed to fetch, so this file blocks nothing except Ghost's private
+# paths, and it advertises no sitemaps.
+#
+# Phase 2: once Google and Bing show no beta.xenproject.org pages, replace
+# "Allow: /" with "Disallow: /" to keep crawlers off beta entirely.
+#
+# Policy and timing: https://gitlab.com/xen-project/websites/www-xenproject-org/-/work_items/6
+User-agent: *
+Allow: /
+Disallow: /blog/ghost/
+Disallow: /blog/p/
+Disallow: /blog/email/
+Disallow: /blog/r/
+Disallow: /blog/webmentions/receive/

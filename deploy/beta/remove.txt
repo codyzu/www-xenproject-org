@@ -1,0 +1,6 @@
+# Files removed from the beta archive, one path per line, relative to the site
+# root. Every path must exist in the production build.
+#
+# llms.txt describes production for AI tools, and beta should not offer a
+# second copy (https://gitlab.com/xen-project/websites/www-xenproject-org/-/work_items/20).
+llms.txt

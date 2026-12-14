@@ -13,11 +13,11 @@ Merge request and `main` pipelines run on GitLab SaaS runners
 | Job | Runs | Purpose |
 | --- | --- | --- |
 | `check` | every pipeline | Lint, typecheck, documentation links, and unit tests. Runs beside the build. |
-| `deploy` | `main` and merge requests | Builds the site and packages `site.tar.gz`. Despite its name, it does not deploy anything. |
+| `deploy` | `main` and merge requests | Builds the site and packages it twice: `site.tar.gz` for beta, with the overrides in `deploy/beta/`, and `site-production.tar.gz`, unchanged. Despite its name, it does not deploy anything. |
 | `test` | branch pushes without a merge request | Builds and validates the site without packaging it. |
-| `playwright:high-value` | `main` and merge requests | Responsive, navigation, and homepage browser tests against the `deploy` artifact. |
+| `playwright:high-value` | `main` and merge requests | Responsive, navigation, and homepage browser tests against `site-production.tar.gz`. |
 | `playwright:search` | `main` and merge requests | Re-indexes the artifact with synthetic Ghost records and runs the search tests. |
-| `publish` | `main` | Re-exposes the tested `site.tar.gz` unchanged for production. |
+| `publish` | `main` | Renames the tested `site-production.tar.gz` to `site.tar.gz` for production, without changing it. |
 
 Both Playwright jobs start as soon as `deploy` finishes and run in parallel.
 `publish` waits for `deploy`, `check`, and both Playwright jobs.
@@ -39,6 +39,8 @@ So when changing CI:
 
 - Keep exactly one job named `deploy` and one named `publish`, each with
   `site.tar.gz` (containing a top-level `public/` directory) as an artifact.
+  The hook only reads that file name, so `deploy`'s `site.tar.gz` must stay
+  the beta archive and `publish`'s the production one.
   Never use `parallel:` on them: GitLab would rename them (`deploy 1/2`).
 - Renaming `deploy` needs a coordinated change to the hook script.
 - New jobs may be added freely. They gate deployment automatically.

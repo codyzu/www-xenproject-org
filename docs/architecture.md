@@ -44,13 +44,15 @@ Astro content loaders parse the checked-in research BibTeX files and fetch
 download releases from their upstream providers. A provider or validation
 failure fails the build; there is no stale production fallback. Astro renders
 the site and `/data/downloads.json`, then the build creates the Pagefind index.
-GitLab packages `dist/` once as a `site.tar.gz` archive with a top-level
-`public/` directory. The beta deployment consumer uses that archive, the
-browser test job extracts and previews it locally, and the default-branch
-`publish` job promotes the unchanged archive to the production deployment
-consumer. This keeps production byte-for-byte identical to the artifact tested
-by Playwright. Both hosts therefore expose production-origin canonical,
-redirect, social, sitemap, and RSS URLs. CI uses live download data and live
+`npm run package:archives` packages that one build twice, each with a
+top-level `public/` directory. `site-production.tar.gz` is the build unchanged:
+the browser test jobs extract and preview it, and the default-branch `publish`
+job promotes it to the production deployment consumer as `site.tar.gz`. This
+keeps production byte-for-byte identical to the artifact tested by Playwright.
+`site.tar.gz` from `deploy` is the beta archive: the same build with the
+overrides in `deploy/beta/` applied (see
+[Beta overrides](#beta-overrides)). Both hosts expose production-origin
+canonical, redirect, social, sitemap, and RSS URLs. CI uses live download data and live
 Ghost search content when protected credentials are available; fork merge
 requests use the synthetic Ghost fixture.
 
@@ -80,6 +82,26 @@ the site root, so Ghost's own `/blog/robots.txt` has no effect.
 `src/pages/llms.txt.ts` writes an [llms.txt](https://llmstxt.org/) summary
 from `data/navigation-v2.yaml`, so it follows menu changes without edits. Both
 use `SITE_URL`, like the other absolute metadata.
+
+## Beta overrides
+
+`beta.xenproject.org` previews changes before production and must stay out of
+search results, so a few files differ in its archive. `deploy/beta/public/`
+mirrors the archive root: each file there replaces or adds the file at the same
+path. `deploy/beta/remove.txt` lists files to delete. Today beta gets its own
+`robots.txt` and no `llms.txt`.
+
+`scripts/deploy/package-archives.js` applies the overrides and fails the
+pipeline if beta differs from production in any file that is not declared
+there, if an override already matches production, if a removed file does not
+exist, or if the beta `robots.txt` declares a sitemap. To change what beta
+serves, edit `deploy/beta/`, not the build.
+
+The beta server also sends an `X-Robots-Tag: noindex` header, configured on the
+host. Crawlers can only see that header on pages they may fetch, so the beta
+`robots.txt` blocks only Ghost's private paths for now. Once Google and Bing
+show no beta pages, change its `Allow: /` to `Disallow: /`. Issue #6 tracks
+this.
 
 ## Ghost header and footer
 

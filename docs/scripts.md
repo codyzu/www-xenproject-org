@@ -27,6 +27,9 @@ Ghost fixtures plus the search-ranking corpus so browser tests are deterministic
   `headerfooter.html`, canonicals, and the 404 page.
 - `check:boundaries`: validates source-level legacy/new-design isolation.
 - `check:dist`: runs both artifact and boundary checks without building.
+- `package:archives`: packages the existing `dist/` as `site-production.tar.gz`
+  and as `site.tar.gz` for beta, with the overrides in `deploy/beta/`, and
+  checks that they differ only in those files.
 
 ## Browser tests
 

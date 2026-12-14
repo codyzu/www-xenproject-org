@@ -7,6 +7,9 @@ dist-astro
 playwright-report
 tests/astro-results
 /junit.xml
+/site.tar.gz
+/site-production.tar.gz
+/.deployment-artifact
 screenshots/
 .copy-parity
 .cache/ghost-search/

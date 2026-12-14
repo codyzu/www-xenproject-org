@@ -38,6 +38,9 @@ Consequences for CI:
   Do not use `parallel:` on these jobs, because GitLab renames them
   (`deploy 1/2`).
 - Both jobs must publish `site.tar.gz` with a top-level `public/` directory.
+  The two files differ: `deploy` publishes the beta archive, and `publish`
+  renames the production archive to `site.tar.gz`
+  ([Beta overrides](architecture.md#beta-overrides)).
 - Job artifacts must be publicly downloadable, because the script does not
   authenticate.
 - Adding a job adds a deployment gate. `allow_failure` and manual jobs change

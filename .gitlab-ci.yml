@@ -89,8 +89,9 @@ test:
     - *npm-cache
     - *astro-assets-cache
 
-# Build the production artifact once. It is deployed to beta for validation,
-# exercised by Playwright, and promoted unchanged to production.
+# Build the site once. The production archive is exercised by Playwright and
+# promoted unchanged to production; the beta archive differs only in the files
+# declared in deploy/beta/.
 deploy:
   stage: build
   variables:
@@ -109,16 +110,16 @@ deploy:
     - npm run build
     - npm run check:dist
     - *astro-assets-prune
-    # Preserve the public/ archive root expected by the beta deployment hook.
-    - mkdir .deployment-artifact
-    - mv dist .deployment-artifact/public
-    - tar caf site.tar.gz -C .deployment-artifact public
-    - sha256sum site.tar.gz
+    # Package the build twice, each with the public/ archive root the hook
+    # expects: site.tar.gz for beta, with the overrides in deploy/beta/, and
+    # site-production.tar.gz, unchanged, for Playwright and production.
+    - npm run package:archives
   artifacts:
     when: always
     expire_in: 14 days
     paths:
       - site.tar.gz
+      - site-production.tar.gz
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       variables:
@@ -147,7 +148,7 @@ deploy:
     - node --version
     - npm ci --cache .npm --prefer-offline
     - mkdir .playwright-site
-    - tar xf site.tar.gz -C .playwright-site
+    - tar xf site-production.tar.gz -C .playwright-site
     - mv .playwright-site/public dist
   artifacts:
     when: always
@@ -176,8 +177,9 @@ playwright:search:
     - npm run test:e2e:search
 
 # The production host downloads the artifact exposed by this job after a merge
-# to the default branch. Re-publish the archive built above without modifying
-# it so production receives the exact bytes exercised by Playwright.
+# to the default branch. Re-publish the production archive built above without
+# modifying it so production receives the exact bytes exercised by Playwright.
+# The hook expects the name site.tar.gz, which in `deploy` is the beta archive.
 publish:
   stage: publish
   # This job only verifies and re-exposes an upstream artifact. BusyBox
@@ -197,7 +199,8 @@ publish:
     - job: check
       artifacts: false
   script:
-    - test -f site.tar.gz
+    - test -f site-production.tar.gz
+    - mv site-production.tar.gz site.tar.gz
     - sha256sum site.tar.gz
   artifacts:
     paths:
