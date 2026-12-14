@@ -79,6 +79,11 @@ The `Organization` logo is the square 180x180 `apple-touch-icon.png`, not the
 SVG wordmark, because Google expects a raster logo of at least 112x112 pixels.
 Pages marked `noindex` render no JSON-LD.
 
+The homepage also carries the Google Search Console verification tag from
+`siteMetadata.googleSiteVerification`. Google re-checks it, so removing it
+drops access to the Search Console reports; the artifact check fails if the
+homepage loses it.
+
 Two endpoints sit beside the sitemap and RSS feed. `src/pages/robots.txt.ts`
 allows all crawlers, AI crawlers included, and points to the sitemap index.
 It names the main search, AI search and AI training crawlers in the same group

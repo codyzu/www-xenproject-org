@@ -370,6 +370,14 @@ if (!fs.existsSync(artifactDirectory)) {
   throw new Error(`${path.relative(process.cwd(), artifactDirectory)}/ does not exist. Build the target artifact first.`);
 }
 
+const homepagePath = path.join(artifactDirectory, 'index.html');
+if (fs.existsSync(homepagePath)) {
+  const verification = load(fs.readFileSync(homepagePath, 'utf8'))('meta[name="google-site-verification"]');
+  if (verification.length !== 1 || !verification.attr('content')) {
+    errors.push(`${path.relative(process.cwd(), homepagePath)}: homepage must keep exactly one google-site-verification meta tag for Search Console`);
+  }
+}
+
 if (!fs.existsSync(path.join(artifactDirectory, '404.html'))) {
   errors.push(`${path.relative(process.cwd(), path.join(artifactDirectory, '404.html'))}: missing generated 404 page`);
 }
