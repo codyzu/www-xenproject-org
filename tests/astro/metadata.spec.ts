@@ -1,8 +1,8 @@
 import {expect, test} from '@playwright/test';
 
-const siteDescription = 'The Xen Project develops an open source hypervisor for infrastructure, embedded, security-sensitive, and virtualization platforms that need clear separation and long-term control.';
+const siteDescription = 'The Xen Project develops Xen, an open source type-1 hypervisor for cloud, servers, embedded and automotive systems, and security-focused platforms.';
 const siteUrl = new URL(process.env.SITE_URL ?? 'https://beta.xenproject.org');
-const fallbackSocialImage = new URL('/img/logo-xen.svg', siteUrl).toString();
+const fallbackSocialImage = new URL('/img/social-card.png', siteUrl).toString();
 const researchSummary = 'This foundational paper introduces Xen, detailing its architecture and performance benefits compared to other virtualization techniques.';
 
 test.describe('Astro metadata parity', () => {

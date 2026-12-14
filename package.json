@@ -14,6 +14,7 @@
     "check:dist": "npm run check:artifact && npm run check:boundaries",
     "check:artifact": "node scripts/astro/check-public-artifact.js dist --standalone",
     "check:boundaries": "node scripts/astro/check-redesign-boundaries.js",
+    "render:social-image": "node scripts/assets/render-social-image.js",
     "package:archives": "node scripts/deploy/package-archives.js dist",
     "lint": "xo",
     "typecheck": "DOWNLOADS_SOURCE=fixture astro check --tsconfig tsconfig.astro.json",

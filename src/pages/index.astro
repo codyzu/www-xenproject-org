@@ -33,10 +33,10 @@ import {
 import {featuredAdopters} from '../data/adopters';
 import {memberLogos} from '../data/member-logos';
 import {projects} from '../data/projects';
+import {siteMetadata} from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Xen Project';
-const description = 'The Xen Project develops an open source hypervisor for infrastructure, embedded, security-sensitive, and virtualization platforms that need clear separation and long-term control.';
 const keywords = ['Xen Project', 'open source virtualization', 'enterprise-grade hypervisor', 'secure virtualization', 'flexible hypervisor', 'virtualization solutions', 'Linux Foundation', 'community', 'technology'];
 
 const proofPoints = [
@@ -152,7 +152,7 @@ try {
 }
 ---
 
-<BaseLayout title={title} description={description} keywords={keywords} publicShell bodyClass="xp-home">
+<BaseLayout title={title} description={siteMetadata.description} keywords={keywords} publicShell bodyClass="xp-home">
   <SafetyAnnouncement />
 
   <Hero

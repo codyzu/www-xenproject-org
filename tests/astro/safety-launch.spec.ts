@@ -4,7 +4,7 @@ import type {Page} from '@playwright/test';
 import {expect, test} from './helpers/external-requests';
 import {settlePage} from './helpers/high-value';
 
-const homepageDescription = 'The Xen Project develops an open source hypervisor for infrastructure, embedded, security-sensitive, and virtualization platforms that need clear separation and long-term control.';
+const homepageDescription = 'The Xen Project develops Xen, an open source type-1 hypervisor for cloud, servers, embedded and automotive systems, and security-focused platforms.';
 const safetyDescription = 'Explore how the Xen Safety Committee and Premier Plus membership support certification-oriented engineering with shared requirements, tests, tooling, evidence, and process documentation.';
 const membershipDescription = 'Explore Xen Project organizational membership, including Premier Plus participation in the Xen Safety Committee, and continue to Linux Foundation enrollment.';
 const governanceDescription = 'Learn how the Xen Project governs open technical decisions, project roles, the Advisory Board, and Safety Committee coordination.';

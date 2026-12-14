@@ -30,6 +30,9 @@ Ghost fixtures plus the search-ranking corpus so browser tests are deterministic
 - `package:archives`: packages the existing `dist/` as `site-production.tar.gz`
   and as `site.tar.gz` for beta, with the overrides in `deploy/beta/`, and
   checks that they differ only in those files.
+- `render:social-image`: redraws `public/img/social-card.png`, the 1200x630
+  link-preview fallback, from the reverse logo, the design tokens and Inter.
+  Run it after changing any of those or the card text, and commit the PNG.
 
 ## Browser tests
 

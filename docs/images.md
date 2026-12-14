@@ -46,5 +46,10 @@ provided by nearby text. Never use a filename as alternative text.
 - Verify intrinsic dimensions, layout stability, mobile cropping, contrast,
   and meaningful alternative text.
 
+Link previews (Open Graph and X cards) cannot use SVG. Pages without their own
+`socialImage` fall back to `public/img/social-card.png`, which
+`npm run render:social-image` generates; `check:dist` rejects SVG preview
+images.
+
 Reusable layered artwork follows the separate
 [illustration-system guide](illustration-system.md).

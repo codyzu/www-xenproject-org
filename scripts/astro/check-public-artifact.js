@@ -581,6 +581,14 @@ for (const filePath of htmlFiles) {
     }
   }
 
+  // Link-preview services (Open Graph, X, LinkedIn, Slack) do not display SVG.
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    const image = $(selector).attr('content');
+    if (image && /\.svg(?:$|[?#])/i.test(image)) {
+      addError(filePath, `${selector} must be a raster image, not SVG: "${image}"`);
+    }
+  }
+
   assertCanonical(filePath, $);
   assertStructuredData(filePath, $);
   assertRedirect(filePath, $);
