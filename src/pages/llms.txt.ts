@@ -54,6 +54,8 @@ export const GET: APIRoute = async ({site}) => {
     '',
     `- [Sitemap](${absolute('/sitemap-index.xml')})`,
     `- [RSS feed](${absolute('/index.xml')}): research papers and events`,
+    `- [Blog RSS feed](${absolute('/blog/rss/')}): latest blog posts and release announcements`,
+    `- [Blog sitemap](${absolute('/blog/sitemap.xml')}): every published blog post`,
     '- [Source code](https://gitlab.com/xen-project): Xen Project repositories on GitLab',
     '',
   ].join('\n');
