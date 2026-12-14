@@ -74,6 +74,9 @@ Pages marked `noindex` render no JSON-LD.
 
 Two endpoints sit beside the sitemap and RSS feed. `src/pages/robots.txt.ts`
 allows all crawlers, AI crawlers included, and points to the sitemap index.
+It also lists the Ghost blog's sitemap index, `/blog/sitemap.xml`, and repeats
+Ghost's crawl rules with the `/blog` prefix. Crawlers only read `robots.txt` at
+the site root, so Ghost's own `/blog/robots.txt` has no effect.
 `src/pages/llms.txt.ts` writes an [llms.txt](https://llmstxt.org/) summary
 from `data/navigation-v2.yaml`, so it follows menu changes without edits. Both
 use `SITE_URL`, like the other absolute metadata.

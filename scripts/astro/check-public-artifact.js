@@ -489,8 +489,16 @@ if (standalone) {
       errors.push('robots.txt: must allow all crawlers');
     }
 
-    if (!robotsTxt.includes(`Sitemap: ${new URL('/sitemap-index.xml', expectedSite).toString()}`)) {
-      errors.push(`robots.txt: must point to the sitemap index on "${expectedSite.origin}"`);
+    for (const sitemapPath of ['/sitemap-index.xml', '/blog/sitemap.xml']) {
+      if (!robotsTxt.includes(`Sitemap: ${new URL(sitemapPath, expectedSite).toString()}`)) {
+        errors.push(`robots.txt: must point to ${sitemapPath} on "${expectedSite.origin}"`);
+      }
+    }
+
+    for (const ghostPath of ['/blog/ghost/', '/blog/p/']) {
+      if (!robotsTxt.includes(`Disallow: ${ghostPath}`)) {
+        errors.push(`robots.txt: must keep crawlers out of Ghost's ${ghostPath}`);
+      }
     }
   }
 
