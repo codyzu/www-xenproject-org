@@ -33,7 +33,11 @@
       - text: MirageOS, Unikraft
   - paragraph: By use case
   - heading "Where Xen is used today." [level=2]
-  - paragraph: Each entry says what the project, product or organization uses Xen for, with a public source for the claim.
+  - paragraph:
+    - text: Each entry says what the project, product or organization uses Xen for, with a public source for the claim. To decide whether Xen fits your own project, see
+    - link "when to choose Xen":
+      - /url: /technology/when-to-choose-xen
+    - text: .
   - article:
     - heading "Security isolation" [level=3]
     - paragraph: Xen keeps applications, device drivers and I/O emulation in separate domains, so a compromised component can reach less of the system.

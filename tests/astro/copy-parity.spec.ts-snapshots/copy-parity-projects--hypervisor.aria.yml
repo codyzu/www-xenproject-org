@@ -256,6 +256,9 @@
     - paragraph: On this site
     - list:
       - listitem:
+        - link "When to choose Xen":
+          - /url: /technology/when-to-choose-xen
+      - listitem:
         - link "Architecture":
           - /url: /technology/architecture
       - listitem:

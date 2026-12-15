@@ -115,6 +115,7 @@ for (const filePath of publicPageFiles) {
     'src/pages/technology/index.astro',
     'src/pages/technology/isolation-and-security.astro',
     'src/pages/technology/safety.astro',
+    'src/pages/technology/when-to-choose-xen.astro',
     'src/pages/projects/embedded-and-automotive.astro',
     'src/pages/projects/hypervisor.astro',
     'src/pages/resources/downloads.astro',

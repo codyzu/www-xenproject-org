@@ -10,6 +10,8 @@
           href: /technology/architecture/
         - name: Isolation & security
           href: /technology/isolation-and-security/
+        - name: When to choose Xen
+          href: /technology/when-to-choose-xen/
     - name: Platform use cases
       links:
         - name: Embedded & Automotive

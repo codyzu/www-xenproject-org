@@ -49,6 +49,7 @@ export const redesignRoutes = [
   '/technology/architecture/',
   '/technology/isolation-and-security/',
   '/technology/safety/',
+  '/technology/when-to-choose-xen/',
 ] as const satisfies readonly string[];
 
 export const ownedRedirectRoutes = getOwnedRedirects(contentRoutes).map((redirect) => redirect.source);

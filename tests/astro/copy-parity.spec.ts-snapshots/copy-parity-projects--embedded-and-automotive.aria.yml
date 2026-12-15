@@ -164,6 +164,11 @@
     - paragraph: An open boundary helps teams plan products that must be inspected and updated over time.
     - link "View CI resources":
       - /url: /contribute/ci
+  - article:
+    - heading "Compared with other hypervisors" [level=3]
+    - paragraph: See how Xen compares with pKVM, ACRN, Jailhouse and Bao on design, resource model and processor support, with sources.
+    - link "Compare embedded hypervisors":
+      - /url: /technology/when-to-choose-xen#embedded-hypervisors
   - paragraph: Open platform ecosystem
   - heading "Building complete embedded platforms" [level=2]
   - paragraph: Most embedded products are built from multiple open source projects, not one operating system. Xen provides the virtualization and isolation boundary that lets Linux, Yocto Project, Zephyr, AGL, and platform software play complementary roles without hiding ownership or integration decisions.
