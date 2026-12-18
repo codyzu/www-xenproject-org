@@ -1,7 +1,7 @@
 ---
 import PlatformLayersDiagram from '../../components/diagrams/PlatformLayersDiagram.astro';
 import References from '../../components/pages/choose-xen/References.astro';
-import {sources, sourceKeys} from '../../components/pages/choose-xen/sources';
+import {sources, type Source} from '../../components/pages/choose-xen/sources';
 import Container from '../../components/primitives/Container.astro';
 import Grid from '../../components/primitives/Grid.astro';
 import Heading from '../../components/primitives/Heading.astro';
@@ -11,7 +11,7 @@ import Text from '../../components/primitives/Text.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'When to choose Xen';
-const description = 'When to choose Xen for a private cloud, VMware migration, desktop isolation or embedded systems. Compare Xen and KVM, XCP-ng, XenServer and Proxmox VE.';
+const description = 'Compare Xen and KVM, XCP-ng, XenServer and Proxmox VE for private clouds. See Xen vs pKVM, ACRN, Jailhouse, Bao and seL4 for embedded systems.';
 const keywords = [
   'Xen Project',
   'when to choose Xen',
@@ -61,8 +61,8 @@ const cases = [
 ] as const;
 
 const serverChoices = [
-  {id: 'private-cloud', need: 'Small cluster or private cloud', choice: 'XCP-ng with Xen Orchestra', reason: 'Pool hosts and let teams create VMs within quotas.'},
-  {id: 'platform-support', need: 'Commercial support for Xen', choice: 'XCP-ng or XenServer', reason: 'Compare Vates subscriptions with XenServer support for licensed customers.'},
+  {id: 'private-cloud', need: 'Cluster or private cloud', choice: 'XCP-ng with Xen Orchestra', reason: 'Pool hosts and let teams create VMs within quotas.'},
+  {id: 'platform-support', need: 'Enterprise support', choice: 'XCP-ng or XenServer', reason: 'Compare Vates subscriptions with XenServer support for licensed customers.'},
 ] as const;
 
 const alternatives = [
@@ -108,6 +108,11 @@ const platforms = [
   },
 ] satisfies (import('../../components/diagrams/platform-layers').PlatformLayersDiagramData & {id: string})[];
 
+const cloudRefs = {
+  cluster: ['xcpng', 'pools'],
+  selfService: ['selfService'],
+} as const;
+
 const comparisons = [
   {
     id: 'xen-vs-kvm', caption: 'VM management in Xen and KVM', eyebrow: 'Architecture', heading: 'Xen vs KVM',
@@ -144,6 +149,24 @@ const comparisons = [
     ],
   },
 ] as const;
+// Collect references in reading order before Astro renders the components.
+const cited = new Set<Source>();
+for (const item of cases) {
+  for (const key of item.refs) cited.add(key);
+}
+for (const group of comparisons) {
+  if (group.id === 'server-platforms') {
+    for (const key of [...cloudRefs.cluster, ...cloudRefs.selfService]) cited.add(key);
+  }
+  for (const [, , , refs, , supportRef] of group.rows) {
+    for (const key of refs) cited.add(key);
+    if (supportRef) cited.add(supportRef);
+  }
+}
+for (const item of alternatives) {
+  for (const key of item.refs) cited.add(key);
+}
+const sourceKeys = [...cited];
 ---
 <BaseLayout {title} {description} {keywords} publicShell>
   <Section surface="1" spacing="technical">
@@ -194,7 +217,7 @@ const comparisons = [
               <Stack gap="3">
                 <span class:list={[item.icon, 'uno-text-3xl uno-text-xp-accent-primary']} aria-hidden="true"></span>
                 <Heading as="h3" size="heading-m">{item.title}</Heading>
-                <Text>{item.detail} <References refs={item.refs} /></Text>
+                <Text>{item.detail} <References {sourceKeys} refs={item.refs} /></Text>
                 <a href={item.href}>{item.link} →</a>
               </Stack>
             </article>
@@ -222,8 +245,8 @@ const comparisons = [
             <article id="private-cloud">
               <Stack gap="3">
                 <Heading as="h3" size="heading-m">Building a private cloud with Xen</Heading>
-                <Text>For a small cluster, install XCP-ng on each server and join the hosts in a pool. <a href="/projects/xapi/">XAPI</a> manages the pool. With shared storage, you can live migrate a running VM to a compatible host before taking a server offline. For a homelab, you can start with one host. <References refs={['pools', 'xcpng']} /></Text>
-                <Text>For a self-service private cloud, use Xen Orchestra to assign each team VM templates, networks and quotas for CPU, memory and disk space. Teams can then create their own VMs. For multi-tenant VPS hosting, evaluate how you will isolate tenant networks and handle backups and billing. <References refs={['selfService']} /></Text>
+                <Text>For a small cluster, install XCP-ng on each server and join the hosts in a pool. <a href="/projects/xapi/">XAPI</a> manages the pool. With shared storage, you can live migrate a running VM to a compatible host before taking a server offline. For a homelab, you can start with one host. <References {sourceKeys} refs={cloudRefs.cluster} /></Text>
+                <Text>For a self-service private cloud, use Xen Orchestra to assign each team VM templates, networks and quotas for CPU, memory and disk space. Teams can then create their own VMs. For multi-tenant VPS hosting, evaluate how you will isolate tenant networks and handle backups and billing. <References {sourceKeys} refs={cloudRefs.selfService} /></Text>
               </Stack>
             </article>
           )}
@@ -234,9 +257,9 @@ const comparisons = [
               {group.rows.map(([name, model, fit, refs, support, supportRef]) => (
                 <tr>
                   <th scope="row">{name}</th>
-                  <td><span aria-hidden="true">{group.columns[1]}</span>{model}</td>
-                  <td><span aria-hidden="true">{group.columns[2]}</span>{fit} <References refs={refs} /></td>
-                  {support && supportRef && <td><span aria-hidden="true">Commercial support</span>{support} <References refs={[supportRef]} /></td>}
+                  <td data-label={group.columns[1]}>{model}</td>
+                  <td data-label={group.columns[2]}>{fit} <References {sourceKeys} refs={refs} /></td>
+                  {support && supportRef && <td data-label={group.columns[3]}>{support} <References {sourceKeys} refs={[supportRef]} /></td>}
                 </tr>
               ))}
             </tbody>
@@ -259,7 +282,7 @@ const comparisons = [
             <article id={item.id} class="alternative-detail">
               <Stack gap="2">
                 <Heading as="h3" size="heading-m">{item.need}</Heading>
-                <Text>{item.detail} <References refs={item.refs} /></Text>
+                <Text>{item.detail} <References {sourceKeys} refs={item.refs} /></Text>
               </Stack>
             </article>
           ))}
@@ -321,7 +344,7 @@ const comparisons = [
     color: var(--xp-text-secondary);
   }
   caption { text-align: left; font-weight: 600; padding-bottom: .75rem; }
-  .comparison td > span { display: none; }
+  .guide th:first-child { width: 26%; min-width: 15rem; }
   .comparison th:first-child { width: 16%; }
   .comparison tbody th { background: var(--xp-surface-1); }
   .comparison td { vertical-align: top; }
@@ -336,9 +359,13 @@ const comparisons = [
     thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
     tbody, tr, th, td { display: block; }
     tr { border-top: 1px solid var(--xp-border-muted); padding-block: 1rem; }
-    th, .comparison th:first-child, td, .guide td:nth-child(2) { width: auto; padding: .125rem 0; border: 0; }
+    .guide th:first-child { min-width: 0; }
+    th, .guide th:first-child, .comparison th:first-child, td, .guide td:nth-child(2) { width: auto; padding: .125rem 0; border: 0; }
     .comparison th:first-child { background: transparent; font-size: 1.25rem; }
-    .comparison td > span {
+    .comparison td::before {
+      content: attr(data-label);
+      /* Native column headers already name these cells for assistive technology. */
+      content: attr(data-label) / "";
       display: block;
       font: 500 .8125rem/1.5 var(--xp-font-mono);
       color: var(--xp-accent-secondary);

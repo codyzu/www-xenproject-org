@@ -1,8 +1,8 @@
 ---
-import {sourceKeys, sources, type Source} from './sources';
+import {sources, type Source} from './sources';
 
-type Props = {refs: readonly Source[]};
-const {refs} = Astro.props;
+type Props = {refs: readonly Source[]; sourceKeys: readonly Source[]};
+const {refs, sourceKeys} = Astro.props;
 ---
 <span class="refs">
   {refs.map(key => (

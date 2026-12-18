@@ -62,9 +62,8 @@ export const sources = {
   xenserverSupport: {label: 'XenServer technical support', href: 'https://www.xenserver.com/support'},
   proxmoxPlans: {
     label: 'Proxmox VE subscriptions',
-    href: 'https://www.proxmox.com/en/proxmox-virtual-environment/pricing',
+    href: 'https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing',
   },
 };
 
 export type Source = keyof typeof sources;
-export const sourceKeys = Object.keys(sources) as Source[];
