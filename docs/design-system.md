@@ -34,6 +34,46 @@ domain example or process -> evaluation -> project health -> participation
 
 Use that sequence as an editorial prompt, not a required template.
 
+## AI visibility
+
+Helping AI assistants discover and cite Xen accurately is a primary goal for
+public, indexable pages. Write key passages so they stand on their own.
+Readers should understand what Xen does, when it applies and what evidence
+supports the answer.
+
+Before planning a new page or a substantial rewrite, consult the
+[AI visibility benchmark](https://gitlab.com/xen-project/websites/ai-visibility).
+Match the audience's question to the
+[question list](https://gitlab.com/xen-project/websites/ai-visibility/-/blob/main/queries.yaml)
+and read the newest dated `report.md` in the
+[run archive](https://gitlab.com/xen-project/websites/ai-visibility/-/tree/main/results).
+The [6 December 2026 baseline](https://gitlab.com/xen-project/websites/ai-visibility/-/blob/main/results/2026-12-06/report.md)
+provides a starting point for comparisons. Look for answers that omit Xen
+where it fits, repeat outdated information or lack a first-party citation.
+Use those gaps to guide research. Verify technical claims independently.
+
+- Lead with a concise answer. Distinguish the hypervisor from the platforms
+  built on it. For example, a private-cloud guide should explain what Xen,
+  XCP-ng and Xen Orchestra each contribute.
+- Use descriptive headings, a specific page description and meaningful
+  internal links. Put evidence and limitations beside the claim. Give
+  alternatives fair treatment. Avoid repeating benchmark wording for ranking.
+- Render the answer and source links in the initial HTML. Use real tables
+  with captions and scoped headers for comparisons. Keep essential facts
+  available without scripts, hover or images. Give people and crawlers the
+  same content.
+- Inspect the generated page with JavaScript disabled and read its extracted
+  text. Check that responsive labels do not duplicate or run into cell text,
+  citations resolve to the right sources and links use the intended public
+  URLs. Add regression tests for failure modes the change introduces.
+
+For changes targeting a measured gap, record the relevant question IDs and
+expected improvement in the issue or merge request. After publication,
+compare like-for-like runs for accuracy, recommendations and citations of
+the official site. Mention rates alone cannot establish that an answer is
+useful. Keep the benchmark independent and get explicit approval before a
+paid run.
+
 ## Legacy and new boundaries
 
 - `src/layouts/LegacyLayout.astro` owns migrated pages, the legacy shell,
@@ -64,6 +104,31 @@ contract. A block must be responsive, accessible, independent of legacy Sass,
 and demonstrated on `/internal/design-system/`.
 
 ## Layout, tokens, and typography
+
+### Choosing how to style a page
+
+1. **Start with the component API.** Check `/internal/design-system/` and
+   nearby pages. Try a `Stack` gap, `Grid` columns or a `Section` surface
+   before writing layout or background rules.
+2. **Use tokens and UnoCSS.** Check `src/styles/foundation/tokens.css`
+   and `uno.config.ts`. Use an existing shortcut such as `xen-focus` when
+   its behavior fits. Compose `uno-*` utilities for the remaining layout,
+   spacing, typography, colors and responsive states. Prefer a named token
+   or utility over an arbitrary value that duplicates it.
+3. **Keep exceptions local.** Use Astro-scoped CSS for behavior such as
+   switching a comparison table to stacked rows or positioning diagram
+   layers when utilities would obscure the rule. Scope selectors to the
+   relevant component or class, use tokens such as `var(--xp-space-4)`
+   where they match, and preserve the foundation's link and focus styles.
+4. **Share proven patterns.** Keep a one-page combination of utilities
+   local. Add a `xen-*` shortcut for a repeated visual pattern across
+   components. Use a component when the pattern also owns markup or behavior.
+
+Check the compiled page at phone, intermediate and desktop widths. Verify
+the computed styles and keyboard focus, especially for new utility classes.
+For a styling cleanup, compare against the original layout at the same widths.
+
+### Foundation tokens
 
 Foundation tokens live in `src/styles/foundation/tokens.css`; UnoCSS exposes
 them under the `xp` namespace. Prefer token-backed utilities such as
@@ -157,6 +222,9 @@ sitemap. Use it to review tokens, primitives, blocks, diagrams, motion, and
 responsive states before applying them to a public page.
 
 ## Definition of done
+
+For public content, check the [AI visibility guidance](#ai-visibility)
+alongside the writing and accessibility checks.
 
 A design-system change is ready when it uses the correct layout boundary,
 composes existing APIs where practical, works at mobile through desktop widths,

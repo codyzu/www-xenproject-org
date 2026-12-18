@@ -2,6 +2,38 @@
 
 This repo uses Astro as its static-site generator.
 
+## Public content and AI visibility
+
+Treat accurate discovery and citation of Xen by AI assistants as a primary
+goal for public, indexable pages. Help readers make sound engineering
+decisions, including when another option fits better.
+
+- Before adding or substantially revising public content, consult the
+  [AI visibility benchmark](https://gitlab.com/xen-project/websites/ai-visibility),
+  its [questions](https://gitlab.com/xen-project/websites/ai-visibility/-/blob/main/queries.yaml)
+  and the newest dated `report.md` in the
+  [run archive](https://gitlab.com/xen-project/websites/ai-visibility/-/tree/main/results).
+  Identify relevant reader questions, factual errors and missing evidence.
+- Put a direct answer, qualifications and primary sources in the initial
+  HTML. Check the [design system guidance](docs/design-system.md#ai-visibility)
+  for writing, verification and follow-up. Avoid keyword stuffing, hidden
+  copy and claims made solely to improve a score.
+- Keep benchmark code and results in their own repository. Paid runs need
+  explicit approval for that run.
+
+## UI implementation
+
+Read [the design system](docs/design-system.md) before UI work. Follow this
+order of preference.
+
+1. Compose existing Astro layouts, blocks and primitives using their props
+   and slots. Keep one-off composition local to the page.
+2. For additional styling, use foundation tokens, existing `xen-*` shortcuts
+   and `uno-*` utilities from `uno.config.ts`.
+3. Use narrowly scoped, token-backed CSS when a rule is clearer or more
+   reliable there. Avoid duplicating existing styles or adding shared
+   abstractions for a single use.
+
 ## Site Rules
 
 - `npm run build` must produce the complete Astro artifact in `dist/`.
@@ -21,9 +53,6 @@ This repo uses Astro as its static-site generator.
 
 ## Relevant Docs
 
-- Read `docs/design-system.md` before redesign, homepage, component-system,
-  layout, or visual-direction work. Prefer composing existing blocks before
-  adding one and prefer page-local composition before adding a primitive.
 - Read `docs/architecture.md` before changing build architecture, layouts,
   Astro routes, migrated components, redirects, Ghost header/footer output, or
   the public artifact contract.
