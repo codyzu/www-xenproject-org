@@ -1,6 +1,4 @@
 ---
-import Hero from '../../components/blocks/Hero.astro';
-import HeroLayeredPlatformArtwork from '../../components/pages/home/HeroLayeredPlatformArtwork.astro';
 import PlatformLayersDiagram from '../../components/diagrams/PlatformLayersDiagram.astro';
 import References from '../../components/pages/choose-xen/References.astro';
 import {sources, sourceKeys} from '../../components/pages/choose-xen/sources';
@@ -13,7 +11,7 @@ import Text from '../../components/primitives/Text.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'When to choose Xen';
-const description = 'When the Xen hypervisor is the right choice and when it is not: security isolation, embedded and automotive mixed criticality, XCP-ng and XenServer, and unikernels, compared with KVM, Proxmox VE, OpenStack, pKVM, ACRN, Jailhouse, Bao and seL4.';
+const description = 'When to choose Xen for a private cloud, VMware migration, desktop isolation or embedded systems. Compare Xen and KVM, XCP-ng, XenServer and Proxmox VE.';
 const keywords = [
   'Xen Project',
   'when to choose Xen',
@@ -62,11 +60,21 @@ const cases = [
   },
 ] as const;
 
+const serverChoices = [
+  {id: 'private-cloud', need: 'Small cluster or private cloud', choice: 'XCP-ng with Xen Orchestra', reason: 'Pool hosts and let teams create VMs within quotas.'},
+  {id: 'platform-support', need: 'Commercial support for Xen', choice: 'XCP-ng or XenServer', reason: 'Compare Vates subscriptions with XenServer support for licensed customers.'},
+] as const;
+
 const alternatives = [
   {
+    id: 'openstack', need: 'OpenStack private cloud', choice: 'KVM with Nova', reason: 'Use a hypervisor listed by OpenStack Compute.',
+    detail: 'If you already use OpenStack, start with KVM. Nova lists KVM among its supported hypervisors and omits Xen. Check the driver features you need before migrating workloads.',
+    refs: ['nova'],
+  },
+  {
     id: 'linux', need: 'Linux server virtualization', choice: 'KVM', reason: 'Use the virtualization interface in the Linux kernel.',
-    detail: 'If you already operate Linux hosts with QEMU, start with KVM. For OpenStack, check Nova’s hypervisor list. It includes KVM and omits Xen.',
-    refs: ['kvm', 'qemu', 'nova'],
+    detail: 'If you want to keep Linux as the host, QEMU can use KVM to run guests. This lets you keep the host kernel and device drivers you already manage.',
+    refs: ['kvm', 'qemu'],
   },
   {
     id: 'containers', need: 'VMs and Linux containers', choice: 'Proxmox VE', reason: 'Manage KVM guests and LXC containers together.',
@@ -102,7 +110,7 @@ const platforms = [
 
 const comparisons = [
   {
-    id: 'xen-vs-kvm', eyebrow: 'Architecture', heading: 'Xen vs KVM',
+    id: 'xen-vs-kvm', caption: 'VM management in Xen and KVM', eyebrow: 'Architecture', heading: 'Xen vs KVM',
     intro: 'The key difference is where virtualization runs. Xen sits below the operating systems. KVM is part of the Linux host kernel.',
     columns: ['Hypervisor', 'Where management runs', 'When to choose it'],
     rows: [
@@ -112,16 +120,18 @@ const comparisons = [
   },
   {
     id: 'server-platforms', eyebrow: 'Server platforms', heading: 'XCP-ng vs XenServer vs Proxmox VE',
-    intro: 'Replacing VMware vSphere? Start with the management tools your operators need, then test a representative migration.',
-    columns: ['Platform', 'Virtualization and management', 'When to choose it'],
+    caption: 'Server virtualization platforms and commercial support',
+    intro: 'For a VMware vSphere alternative, compare how each platform manages hosts, migrates workloads and supports your operators.',
+    columns: ['Platform', 'Virtualization and management', 'When to choose it', 'Commercial support'],
     rows: [
-      ['XCP-ng', 'Xen with XAPI and Xen Orchestra', 'You want an open source Xen platform with centralized pool management.', ['xcpng', 'xcpngProject']],
-      ['XenServer', 'Xen with XAPI and XenCenter', 'You manage Citrix Virtual Apps and Desktops workloads on Xen hosts.', ['xenserver']],
-      ['Proxmox VE', 'KVM and LXC with a web interface', 'You need to operate containers alongside virtual machines.', ['proxmoxSupport']],
+      ['XCP-ng', 'Xen with XAPI and Xen Orchestra', 'You want an open source Xen platform for a cluster or private cloud.', ['xcpng', 'xcpngProject'], 'Vates subscriptions cover XCP-ng and Xen Orchestra.', 'vates'],
+      ['XenServer', 'Xen with XAPI and XenCenter', 'You want a commercially supported Xen platform, including for Citrix Virtual Apps and Desktops.', ['xenserver', 'xenserverOverview'], 'XenServer offers technical support to eligible licensed customers.', 'xenserverSupport'],
+      ['Proxmox VE', 'KVM and LXC with a web interface', 'You need to operate containers alongside virtual machines.', ['proxmoxSupport'], 'Proxmox offers paid support subscriptions.', 'proxmoxPlans'],
     ],
   },
   {
-    id: 'embedded-hypervisors', eyebrow: 'Embedded and automotive', heading: 'Which isolation model fits your device?',
+    id: 'embedded-hypervisors', eyebrow: 'Embedded and automotive', heading: 'Xen vs pKVM, ACRN, Jailhouse, Bao and seL4',
+    caption: 'Isolation models for embedded systems',
     intro: 'Decide what needs to run alongside the guest and when resources must be assigned. The options include both hypervisors and a microkernel.',
     columns: ['Technology', 'Isolation model', 'When to consider it'],
     rows: [
@@ -136,28 +146,33 @@ const comparisons = [
 ] as const;
 ---
 <BaseLayout {title} {description} {keywords} publicShell>
-  <Hero
-    layout="media-dominant"
-    eyebrow="Technology / Decision guide"
-    title={title}
-    description="Choose Xen to isolate device drivers, run Linux alongside a real-time OS on Arm, or manage servers with XCP-ng or XenServer. If you want to keep Linux as your virtualization host, start with KVM."
-    actions={[
-      {label: 'Compare server platforms', href: '#server-platforms'},
-      {label: 'Compare embedded systems', href: '#embedded-hypervisors', variant: 'secondary'},
-    ]}
-  >
-    <HeroLayeredPlatformArtwork slot="media" />
-  </Hero>
+  <Section surface="1" spacing="technical">
+    <Container size="page">
+      <div class="intro">
+        <Stack gap="4">
+          <Text size="eyebrow" tone="accent-primary">Technology / Decision guide</Text>
+          <Heading as="h1" size="display-l">{title}</Heading>
+          <Text size="lead">Xen is an open source type-1 hypervisor that runs directly on hardware. Choose Xen to isolate device drivers, run Linux alongside a real-time OS on Arm, or build a private cloud with XCP-ng and Xen Orchestra. If you want Linux to remain the host operating system, start with KVM.</Text>
+        </Stack>
+        <nav aria-label="Compare platforms">
+          <Text size="eyebrow" tone="muted">Jump to a comparison</Text>
+          <a href="#xen-vs-kvm">Xen vs KVM <span aria-hidden="true">↓</span></a>
+          <a href="#server-platforms">Server platforms <span aria-hidden="true">↓</span></a>
+          <a href="#embedded-hypervisors">Embedded systems <span aria-hidden="true">↓</span></a>
+        </nav>
+      </div>
+    </Container>
+  </Section>
 
   <Section spacing="technical">
     <Container size="page">
-      <Stack gap="6">
-        <Heading size="heading-xl">Is Xen right for your workload?</Heading>
+      <Stack gap="5">
+        <Heading size="heading-l">Is Xen right for your workload?</Heading>
         <table class="guide" aria-label="Workload recommendations">
           <thead><tr><th scope="col">Your requirement</th><th scope="col">Start with</th><th scope="col">Why</th></tr></thead>
           <tbody>
-            {[...cases, ...alternatives].map(item => (
-              <tr class:list={{alternative: !('icon' in item)}}>
+            {[...cases, ...serverChoices, ...alternatives].map(item => (
+              <tr class:list={{alternative: 'detail' in item && !('icon' in item)}}>
                 <th scope="row">{item.need}</th>
                 <td><a href={'#' + item.id}>{item.choice} <span aria-hidden="true">↓</span></a></td>
                 <td>{item.reason}</td>
@@ -165,7 +180,6 @@ const comparisons = [
             ))}
           </tbody>
         </table>
-        <a href="#xen-vs-kvm">Compare Xen and KVM ↓</a>
       </Stack>
     </Container>
   </Section>
@@ -204,23 +218,29 @@ const comparisons = [
               {platforms.map(platform => <PlatformLayersDiagram {...platform} />)}
             </div>
           )}
-          <div>
-            <p class="hint">Scroll sideways to compare →</p>
-            <div class="comparison" tabindex="0" role="region" aria-label={group.heading}>
-              <table aria-label={group.heading}>
-                <thead><tr>{group.columns.map(label => <th scope="col">{label}</th>)}</tr></thead>
-                <tbody>
-                  {group.rows.map(([name, model, fit, refs]) => (
-                    <tr>
-                      <th scope="row">{name}</th>
-                      <td>{model}</td>
-                      <td>{fit} <References refs={refs} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          {group.id === 'server-platforms' && (
+            <article id="private-cloud">
+              <Stack gap="3">
+                <Heading as="h3" size="heading-m">Building a private cloud with Xen</Heading>
+                <Text>For a small cluster, install XCP-ng on each server and join the hosts in a pool. <a href="/projects/xapi/">XAPI</a> manages the pool. With shared storage, you can live migrate a running VM to a compatible host before taking a server offline. For a homelab, you can start with one host. <References refs={['pools', 'xcpng']} /></Text>
+                <Text>For a self-service private cloud, use Xen Orchestra to assign each team VM templates, networks and quotas for CPU, memory and disk space. Teams can then create their own VMs. For multi-tenant VPS hosting, evaluate how you will isolate tenant networks and handle backups and billing. <References refs={['selfService']} /></Text>
+              </Stack>
+            </article>
+          )}
+          <table class="comparison" id={group.id === 'server-platforms' ? 'platform-support' : undefined}>
+            <caption>{group.caption}</caption>
+            <thead><tr>{group.columns.map(label => <th scope="col">{label}</th>)}</tr></thead>
+            <tbody>
+              {group.rows.map(([name, model, fit, refs, support, supportRef]) => (
+                <tr>
+                  <th scope="row">{name}</th>
+                  <td><span aria-hidden="true">{group.columns[1]}</span>{model}</td>
+                  <td><span aria-hidden="true">{group.columns[2]}</span>{fit} <References refs={refs} /></td>
+                  {support && supportRef && <td><span aria-hidden="true">Commercial support</span>{support} <References refs={[supportRef]} /></td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
           {group.id === 'xen-vs-kvm' && <a href="/technology/architecture/">Explore Xen architecture →</a>}
           {group.id === 'embedded-hypervisors' && (
             <Text size="caption">Booting domains with dom0less and statically allocating memory are separate decisions. Check the <a href={sources.xenSupport.href}>Xen support statement</a> for your architecture and release before planning a <a href="/technology/safety/">safety-critical system</a>.</Text>
@@ -232,17 +252,19 @@ const comparisons = [
 
   <Section id="when-not-xen" spacing="technical" surface="1">
     <Container size="page">
-      <div class="split">
+      <Stack gap="6">
         <Heading size="heading-l">When another option fits better</Heading>
-        <Stack gap="5">
+        <Grid columns="2" gap="6">
           {alternatives.map(item => (
-            <article id={item.id}>
-              <Heading as="h3" size="heading-m">{item.need}</Heading>
-              <Text>{item.detail} <References refs={item.refs} /></Text>
+            <article id={item.id} class="alternative-detail">
+              <Stack gap="2">
+                <Heading as="h3" size="heading-m">{item.need}</Heading>
+                <Text>{item.detail} <References refs={item.refs} /></Text>
+              </Stack>
             </article>
           ))}
-        </Stack>
-      </div>
+        </Grid>
+      </Stack>
     </Container>
   </Section>
 
@@ -250,6 +272,7 @@ const comparisons = [
     <Container size="page">
       <Stack gap="5">
         <Heading size="heading-m">Sources and further reading</Heading>
+        <Text size="caption">Sources last reviewed <time datetime="2026-12-18">18 December 2026</time></Text>
         <ol>
           {sourceKeys.map(key => <li><a href={sources[key].href}>{sources[key].label}</a></li>)}
         </ol>
@@ -264,8 +287,7 @@ const comparisons = [
 </BaseLayout>
 
 <style>
-  article { scroll-margin-top: 6rem; }
-  article h3 { margin-bottom: .5rem; }
+  article, table { scroll-margin-top: 6rem; }
   a {
     color: var(--xp-accent-primary);
     font-weight: 550;
@@ -274,18 +296,15 @@ const comparisons = [
   }
   a:hover, a:focus-visible { text-decoration: underline; }
   .alternative a { color: var(--xp-accent-secondary); }
-  .diagrams, .split { display: grid; gap: 1.5rem; }
+  .intro, .diagrams { display: grid; gap: 1.5rem; }
+  .intro nav { display: grid; gap: 0; align-content: center; }
+  .intro nav a { display: flex; justify-content: space-between; padding-block: .75rem; border-bottom: 1px solid var(--xp-border-muted); }
+  .alternative-detail { padding-inline-start: 1.25rem; border-left: 2px solid var(--xp-accent-secondary); }
+  #private-cloud { max-width: 80ch; }
   @media (min-width: 62rem) {
     .diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .split { grid-template-columns: 2fr 3fr; gap: 5rem; }
+    .intro { grid-template-columns: 2.5fr 1fr; gap: 5rem; }
   }
-  .comparison {
-    position: relative;
-    overflow-x: auto;
-    border-radius: .75rem;
-    border: 1px solid var(--xp-border-muted);
-  }
-  .comparison:focus-visible { outline: 2px solid var(--xp-accent-secondary); }
   table {
     width: 100%;
     border-spacing: 0;
@@ -294,7 +313,6 @@ const comparisons = [
     text-align: left;
     color: var(--xp-text-secondary);
   }
-  .comparison table { min-width: 46rem; }
   th, td { padding: 1rem; border-bottom: 1px solid var(--xp-border-muted); }
   th { text-align: left; color: var(--xp-text-primary); font-weight: 600; }
   thead th {
@@ -302,30 +320,29 @@ const comparisons = [
     font: 500 .8125rem/1.5 var(--xp-font-mono);
     color: var(--xp-text-secondary);
   }
-  .comparison th:first-child { width: 16%; position: sticky; left: 0; }
+  caption { text-align: left; font-weight: 600; padding-bottom: .75rem; }
+  .comparison td > span { display: none; }
+  .comparison th:first-child { width: 16%; }
   .comparison tbody th { background: var(--xp-surface-1); }
-  .comparison td:nth-child(2) { width: 40%; }
-  .comparison tbody tr:last-child > * { border-bottom: 0; }
+  .comparison td { vertical-align: top; }
   .guide tr:hover { background: var(--xp-surface-1); }
   .guide td:nth-child(2) { width: 28%; }
-  .hint { display: none; }
   nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
   ol { columns: 3 17rem; margin: 0; padding: 0; list-style: decimal inside; }
   li { break-inside: avoid; padding-block: .3rem; font-size: .9rem; }
   li::marker { color: var(--xp-accent-secondary); font-family: var(--xp-font-mono); }
   li a { color: var(--xp-text-secondary); font-weight: 400; }
-  @media (max-width: 50rem) {
-    .hint { display: block; color: var(--xp-text-muted); margin: 0 0 .75rem; font-size: .875rem; }
-    .guide thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
-    .guide tbody, .guide tr, .guide th, .guide td { display: block; }
-    .guide tr { border-top: 1px solid var(--xp-border-muted); padding-block: 1rem; }
-    .guide th, .guide td:nth-child(n) { width: auto; padding: .125rem 0; border: 0; }
-    /* Fit one full comparison column beside the pinned label on narrow screens. */
-    .comparison table {
-      table-layout: fixed;
-      min-width: min(46rem, calc(200% - 7.5rem));
+  @media (max-width: 54rem) {
+    thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    tbody, tr, th, td { display: block; }
+    tr { border-top: 1px solid var(--xp-border-muted); padding-block: 1rem; }
+    th, .comparison th:first-child, td, .guide td:nth-child(2) { width: auto; padding: .125rem 0; border: 0; }
+    .comparison th:first-child { background: transparent; font-size: 1.25rem; }
+    .comparison td > span {
+      display: block;
+      font: 500 .8125rem/1.5 var(--xp-font-mono);
+      color: var(--xp-accent-secondary);
+      margin: .625rem 0 .25rem;
     }
-    .comparison th:first-child { width: 7.5rem; }
-    .comparison th, .comparison td { padding: .75rem; font-size: .9375rem; overflow-wrap: anywhere; }
   }
 </style>

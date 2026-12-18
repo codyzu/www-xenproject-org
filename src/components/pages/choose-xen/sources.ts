@@ -46,6 +46,24 @@ export const sources = {
   architecture: {label: 'Xen architecture', href: '/technology/architecture/'},
   safety: {label: 'Xen safety engineering and MISRA C', href: '/technology/safety/'},
   xcpngProject: {label: 'XCP-ng and Xen Orchestra', href: '/projects/xcp-ng/'},
+  pools: {
+    label: 'XCP-ng pools and live migration',
+    href: 'https://docs.xcp-ng.org/appendix/cli_reference/#pool-commands',
+  },
+  selfService: {
+    label: 'Xen Orchestra self-service and quotas',
+    href: 'https://docs.xen-orchestra.com/users-and-access/users/#self-service-portal',
+  },
+  vates: {label: 'Vates support for XCP-ng and Xen Orchestra', href: 'https://vates.tech/en/pricing-and-support/'},
+  xenserverOverview: {
+    label: 'XenServer overview and use cases',
+    href: 'https://docs.xenserver.com/us/en/xenserver/8/overview.html',
+  },
+  xenserverSupport: {label: 'XenServer technical support', href: 'https://www.xenserver.com/support'},
+  proxmoxPlans: {
+    label: 'Proxmox VE subscriptions',
+    href: 'https://www.proxmox.com/en/proxmox-virtual-environment/pricing',
+  },
 };
 
 export type Source = keyof typeof sources;
