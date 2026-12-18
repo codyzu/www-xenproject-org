@@ -169,21 +169,30 @@ for (const item of alternatives) {
 }
 const sourceKeys = [...cited];
 const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
+
+const linkStyle = 'xen-focus uno-no-underline uno-underline-offset-3 hover:uno-underline focus-visible:uno-underline';
+const guideLink = `${linkStyle} uno-[font-weight:550] uno-text-xp-accent-primary`;
+const alternativeLink = `${linkStyle} uno-[font-weight:550] uno-text-xp-accent-secondary`;
+const jumpLink = `${guideLink} uno-flex uno-justify-between uno-py-3 uno-border-0 uno-border-b uno-border-solid uno-border-xp-border-muted`;
+const workloads = [
+  ...[...cases, ...serverChoices].map(item => ({...item, linkClass: guideLink})),
+  ...alternatives.map(item => ({...item, linkClass: alternativeLink})),
+];
 ---
 <BaseLayout {title} {description} {keywords} publicShell>
   <Section surface="1" spacing="technical">
     <Container size="page">
-      <div class="intro">
+      <div class="uno-grid uno-gap-6 lg:uno-grid-cols-[2.5fr_1fr] lg:uno-gap-20">
         <Stack gap="4">
           <Text size="eyebrow" tone="accent-primary">Technology / Decision guide</Text>
           <Heading as="h1" size="display-l">{title}</Heading>
           <Text size="lead">Xen is an open source type-1 hypervisor that runs directly on hardware. Choose Xen to isolate device drivers, run Linux alongside a real-time OS on Arm, or build a private cloud with XCP-ng and Xen Orchestra. If you want Linux to remain the host operating system, start with KVM.</Text>
         </Stack>
-        <nav aria-label="Compare platforms">
+        <nav aria-label="Compare platforms" class="uno-grid uno-content-center">
           <Text size="eyebrow" tone="muted">Jump to a comparison</Text>
-          <a href="#xen-vs-kvm">Xen vs KVM <span aria-hidden="true">↓</span></a>
-          <a href="#server-platforms">Server platforms <span aria-hidden="true">↓</span></a>
-          <a href="#embedded-hypervisors">Embedded systems <span aria-hidden="true">↓</span></a>
+          <a class={jumpLink} href="#xen-vs-kvm">Xen vs KVM <span aria-hidden="true">↓</span></a>
+          <a class={jumpLink} href="#server-platforms">Server platforms <span aria-hidden="true">↓</span></a>
+          <a class={jumpLink} href="#embedded-hypervisors">Embedded systems <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
     </Container>
@@ -193,13 +202,15 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
     <Container size="page">
       <Stack gap="5">
         <Heading size="heading-l">Is Xen right for your workload?</Heading>
-        <table class="guide" aria-label="Workload recommendations">
+        <table class="decision-table guide" aria-label="Workload recommendations">
           <thead><tr><th scope="col">Your requirement</th><th scope="col">Start with</th><th scope="col">Why</th></tr></thead>
           <tbody>
-            {[...cases, ...serverChoices, ...alternatives].map(item => (
-              <tr class:list={{alternative: 'detail' in item && !('icon' in item)}}>
+            {workloads.map(item => (
+              <tr class="hover:uno-bg-xp-surface-1">
                 <th scope="row">{item.need}</th>
-                <td><a href={'#' + item.id}>{item.choice} <span aria-hidden="true">↓</span></a></td>
+                <td>
+                  <a class={item.linkClass} href={'#' + item.id}>{item.choice} <span aria-hidden="true">↓</span></a>
+                </td>
                 <td>{item.reason}</td>
               </tr>
             ))}
@@ -215,12 +226,12 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
         <Heading size="heading-xl">Where Xen fits</Heading>
         <Grid columns="2" gap="6">
           {cases.map(item => (
-            <article id={item.id}>
+            <article id={item.id} class="uno-scroll-mt-24">
               <Stack gap="3">
                 <span class:list={[item.icon, 'uno-text-3xl uno-text-xp-accent-primary']} aria-hidden="true"></span>
                 <Heading as="h3" size="heading-m">{item.title}</Heading>
                 <Text>{item.detail} <References {sourceKeys} refs={item.refs} /></Text>
-                <a href={item.href}>{item.link} →</a>
+                <a class={guideLink} href={item.href}>{item.link} →</a>
               </Stack>
             </article>
           ))}
@@ -239,12 +250,12 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
             <Text>{group.intro}</Text>
           </Stack>
           {group.id === 'xen-vs-kvm' && (
-            <div class="diagrams">
+            <div class="uno-grid uno-gap-6 lg:uno-grid-cols-2">
               {platforms.map(platform => <PlatformLayersDiagram {...platform} />)}
             </div>
           )}
           {group.id === 'server-platforms' && (
-            <article id="private-cloud">
+            <article id="private-cloud" class="uno-max-w-[80ch] uno-scroll-mt-24">
               <Stack gap="3">
                 <Heading as="h3" size="heading-m">Building a private cloud with Xen</Heading>
                 <Text>For a small cluster, install XCP-ng on each server and join the hosts in a pool. <a href="/projects/xapi/">XAPI</a> manages the pool. With shared storage, you can live migrate a running VM to a compatible host before taking a server offline. For a homelab, you can start with one host. <References {sourceKeys} refs={cloudRefs.cluster} /></Text>
@@ -252,8 +263,8 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
               </Stack>
             </article>
           )}
-          <table class="comparison" id={group.id === 'server-platforms' ? 'platform-support' : undefined}>
-            <caption>{group.caption}</caption>
+          <table class="decision-table comparison uno-scroll-mt-24" id={group.id === 'server-platforms' ? 'platform-support' : undefined}>
+            <caption class="uno-text-left uno-font-semibold uno-pb-3">{group.caption}</caption>
             <thead><tr>{group.columns.map(label => <th scope="col">{label}</th>)}</tr></thead>
             <tbody>
               {group.rows.map(([name, model, fit, refs, support, supportRef]) => (
@@ -266,7 +277,7 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
               ))}
             </tbody>
           </table>
-          {group.id === 'xen-vs-kvm' && <a href="/technology/architecture/">Explore Xen architecture →</a>}
+          {group.id === 'xen-vs-kvm' && <a class={guideLink} href="/technology/architecture/">Explore Xen architecture →</a>}
           {group.id === 'embedded-hypervisors' && (
             <Text size="caption">Booting domains with dom0less and statically allocating memory are separate decisions. Check the <a href={sources.xenSupport.href}>Xen support statement</a> for your architecture and release before planning a <a href="/technology/safety/">safety-critical system</a>.</Text>
           )}
@@ -281,7 +292,7 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
         <Heading size="heading-l">When another option fits better</Heading>
         <Grid columns="2" gap="6">
           {alternatives.map(item => (
-            <article id={item.id} class="alternative-detail">
+            <article id={item.id} class="uno-scroll-mt-24 uno-border-0 uno-border-l-2 uno-border-solid uno-border-xp-accent-secondary uno-ps-5">
               <Stack gap="2">
                 <Heading as="h3" size="heading-m">{item.need}</Heading>
                 <Text>{item.detail} <References {sourceKeys} refs={item.refs} /></Text>
@@ -298,13 +309,17 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
       <Stack gap="5">
         <Heading size="heading-m">Sources and further reading</Heading>
         <Text size="caption">Sources last reviewed <time datetime="2026-12-18">18 December 2026</time></Text>
-        <ol>
-          {sourceKeys.map(key => <li><a href={sources[key].href}>{sources[key].label}</a></li>)}
+        <ol class="sources uno-m-0 uno-p-0 uno-list-decimal uno-list-inside">
+          {sourceKeys.map(key => (
+            <li class="uno-break-inside-avoid uno-py-1 uno-text-[length:var(--xp-type-caption)]">
+              <a class:list={[linkStyle, 'uno-text-xp-text-secondary']} href={sources[key].href}>{sources[key].label}</a>
+            </li>
+          ))}
         </ol>
-        <nav aria-label="Related pages">
-          <a href="/resources/use-cases/">Who uses Xen →</a>
-          <a href="/projects/hypervisor/">Xen hypervisor project →</a>
-          <a href={correctionUrl}>Suggest a correction →</a>
+        <nav aria-label="Related pages" class="uno-flex uno-flex-wrap uno-gap-y-4 uno-gap-x-8">
+          <a class={guideLink} href="/resources/use-cases/">Who uses Xen →</a>
+          <a class={guideLink} href="/projects/hypervisor/">Xen hypervisor project →</a>
+          <a class={guideLink} href={correctionUrl}>Suggest a correction →</a>
         </nav>
       </Stack>
     </Container>
@@ -312,66 +327,50 @@ const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
 </BaseLayout>
 
 <style>
-  article, table { scroll-margin-top: 6rem; }
-  a {
-    color: var(--xp-accent-primary);
-    font-weight: 550;
-    text-decoration: none;
-    text-underline-offset: .2em;
-  }
-  a:hover, a:focus-visible { text-decoration: underline; }
-  .alternative a { color: var(--xp-accent-secondary); }
-  .intro, .diagrams { display: grid; gap: 1.5rem; }
-  .intro nav { display: grid; gap: 0; align-content: center; }
-  .intro nav a { display: flex; justify-content: space-between; padding-block: .75rem; border-bottom: 1px solid var(--xp-border-muted); }
-  .alternative-detail { padding-inline-start: 1.25rem; border-left: 2px solid var(--xp-accent-secondary); }
-  #private-cloud { max-width: 80ch; }
-  @media (min-width: 62rem) {
-    .diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .intro { grid-template-columns: 2.5fr 1fr; gap: 5rem; }
-  }
-  table {
+  .sources { columns: 3 17rem; }
+  .sources li::marker { color: var(--xp-accent-secondary); font-family: var(--xp-font-mono); }
+
+  .decision-table {
     width: 100%;
     border-spacing: 0;
-    font-size: 1rem;
+    font-size: var(--xp-type-body);
     line-height: 1.55;
     text-align: left;
     color: var(--xp-text-secondary);
   }
-  th, td { padding: 1rem; border-bottom: 1px solid var(--xp-border-muted); }
-  th { text-align: left; color: var(--xp-text-primary); font-weight: 600; }
-  thead th {
-    background: var(--xp-surface-2);
+  .decision-table :is(th, td) {
+    padding: var(--xp-space-4);
+    border-bottom: 1px solid var(--xp-border-muted);
+  }
+  .decision-table th { text-align: left; color: var(--xp-text-primary); font-weight: 600; }
+  .decision-table thead th, .comparison td::before {
     font: 500 .8125rem/1.5 var(--xp-font-mono);
+  }
+  .decision-table thead th {
+    background: var(--xp-surface-2);
     color: var(--xp-text-secondary);
   }
-  caption { text-align: left; font-weight: 600; padding-bottom: .75rem; }
-  .guide th:first-child { width: 26%; min-width: 15rem; }
-  .comparison th:first-child { width: 16%; }
-  .comparison tbody th { background: var(--xp-surface-1); }
-  .comparison td { vertical-align: top; }
-  .guide tr:hover { background: var(--xp-surface-1); }
-  .guide td:nth-child(2) { width: 28%; }
-  nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
-  ol { columns: 3 17rem; margin: 0; padding: 0; list-style: decimal inside; }
-  li { break-inside: avoid; padding-block: .3rem; font-size: .9rem; }
-  li::marker { color: var(--xp-accent-secondary); font-family: var(--xp-font-mono); }
-  li a { color: var(--xp-text-secondary); font-weight: 400; }
+
+  @media (width > 54rem) {
+    .guide th:first-child { width: 26%; min-width: 15rem; }
+    .guide td:nth-child(2) { width: 28%; }
+    .comparison th:first-child { width: 16%; }
+    .comparison tbody th { background: var(--xp-surface-1); }
+    .comparison td { vertical-align: top; }
+  }
   @media (max-width: 54rem) {
-    thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
-    tbody, tr, th, td { display: block; }
-    tr { border-top: 1px solid var(--xp-border-muted); padding-block: 1rem; }
-    .guide th:first-child { min-width: 0; }
-    th, .guide th:first-child, .comparison th:first-child, td, .guide td:nth-child(2) { width: auto; padding: .125rem 0; border: 0; }
-    .comparison th:first-child { background: transparent; font-size: 1.25rem; }
+    .decision-table thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    .decision-table :is(tbody, tr, th, td) { display: block; }
+    .decision-table tr { border-top: 1px solid var(--xp-border-muted); padding-block: var(--xp-space-4); }
+    .decision-table :is(th, td) { padding: .125rem 0; border: 0; }
+    .comparison tbody th { font-size: 1.25rem; }
     .comparison td::before {
       content: attr(data-label);
       /* Native column headers already name these cells for assistive technology. */
       content: attr(data-label) / "";
       display: block;
-      font: 500 .8125rem/1.5 var(--xp-font-mono);
       color: var(--xp-accent-secondary);
-      margin: .625rem 0 .25rem;
+      margin: .625rem 0 var(--xp-space-1);
     }
   }
 </style>

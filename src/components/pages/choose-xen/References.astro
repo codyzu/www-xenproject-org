@@ -4,21 +4,13 @@ import {sources, type Source} from './sources';
 type Props = {refs: readonly Source[]; sourceKeys: readonly Source[]};
 const {refs, sourceKeys} = Astro.props;
 ---
-<span class="refs">
+<span class="refs uno-inline-flex uno-flex-wrap uno-gap-1 uno-ms-1">
   {refs.map(key => (
-    <a href={sources[key].href} aria-label={sources[key].label} title={sources[key].label}>[{sourceKeys.indexOf(key) + 1}]</a>
+    <a
+      class="xen-focus uno-inline-grid uno-place-items-center uno-min-w-6 uno-min-h-6 uno-font-mono uno-font-medium uno-text-[.8125rem] uno-text-xp-accent-secondary uno-no-underline hover:uno-underline focus-visible:uno-underline"
+      href={sources[key].href}
+      aria-label={sources[key].label}
+      title={sources[key].label}
+    >[{sourceKeys.indexOf(key) + 1}]</a>
   ))}
 </span>
-<style>
-  .refs { display: inline-flex; flex-wrap: wrap; gap: .25rem; margin-inline-start: .25rem; }
-  a {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.5rem;
-    min-height: 1.5rem;
-    font: 500 .8125rem var(--xp-font-mono);
-    color: var(--xp-accent-secondary);
-    text-decoration: none;
-  }
-  a:hover, a:focus-visible { text-decoration: underline; }
-</style>
