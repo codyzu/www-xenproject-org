@@ -1,4 +1,5 @@
 ---
+import {pageFeedbackUrl} from '../../data/page-feedback';
 import Container from '../primitives/Container.astro';
 
 type Props = {
@@ -6,21 +7,9 @@ type Props = {
 };
 
 const {pageUrl} = Astro.props as Props;
-const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSe-iZArE5eDXG0rbFRAbMhh_p3vTDL37y5Y9Tw30aFdOzMBKA/viewform';
-const pageUrlField = 'entry.1495144884';
-const helpfulnessField = 'entry.323267374';
-
-const buildFeedbackUrl = (helpfulness?: 'Yes' | 'No') => {
-  const url = new URL(formUrl);
-  url.searchParams.set('usp', 'pp_url');
-  url.searchParams.set(pageUrlField, pageUrl);
-  if (helpfulness) url.searchParams.set(helpfulnessField, helpfulness);
-  return url.toString();
-};
-
-const yesUrl = buildFeedbackUrl('Yes');
-const noUrl = buildFeedbackUrl('No');
-const suggestionUrl = buildFeedbackUrl();
+const yesUrl = pageFeedbackUrl(pageUrl, 'Yes');
+const noUrl = pageFeedbackUrl(pageUrl, 'No');
+const suggestionUrl = pageFeedbackUrl(pageUrl);
 const responseClass = 'xen-focus uno-inline-flex uno-min-h-11 uno-items-center uno-gap-2 uno-rounded-xp-md uno-border uno-border-solid uno-border-xp-border-muted uno-bg-xp-surface-2 uno-px-3 uno-py-2 uno-text-sm uno-font-semibold uno-leading-none uno-text-xp-text-primary uno-no-underline uno-transition-colors uno-duration-[var(--xp-motion-fast)] hover:uno-border-[var(--xp-accent-primary)] hover:uno-bg-xp-surface-3 hover:uno-text-xp-text-primary active:uno-bg-[var(--xp-accent-primary-soft)]';
 ---
 

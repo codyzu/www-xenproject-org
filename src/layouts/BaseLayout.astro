@@ -1,6 +1,7 @@
 ---
 import {siteMetadata} from '../data/site';
 import {pageStructuredData, serializeStructuredData, type StructuredDataNode} from '../data/structured-data';
+import {feedbackPageUrlFor} from '../data/page-feedback';
 import PageFeedback from '../components/blocks/PageFeedback.astro';
 import SiteFooter from '../components/blocks/SiteFooter.astro';
 import SiteHeader from '../components/blocks/SiteHeader.astro';
@@ -48,7 +49,7 @@ const pageTitle = currentPath === '/'
 const resolvedDescription = description || summary || siteMetadata.description;
 const resolvedCanonicalUrl = new URL(canonicalUrl || currentPath, siteUrl).toString();
 const resolvedCanonicalPath = new URL(resolvedCanonicalUrl).pathname;
-const feedbackPageUrl = new URL(resolvedCanonicalPath, 'https://xenproject.org').toString();
+const feedbackPageUrl = feedbackPageUrlFor(resolvedCanonicalPath);
 const resolvedSocialImage = new URL(socialImage || image || siteMetadata.socialImage, siteUrl).toString();
 const searchSection = sectionForPath(currentPath);
 const searchAliases = searchAliasesForPage(currentPath, `${title}\n${resolvedDescription}\n${keywords.join(' ')}`);

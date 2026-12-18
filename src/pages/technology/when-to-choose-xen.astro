@@ -8,6 +8,7 @@ import Heading from '../../components/primitives/Heading.astro';
 import Section from '../../components/primitives/Section.astro';
 import Stack from '../../components/primitives/Stack.astro';
 import Text from '../../components/primitives/Text.astro';
+import {feedbackPageUrlFor, pageFeedbackUrl} from '../../data/page-feedback';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'When to choose Xen';
@@ -167,6 +168,7 @@ for (const item of alternatives) {
   for (const key of item.refs) cited.add(key);
 }
 const sourceKeys = [...cited];
+const correctionUrl = pageFeedbackUrl(feedbackPageUrlFor(Astro.url.pathname));
 ---
 <BaseLayout {title} {description} {keywords} publicShell>
   <Section surface="1" spacing="technical">
@@ -302,7 +304,7 @@ const sourceKeys = [...cited];
         <nav aria-label="Related pages">
           <a href="/resources/use-cases/">Who uses Xen →</a>
           <a href="/projects/hypervisor/">Xen hypervisor project →</a>
-          <a href="/resources/mailing-lists/">Suggest a correction →</a>
+          <a href={correctionUrl}>Suggest a correction →</a>
         </nav>
       </Stack>
     </Container>

@@ -95,6 +95,10 @@ test('each citation matches its source and keeps its first appearance number', a
   })));
   const urls = [...new Set(links.map(link => link.href))];
   expect(urls).toContain('https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing');
+
+  const correction = page.getByRole('link', {name: /Suggest a correction/});
+  const feedback = page.getByRole('link', {name: 'Have a suggestion?'});
+  await expect(correction).toHaveAttribute('href', String(await feedback.getAttribute('href')));
   expect(await page.locator('#sources ol a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).toEqual(urls);
   for (const {href, number} of links) {
     expect(number).toBe('[' + String(urls.indexOf(href) + 1) + ']');
